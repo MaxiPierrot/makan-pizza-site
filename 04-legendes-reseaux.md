@@ -2,9 +2,9 @@
 
 Brouillons à valider par Pierre. Rien n'est publié. Chaque légende est écrite pour le jour où l'article est en ligne : ne publier un lien qu'après la mise en ligne du site et la date de l'article.
 
-Règles appliquées : "je" pour Pierre, "vous" pour le lecteur, aucun superlatif, aucun chiffre qui vieillit (pas de prix), aucune promesse, aucune marque, aucun tiret long. Le ton est celui du site (simple, direct), pas une charte de marque : aucun positionnement de marque n'est formalisé dans le projet.
+Règles appliquées : "je" pour Pierre, "vous" pour le lecteur, aucun superlatif, aucun chiffre qui vieillit (pas de prix), aucune promesse, aucune marque, aucun tiret long. Règles complètes : `../contexte/regles-de-marque.md`.
 
-Photos : de préférence les vôtres (dossier `photos/_pretes`), plus authentiques que les photos libres du blog. Sur Instagram, le lien va dans la bio ou en story, jamais dans la légende ; sur Facebook, il figure dans le texte. Sur Instagram, 4 à 5 hashtags, dont des hashtags locaux.
+Photos : de préférence les vôtres (dossier `photos/_pretes`), plus authentiques que les photos libres du blog. Sur Instagram, le lien va dans la bio ou en story, jamais dans la légende ; sur Facebook, il figure dans le texte. Sur Instagram, 6 hashtags (socle de 5 + 1 du sujet, voir `../contexte/regles-de-marque.md`) ; les légendes anciennes ci-dessous peuvent en avoir d'autres, à recaler avant publication.
 
 ---
 
@@ -148,7 +148,7 @@ Le lien est dans la bio.
 
 ## À propos de la publication
 
-- Je ne publie jamais à votre place. Vous publiez à la main, ou, plus tard, avec un outil de planification connecté à vos comptes, uniquement après votre validation de chaque légende.
+- Rien ne part sans votre validation de chaque légende ; une fois validée, Claude publie via Claude in Chrome (décision du 11 nov. 2026).
 - Le flux RSS du site (`/feed.xml`) permet aux outils d'automatisation de reprendre les nouveaux articles. Il faudra relire chaque texte avant diffusion.
 - Les articles anniversaire et erreurs de débutant n'ont pas de légende tant qu'ils ne sont pas validés.
 
@@ -267,7 +267,7 @@ Le lien est dans la bio.
 
 ## 14. Reel « offres de Noël » (lundi 16 novembre 2026, 18 h) : validé par Pierre le 9 novembre (vidéo et offres), légende mise à jour, à valider par Pierre
 
-Vidéo : `marketing/Lancement site/video-noel-site.mp4` (44 s, musique comprise : « Christmas » de Tunetank, licence Pixabay, pas de crédit obligatoire).
+Vidéo : `marketing/Vidéos validées/Noël 2026 - offres des ateliers (44 s).mp4` (44 s, musique comprise : « Christmas » de Tunetank, licence Pixabay, pas de crédit obligatoire).
 À publier seulement une fois le nouveau site en ligne et les offres ajoutées sur /bon-cadeau et dans les CGV.
 
 **Facebook**

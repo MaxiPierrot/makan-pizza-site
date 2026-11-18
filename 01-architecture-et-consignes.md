@@ -1,5 +1,7 @@
 # Makan Pizza : refonte du site, architecture et consignes pour Claude Code
 
+> **Document historique (14 nov. 2026).** Le site en ligne et `../contexte/` font foi. Ce fichier contient des faits dépassés (« 10 km », « dès 220 € », « 4 à 6 »…) : ne pas s'en servir comme référence pour les prix, la zone ou les règles.
+
 ## Contexte
 
 makanpizza.com est un site statique (HTML/CSS/JS) hébergé sur Netlify, relié à un domaine Namecheap. Aujourd'hui : une seule page d'accueil avec navigation par ancres (#concept, #histoire, #prestations, #pizza-party, #galerie, #contact, #contact-devis) et une page /recettes.
