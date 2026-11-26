@@ -2445,7 +2445,7 @@ textarea:focus-visible {
   .mobile-cta { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 39; padding: 10px 84px 10px 16px; background: color-mix(in srgb, var(--paper) 94%, transparent); border-top: 1px solid var(--line); backdrop-filter: blur(6px); }
   .mobile-cta .btn { flex: 1; justify-content: center; }
   .whatsapp-fab { bottom: 8px; }
-  body { padding-bottom: 76px; }
+  body:has(.mobile-cta) { padding-bottom: 76px; }
 }
 
 /* Estimateur : logistique facultative, repliée */
