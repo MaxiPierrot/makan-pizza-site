@@ -17,7 +17,7 @@ Eleventy 3, sources dans `src/`, sortie dans `_site/`. Hébergement Netlify, dé
 
 ## Contexte et règles
 
-Lire `../contexte/LISEZMOI.md` (source de vérité : offre, règles de marque) et `../CLAUDE.md` (slogan unique, téléphone 06 99 17 18 38, aucune mention du projet de départ en Indonésie (citer l'Indonésie reste permis), adresse personnelle uniquement là où elle est obligatoire, mozzarella fior di latte uniquement). Prix actuels : Bases 59 €, Initiation 69 €, pizza party sur devis, sans prix affiché (décision du 11 nov. 2026). Zone annoncée : « Lyon et région lyonnaise » (sans kilomètres) ; règle précise de 10 km autour de Lyon 9e seulement dans les CGV et le calcul de « Préparer mon atelier ». Hébergeur à confirmer dans la fiche, mais le site est sur Netlify.
+Lire `../contexte/LISEZMOI.md` (source de vérité : offre, règles de marque) et `../CLAUDE.md` (slogan unique, téléphone 06 99 17 18 38, aucune mention du projet de départ en Indonésie (citer l'Indonésie reste permis), adresse personnelle uniquement là où elle est obligatoire, mozzarella fior di latte uniquement). Prix actuels : Bases 59 €, Initiation 69 €, pizza party sur devis, « à partir de 15 € par personne » (décision du 26 nov. 2026). Zone annoncée : « Lyon et région lyonnaise » (sans kilomètres) ; règle précise de 10 km autour de Lyon 9e seulement dans les CGV et le calcul de « Préparer mon atelier ». Hébergeur à confirmer dans la fiche, mais le site est sur Netlify.
 
 ## Points d'attention
 

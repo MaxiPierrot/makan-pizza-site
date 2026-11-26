@@ -1,0 +1,21 @@
+{# Comparatif des deux ateliers (accueil et pages d'atelier). Chiffres : src/_data/prix.js. #}
+<section class="section comparatif" aria-labelledby="comparatif-title">
+  <div class="container">
+    <h2 class="section-title" id="comparatif-title">Bases ou Initiation : lequel choisir ?</h2>
+    <div class="comparatif__scroll" role="region" aria-labelledby="comparatif-title" tabindex="0">
+      <table class="comparatif__table">
+        <thead>
+          <tr><td></td><th scope="col">Bases de la pizza maison</th><th scope="col">Initiation à la pizza napolitaine <span class="comparatif__badge">Le plus complet</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Le four</th><td>Le vôtre, à 250 °C au moins</td><td>Le mien, jusqu'à 500 °C</td></tr>
+          <tr><th scope="row">Le résultat</th><td>De bonnes pizzas maison, que vous referez chez vous</td><td>Des pizzas comparables à celles d'une pizzeria, cuites en 90 secondes environ</td></tr>
+          <tr><th scope="row">Le matériel</th><td>Un petit kit à acheter (environ {{ prix.accessoiresBases }} €), je vous conseille</td><td>J'apporte tout</td></tr>
+          <tr><th scope="row">La durée</th><td>2 h à 2 h 30</td><td>2 h 30 à 3 h</td></tr>
+          <tr><th scope="row">Idéal pour</th><td>Apprendre à refaire seul ses pizzas</td><td>Découvrir la vraie napolitaine, et ceux qui souhaitent investir dans un four à pizza (comptez au moins {{ prix.fourMin }} €)</td></tr>
+          <tr><th scope="row">Le tarif</th><td>{{ prix.bases }} € par personne</td><td>{{ prix.initiation }} € par personne</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

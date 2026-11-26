@@ -8,7 +8,7 @@ sitemap: false
 title: "Préparer mon atelier pizza | Makan Pizza"
 description: "Répondez à quelques questions pour préparer votre atelier pizza ou votre pizza party à domicile, et obtenez une estimation du tarif et du déplacement."
 h1: "Estimer mon tarif"
-lead: "Ces quelques questions me permettent de vous préparer un devis juste, sans allers-retours. Comptez cinq minutes. Vous pouvez laisser vides les champs qui ne sont pas encore décidés."
+lead: "Choisissez la formule, la date, le nombre de personnes et le lieu : l'estimation s'affiche aussitôt. Laissez ensuite vos coordonnées pour bloquer la date. Le reste est facultatif ; je vous le demande avec le devis."
 nofab: true
 ---
 {# Page envoyée en lien direct aux futurs pizzaïolos, ou remplie par Pierre pendant un appel. Non indexée.
@@ -25,38 +25,13 @@ nofab: true
       <input type="hidden" name="form-name" value="preparer-atelier">
       <p class="form__hp" aria-hidden="true"><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
-      <fieldset class="prep__block">
-        <legend class="prep__title">Vous</legend>
-        <div class="form__row">
-          <label for="p-nom">Prénom et nom <span class="req" aria-hidden="true">*</span></label>
-          <input type="text" id="p-nom" name="nom" autocomplete="name" required aria-required="true">
-        </div>
-        <div class="form__cols prep__cols">
-          <div class="form__row">
-            <label for="p-tel">Téléphone <span class="req" aria-hidden="true">*</span></label>
-            <input type="tel" id="p-tel" name="telephone" autocomplete="tel" required aria-required="true">
-          </div>
-          <div class="form__row">
-            <label for="p-email">Email <span class="req" aria-hidden="true">*</span></label>
-            <input type="email" id="p-email" name="email" autocomplete="email" required aria-required="true">
-          </div>
-        </div>
-        <div class="prep__choices" role="radiogroup" aria-label="Vous réservez pour">
-          <label class="prep__choice"><input type="radio" name="vous_etes" value="Particulier" checked><span>Pour moi et mes proches</span></label>
-          <label class="prep__choice"><input type="radio" name="vous_etes" value="Entreprise ou association"><span>Pour une entreprise ou une association</span></label>
-        </div>
-        <div class="form__row" id="p-structure-row" hidden>
-          <label for="p-structure">Nom de l'entreprise ou de l'association</label>
-          <input type="text" id="p-structure" name="structure" autocomplete="organization">
-        </div>
-      </fieldset>
 
       <fieldset class="prep__block">
         <legend class="prep__title">Votre atelier</legend>
         <div class="prep__choices prep__choices--cards" role="radiogroup" aria-label="Formule">
           <label class="prep__choice"><input type="radio" name="formule" value="Atelier Bases" data-key="bases"><span><strong>Bases de la pizza maison</strong><small>{{ prix.bases }} € par personne, avec votre four</small></span></label>
           <label class="prep__choice"><input type="radio" name="formule" value="Initiation napolitaine" data-key="initiation" checked><span><strong>Initiation à la pizza napolitaine</strong><small>{{ prix.initiation }} € par personne, avec mon four</small></span></label>
-          <label class="prep__choice"><input type="radio" name="formule" value="Pizza party" data-key="pizza-party"><span><strong>Pizza party</strong><small>sur devis</small></span></label>
+          <label class="prep__choice"><input type="radio" name="formule" value="Pizza party" data-key="pizza-party"><span><strong>Pizza party</strong><small>dès 15 €/pers., sur devis</small></span></label>
           <label class="prep__choice"><input type="radio" name="formule" value="Autre envie" data-key="autre"><span><strong>Autre envie</strong><small>sur mesure, à définir ensemble</small></span></label>
         </div>
         <div class="form__cols prep__cols">
@@ -113,6 +88,60 @@ nofab: true
           <label for="p-adresse-devis">Adresse pour le devis</label>
           <input type="text" id="p-adresse-devis" name="adresse_devis" autocomplete="street-address">
         </div>
+      </fieldset>
+
+
+
+      <fieldset class="prep__block prep__estimate" aria-labelledby="p-est-title">
+        <legend class="prep__title" id="p-est-title">Votre estimation</legend>
+        <dl class="prep__lines" aria-live="polite">
+          <div><dt id="p-l-formule">Initiation à la pizza napolitaine</dt><dd id="p-v-formule">276 €</dd></div>
+          <div><dt>Déplacement</dt><dd id="p-v-km">inclus jusqu'à {{ prix.rayonKm }} km</dd></div>
+          <div class="prep__total"><dt>Total estimé</dt><dd id="p-v-total">276 €</dd></div>
+          <div><dt>Acompte de {{ prix.acomptePct }} % pour réserver la date</dt><dd id="p-v-acompte">82,80 €</dd></div>
+          {%- if prix.noel %}
+          {# Offre de Noël : ligne d'information seulement, le total ne change pas. Disparaît avec prix.noel. #}
+          <div class="prep__offre" id="p-noel" data-remise="{{ prix.noelRemiseInitiation }}" hidden><dt>Offre de Noël</dt><dd id="p-v-noel"></dd></div>
+          {%- endif %}
+        </dl>
+        {%- if prix.noel %}<input type="hidden" name="offre_noel" id="p-h-noel">{% endif %}
+        <p class="prep__hint">Cette estimation est indicative ; je vous envoie le devis ferme sous 24 h. Les éventuels péages et frais de stationnement sont facturés au coût réel. TVA non applicable, art. 293 B du CGI. <a href="/cgv">Conditions générales</a>.</p>
+        <p class="prep__wa"><a class="btn wa-btn" id="p-wa" href="{{ site.whatsappBase }}?text={{ site.whatsappText | urlencode }}" target="_blank" rel="noopener">{% include "wa-icon.njk" %}Envoyer sur WhatsApp</a></p>
+        <input type="hidden" name="distance_km" id="p-h-km">
+        <input type="hidden" name="frais_deplacement_estimes" id="p-h-frais">
+        <input type="hidden" name="estimation_totale" id="p-h-total">
+      </fieldset>
+
+      <fieldset class="prep__block">
+        <legend class="prep__title">Vous</legend>
+        <div class="form__row">
+          <label for="p-nom">Prénom et nom <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="p-nom" name="nom" autocomplete="name" required aria-required="true">
+        </div>
+        <div class="form__cols prep__cols">
+          <div class="form__row">
+            <label for="p-tel">Téléphone <span class="req" aria-hidden="true">*</span></label>
+            <input type="tel" id="p-tel" name="telephone" autocomplete="tel" required aria-required="true">
+          </div>
+          <div class="form__row">
+            <label for="p-email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="p-email" name="email" autocomplete="email" required aria-required="true">
+          </div>
+        </div>
+        <div class="prep__choices" role="radiogroup" aria-label="Vous réservez pour">
+          <label class="prep__choice"><input type="radio" name="vous_etes" value="Particulier" checked><span>Pour moi et mes proches</span></label>
+          <label class="prep__choice"><input type="radio" name="vous_etes" value="Entreprise ou association"><span>Pour une entreprise ou une association</span></label>
+        </div>
+        <div class="form__row" id="p-structure-row" hidden>
+          <label for="p-structure">Nom de l'entreprise ou de l'association</label>
+          <input type="text" id="p-structure" name="structure" autocomplete="organization">
+        </div>
+      </fieldset>
+
+      <details class="prep__plus">
+        <summary>Préciser la logistique maintenant (facultatif : sinon, je vous la demande avec le devis)</summary>
+      <fieldset class="prep__block">
+        <legend class="prep__title">Accès</legend>
         <div class="form__cols prep__cols">
           <div class="form__row">
             <label for="p-parking">Stationnement</label>
@@ -193,26 +222,7 @@ nofab: true
         </div>
         <label class="prep__check"><input type="checkbox" name="info_allergenes_lue" value="oui"> J'ai bien noté que les pizzas contiennent du gluten et souvent du lait, et que l'absence de traces d'autres allergènes ne peut pas être garantie.</label>
       </fieldset>
-
-      <fieldset class="prep__block prep__estimate" aria-labelledby="p-est-title">
-        <legend class="prep__title" id="p-est-title">Votre estimation</legend>
-        <dl class="prep__lines" aria-live="polite">
-          <div><dt id="p-l-formule">Initiation à la pizza napolitaine</dt><dd id="p-v-formule">276 €</dd></div>
-          <div><dt>Déplacement</dt><dd id="p-v-km">inclus jusqu'à {{ prix.rayonKm }} km</dd></div>
-          <div class="prep__total"><dt>Total estimé</dt><dd id="p-v-total">276 €</dd></div>
-          <div><dt>Acompte de {{ prix.acomptePct }} % pour réserver la date</dt><dd id="p-v-acompte">82,80 €</dd></div>
-          {%- if prix.noel %}
-          {# Offre de Noël : ligne d'information seulement, le total ne change pas. Disparaît avec prix.noel. #}
-          <div class="prep__offre" id="p-noel" data-remise="{{ prix.noelRemiseInitiation }}" hidden><dt>Offre de Noël</dt><dd id="p-v-noel"></dd></div>
-          {%- endif %}
-        </dl>
-        {%- if prix.noel %}<input type="hidden" name="offre_noel" id="p-h-noel">{% endif %}
-        <p class="prep__hint">Cette estimation est indicative ; je vous envoie le devis ferme sous 24 h. Les éventuels péages et frais de stationnement sont facturés au coût réel. TVA non applicable, art. 293 B du CGI. <a href="/cgv">Conditions générales</a>.</p>
-        <p class="prep__wa"><a class="btn wa-btn" id="p-wa" href="{{ site.whatsappBase }}?text={{ site.whatsappText | urlencode }}" target="_blank" rel="noopener">{% include "wa-icon.njk" %}Envoyer sur WhatsApp</a></p>
-        <input type="hidden" name="distance_km" id="p-h-km">
-        <input type="hidden" name="frais_deplacement_estimes" id="p-h-frais">
-        <input type="hidden" name="estimation_totale" id="p-h-total">
-      </fieldset>
+      </details>
 
       <fieldset class="prep__block">
         <legend class="prep__title">Pour finir</legend>

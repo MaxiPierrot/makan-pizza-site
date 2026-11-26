@@ -17,13 +17,14 @@ description: "Ateliers de pizza napolitaine, cours de cuisine à domicile et piz
       <p class="hero__lead">Je viens chez vous avec mon four : en petit groupe, nous préparons ensemble la pâte et les pizzas, ou bien je prépare moi-même les pizzas de vos invités.</p>
       <p class="hero__actions">
         {%- if prix.noel %}
-        <a href="/bon-cadeau" class="btn btn--primary">Offrir un atelier</a>
+        <a href="/contact?atelier=bon-cadeau" class="btn btn--primary">Offrir un atelier</a>
         <a href="/preparer-mon-atelier" class="btn btn--secondary">{{ site.ctaEstimer }}</a>
         {%- else %}
         <a href="/preparer-mon-atelier" class="btn btn--primary">{{ site.ctaEstimer }}</a>
         <a href="#ateliers" class="btn btn--secondary">Voir les ateliers</a>
         {%- endif %}
       </p>
+      {% if avis.nombre %}<p class="hero__avis"><a href="{{ avis.lien }}" target="_blank" rel="noopener"><span aria-hidden="true">★★★★★</span> {{ avis.note }} sur 5 · {{ avis.nombre }} avis Google</a></p>{% endif %}
     </div>
   </div>
 </section>
@@ -32,8 +33,13 @@ description: "Ateliers de pizza napolitaine, cours de cuisine à domicile et piz
 <section class="section section--green section--center noel-band" aria-label="Bons cadeaux de Noël">
   <div class="container">
     <h2 class="section-title">Pour Noël, offrez un atelier pizza</h2>
-    <p>Jusqu'au {{ prix.noelDateLimite }}, une pierre à pizza est offerte à l'hôte de chaque atelier Bases de la pizza maison, qu'il soit réservé ou offert. L'initiation à la pizza napolitaine réservée pendant cette période bénéficie d'une remise de {{ prix.noelRemiseInitiation }} % (hors bons cadeaux). Le bon cadeau s'imprime et se glisse sous le sapin ; la date de l'atelier se choisit ensuite ensemble.</p>
-    <p><a href="/bon-cadeau" class="btn btn--primary">Offrir un atelier</a></p>
+    <ul class="noel-band__points">
+      <li><strong>Une pierre à pizza offerte</strong> à l'hôte d'un atelier Bases de la pizza maison, réservé ou offert</li>
+      <li><strong>{{ prix.noelRemiseInitiation }} % de remise</strong> sur l'initiation à la pizza napolitaine réservée (hors bons cadeaux)</li>
+      <li><strong>Le bon envoyé le jour du virement</strong> à imprimer ou à glisser sous le sapin</li>
+    </ul>
+    <p class="noel-band__limite">Jusqu'au {{ prix.noelDateLimite }}. Pour recevoir le bon avant Noël, virement au plus tard le 22 décembre.</p>
+    <p><a href="/contact?atelier=bon-cadeau" class="btn btn--primary">Offrir un atelier</a></p>
   </div>
 </section>
 {% endif %}
@@ -67,7 +73,7 @@ description: "Ateliers de pizza napolitaine, cours de cuisine à domicile et piz
         <div class="card__body">
           <h3 class="card__title" id="offre-pizza-party">Pizza party</h3>
           <p class="card__text">Je prépare les pizzas de vos invités sur place.</p>
-          <p class="card__price">Sur devis.</p>
+          <p class="card__price">À partir de {{ prix.partyDes }} € par personne, sur devis.</p>
           <a class="card__more" href="/pizza-party-domicile-lyon" aria-describedby="offre-pizza-party">Voir la pizza party <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </li>
@@ -76,6 +82,9 @@ description: "Ateliers de pizza napolitaine, cours de cuisine à domicile et piz
     <p class="offers__estimate"><a href="/preparer-mon-atelier" class="btn btn--secondary">{{ site.ctaEstimer }}</a></p>
   </div>
 </section>
+{% include "comparatif.njk" %}
+
+{% include "avis-strip.njk" %}
 
 
 <section class="section section--cream">
@@ -143,7 +152,6 @@ description: "Ateliers de pizza napolitaine, cours de cuisine à domicile et piz
 
 {% include "blog-strip.njk" %}
 
-{% include "avis-strip.njk" %}
 
 <section class="section section--cream section--center" id="contact">
   <div class="container">

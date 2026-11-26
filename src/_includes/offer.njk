@@ -37,6 +37,8 @@ layout: base.njk
 
 {{ content | safe }}
 
+{% if offre != "pizza-party" %}{% include "comparatif.njk" %}{% endif %}
+
 <section class="section section--green tarif">
   <div class="container">
     <h2 class="tarif__title">{{ tarifTitle }}</h2>
@@ -51,6 +53,8 @@ layout: base.njk
     </p>
   </div>
 </section>
+
+{% include "avis-strip.njk" %}
 
 <nav class="related" aria-label="Voir aussi">
   <div class="container">

@@ -1,7 +1,7 @@
 ---
 titre: "Pâte à pizza qui colle, qui ne lève pas, qui se déchire : les erreurs de débutant"
 description: "Pâte qui colle, qui ne lève pas ou qui se déchire : les causes les plus fréquentes et comment les corriger pour réussir une pizza maison au bord gonflé."
-date: 2026-11-20
+date: 2026-12-25
 validé: false
 sujet: erreurs-debutant
 offre: atelier

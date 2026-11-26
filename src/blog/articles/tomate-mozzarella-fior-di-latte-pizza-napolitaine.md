@@ -1,7 +1,7 @@
 ---
 titre: "Tomate et mozzarella : pourquoi de la fior di latte sur une pizza napolitaine ?"
 description: "Fior di latte, mozzarella di bufala, tomates pelées : ce que dit le cahier des charges de la pizza napolitaine et comment choisir pour une pizza maison."
-date: 2026-12-04
+date: 2026-11-27
 validé: true
 sujet: ingredients
 offre: initiation

@@ -12,7 +12,7 @@ photos:
 sansSourceExterne: true
 questions:
   - q: "À partir de quel prix ?"
-    a: "Une pizza party se fait sur devis. Comme chaque événement est différent, le prix exact se fixe avec vous, après votre demande."
+    a: "Une pizza party se fait sur devis, à partir de 15 € par personne. Comme chaque événement est différent, le prix exact se fixe avec vous, après votre demande."
   - q: "Le déplacement est-il compris ?"
     a: "Je me déplace dans toute la région lyonnaise. Selon la distance, des frais de déplacement peuvent s'ajouter ; je les précise dans le devis. Le stationnement payant est facturé au prix réel."
   - q: "Que dois-je acheter pour la soirée ?"

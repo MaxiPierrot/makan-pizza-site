@@ -80,6 +80,7 @@
 {{ content | safe }}
 </main>
 {% include "footer.njk" %}
+{% if not nofab %}<div class="mobile-cta"><a href="/contact" class="btn btn--primary">Demander une date</a></div>{% endif %}
 {% if not nofab %}<a class="whatsapp-fab" href="{{ site.whatsappBase }}?text={{ (whatsappText or site.whatsappText) | urlencode }}" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp à Makan Pizza">{% include "wa-icon.njk" %}</a>{% endif %}
 <script src="/assets/js/script.js"></script>
 </body>

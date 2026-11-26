@@ -1,7 +1,7 @@
 ---
 titre: "Garnir une pizza en hiver : des ingrédients de saison, simples et de qualité"
 description: "Comment choisir les garnitures d'une pizza maison au fil des saisons, et surtout en hiver : peu d'ingrédients, de saison, bien préparés et posés au bon moment."
-date: 2026-12-11
+date: 2027-01-15
 validé: false
 sujet: ingredients
 offre: initiation

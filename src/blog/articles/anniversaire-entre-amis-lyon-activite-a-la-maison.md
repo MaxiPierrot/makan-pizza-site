@@ -1,7 +1,7 @@
 ---
 titre: "Anniversaire entre amis à Lyon : idées d'activités à la maison"
 description: "Fêter un anniversaire à la maison à Lyon : atelier pizza, pizza party ou anniversaire d'enfant. Comment choisir selon le nombre d'invités et l'ambiance."
-date: 2026-11-06
+date: 2027-01-01
 validé: false
 sujet: anniversaire
 offre: atelier

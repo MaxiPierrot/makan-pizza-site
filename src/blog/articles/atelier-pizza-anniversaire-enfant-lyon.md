@@ -42,10 +42,10 @@ L'atelier se déroule chez vous, si bien que les enfants restent dans un lieu qu
 J'arrive avec les ingrédients de base et le matériel nécessaire. L'atelier suit trois temps, que j'adapte à l'âge des enfants :
 
 1. **La pâte.** Je montre comment former une boule de pâte, puis chaque enfant façonne la sienne.
-
-[À COMPLÉTER PAR PIERRE : ce que tu adaptes pour les plus jeunes, par exemple une pâte déjà préparée]
 2. **La garniture.** Chacun étale sa pâte à la main et choisit ce qu'il y dépose parmi les ingrédients prévus.
 3. **La cuisson et la dégustation.** Je m'occupe du four. Les enfants regardent cuire leur pizza, puis la mangent ensemble.
+
+[À COMPLÉTER PAR PIERRE : ce que tu adaptes pour les plus jeunes, par exemple une pâte déjà préparée]
 
 Quand le groupe dépasse 8 enfants, les enfants travaillent en binôme. Une pizza suffit pour deux enfants, et le travail à deux permet à chacun de participer à toutes les étapes.
 

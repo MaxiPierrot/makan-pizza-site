@@ -1,7 +1,7 @@
 ---
 titre: "Offrir un atelier pizza à Noël à Lyon : une idée de cadeau à vivre"
 description: "Offrir un atelier pizza à domicile pour Noël à Lyon, en couple, en famille ou entre amis : à qui l'offrir, comment fonctionne le bon cadeau et comment se passe l'atelier."
-date: 2026-11-27
+date: 2026-12-04
 validé: false
 sujet: noel-cadeau
 offre: atelier

@@ -27,10 +27,13 @@ heroCta: { label: "Offrir un atelier", href: "/contact?atelier=bon-cadeau" }
     <ul class="bon-offres">
       <li><strong>Bases de la pizza maison</strong> : {{ prix.bases }} € par personne, avec le four de la maison. Pour 4 personnes : {{ prix.basesGroupeMin }} €.{% if prix.noel %} Pour Noël, une pierre à pizza est offerte à l'hôte.{% endif %}</li>
       <li><strong>Initiation à la pizza napolitaine</strong> : {{ prix.initiation }} € par personne, avec mon four. Pour 4 personnes : {{ prix.initiationGroupeMin }} €.</li>
+      <li><strong>Un montant libre</strong> : à partir de {{ prix.bonMontantMin }} €, à utiliser sur l'atelier de son choix. Pratique si vous ne savez pas encore combien de personnes seront présentes.</li>
     </ul>
-    <p>Un atelier réunit de {{ prix.minPersonnes }} à {{ prix.maxPossible }} personnes ; il est facturé à partir de {{ prix.minPersonnes }} personnes. Vous choisissez l'atelier et le nombre de personnes. Si vous préférez offrir un montant ou une pizza party, écrivez-moi et nous trouverons ensemble la formule qui convient.</p>
+    <p>Un atelier réunit de {{ prix.minPersonnes }} à {{ prix.maxPossible }} personnes ; il est facturé à partir de {{ prix.minPersonnes }} personnes. Vous choisissez l'atelier et le nombre de personnes. Pour offrir une pizza party, écrivez-moi et nous trouverons ensemble la formule qui convient.</p>
   </div>
 </section>
+
+{% include "avis-strip.njk" %}
 
 <section class="section section--cream">
   <div class="container">

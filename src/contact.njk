@@ -15,7 +15,7 @@ nofab: true
   <div class="container">
     <p class="contact-quick">Plus rapide : <a class="wa-link" href="{{ site.whatsappBase }}?text={{ whatsappText | urlencode }}" target="_blank" rel="noopener">{% include "wa-icon.njk" %}WhatsApp</a> ou <a href="tel:{{ site.phoneIntl }}">{{ site.phone }}</a></p>
     <div class="estimate-band">
-      <p><strong>Votre projet est déjà défini ?</strong> Répondez à quelques questions et obtenez une estimation du tarif, déplacement compris, en cinq minutes.</p>
+      <p><strong>Votre projet est déjà défini ?</strong> Répondez à quelques questions et obtenez aussitôt une estimation du tarif, déplacement compris.</p>
       <a href="/preparer-mon-atelier" class="btn btn--primary">{{ site.ctaEstimer }}</a>
     </div>
   </div>
@@ -48,6 +48,7 @@ nofab: true
           <option value="autre">Autre</option>
         </select>
       </div>
+      <p class="prep__hint" data-bon-champs hidden>Bases de la pizza maison : {{ prix.bases }} € par personne ; initiation à la pizza napolitaine : {{ prix.initiation }} € par personne (4 personnes minimum), ou un montant libre à partir de {{ prix.bonMontantMin }} €. Précisez votre choix dans le message. Règlement par virement, bon envoyé en PDF le jour même. <a href="/bon-cadeau">Tout savoir sur le bon cadeau</a></p>
       <div class="form__cols" id="bon-champs" data-bon-champs hidden>
         <div class="form__row">
           <label for="pour-qui">Pour qui (prénom)</label>
@@ -92,7 +93,6 @@ nofab: true
       <p class="form__legend"><span class="req" aria-hidden="true">*</span> Champ obligatoire</p>
       <div class="prep__send-error" role="alert" data-erreur hidden></div>
       <button type="submit" class="btn btn--primary">Envoyer ma demande</button>
-      <button type="button" class="btn btn--secondary" data-export>Exporter ma demande</button>
       <p class="prep__hint">Écrivez directement sur cette page. Votre message est enregistré sur cet appareil au fil de la saisie et réapparaît si la page se recharge.</p>
     </form>
 

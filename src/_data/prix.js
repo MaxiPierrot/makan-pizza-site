@@ -4,6 +4,7 @@
 // et par les articles du blog ({{ prix.bases }} dans le texte).
 const bases = 59; // atelier Bases, euros par personne
 const initiation = 69; // initiation napolitaine, euros par personne
+const partyDes = 15; // pizza party : « à partir de 15 € par personne », sur devis (décision de Pierre, 26 nov. 2026)
 const minPersonnes = 4;
 const maxPersonnes = 6;
 // Offre de Noël : seules dates à changer si la sortie du site glisse (format "AAAA-MM-JJ", entre guillemets :
@@ -17,6 +18,7 @@ const maintenant = new Date();
 module.exports = {
   bases,
   initiation,
+  partyDes,
   minPersonnes,
   maxPersonnes,
   basesGroupeMin: bases * minPersonnes,
@@ -36,6 +38,7 @@ module.exports = {
   acomptePct: 30,
   // Bons cadeaux (page /bon-cadeau, CGV, FAQ, bandeau de l'accueil). Valeurs à confirmer par Pierre (9 nov. 2026).
   bonValiditeMois: 12,
+  bonMontantMin: 50, // bon à montant libre (décision de Pierre, 26 nov. 2026 ; minimum de 50 € à confirmer)
   // Offre de Noël : bandeau de l'accueil et de /bon-cadeau jusqu'au 24 décembre inclus.
   // Calculé à la construction du site : le bandeau disparaît à la reconstruction du 25 décembre (jour d'article).
   // NOEL=1 force l'affichage pour un aperçu local, jamais sur Netlify.

@@ -31,7 +31,7 @@ document.querySelectorAll('form[data-sauvegarde]').forEach((form) => {
   const afficherErreur = (msg) => { errBox.textContent = msg; errBox.hidden = false; };
   const masquerErreur = () => { errBox.hidden = true; };
 
-  form.querySelector('[data-export]').addEventListener('click', () => {
+  form.querySelector('[data-export]')?.addEventListener('click', () => {
     const lignes = Object.entries(lire()).map(([k, v]) => `${k} : ${v}`).join('\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([lignes], { type: 'text/plain;charset=utf-8' }));
@@ -58,7 +58,7 @@ document.querySelectorAll('form[data-sauvegarde]').forEach((form) => {
       } catch (e) { /* réseau coupé : on réessaie */ }
     }
     envoi = false;
-    afficherErreur("Votre demande n'a PAS été envoyée, car le serveur ne répond pas. Vos réponses sont conservées sur cet appareil. Vous pouvez réessayer avec le bouton « Envoyer ma demande », ou utiliser le bouton « Exporter », puis envoyer le fichier par WhatsApp ou par e-mail à contact@makanpizza.com.");
+    afficherErreur("Votre demande n'a PAS été envoyée, car le serveur ne répond pas. Vos réponses sont conservées sur cet appareil. Vous pouvez réessayer avec le bouton « Envoyer ma demande », ou m'écrire par WhatsApp ou par e-mail à contact@makanpizza.com.");
     window.addEventListener('online', envoyer, { once: true }); // nouvel essai automatique au retour du réseau
   }
 

@@ -58,8 +58,7 @@ if (requestType) document.addEventListener('DOMContentLoaded', () => {
     requestType.value = known.includes(wanted) ? wanted : 'autre';
   }
   // Champs « Pour qui » et « De la part de », seulement pour un bon cadeau
-  const bon = document.querySelector('[data-bon-champs]');
-  const majBon = () => { if (bon) bon.hidden = requestType.value !== 'bon-cadeau'; };
+  const majBon = () => document.querySelectorAll('[data-bon-champs]').forEach((b) => { b.hidden = requestType.value !== 'bon-cadeau'; });
   requestType.addEventListener('change', majBon);
   majBon();
   setTimeout(majBon, 300); // après la restauration des réponses enregistrées
