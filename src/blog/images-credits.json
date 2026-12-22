@@ -316,5 +316,19 @@
     "verifieLe": "2026-11-09",
     "largeur": 1600,
     "hauteur": 1208
+  },
+  "ice-cube-mini-panuozzi-sur-ardoise": {
+    "source": "Makan Pizza",
+    "auteur": "Makan Pizza",
+    "licence": "Photo de Makan Pizza",
+    "largeur": 525,
+    "hauteur": 700
+  },
+  "ice-cube-deux-amis-au-comptoir": {
+    "source": "Makan Pizza",
+    "auteur": "Makan Pizza",
+    "licence": "Photo de Makan Pizza",
+    "largeur": 935,
+    "hauteur": 825
   }
 }
