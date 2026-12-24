@@ -1,0 +1,9 @@
+<table>
+  <caption>Levure fraîche en grammes, pour 1 kg de farine, pâte à 62 % d'eau et 3 % de sel</caption>
+  <thead><tr><th scope="col">Température de la pièce</th>{% for d in pate.durees %}<th scope="col">{{ d.label }}</th>{% endfor %}</tr></thead>
+  <tbody>
+    {%- for row in pate.tableau %}
+    <tr><th scope="row">{{ row.t }} °C</th>{% for c in row.cases %}<td>{{ c }} g</td>{% endfor %}</tr>
+    {%- endfor %}
+  </tbody>
+</table>

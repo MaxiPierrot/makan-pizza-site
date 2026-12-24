@@ -1,9 +1,12 @@
 ---
 titre: "T55, T65, 00, W : que veulent dire les chiffres sur un sac de farine ?"
-description: "T55, T65, 00 ou W : ce que mesurent vraiment les chiffres sur un sac de farine, et ce que dit le cahier des charges de la pizza napolitaine."
+seoTitre: "Farine à pizza : T55, T65, 00, W, laquelle ?"
+description: "Farine 00, T55, T65, force W : ce que signifient ces chiffres et comment choisir sa farine pour une pâte à pizza maison réussie."
 date: 2026-12-11
 validé: true
+enBref: "Le « T » français mesure la quantité de minéraux, donc de son, dans la farine. Le 00 italien suit la même logique avec d'autres limites, et le W exprime la force, c'est-à-dire la capacité à former un gluten résistant."
 sujet: farines
+calculateur: true
 offre: atelier
 aussi: [initiation]
 photo_pierre: false
@@ -43,13 +46,13 @@ sources:
     note: "Caractéristiques de la farine pour la pizza napolitaine STG : W de 220 à 380, absorption de 55 à 62, protéines de 11 à 12,5 g pour 100 g."
 questions:
   - q: "Faut-il de la farine italienne 00 pour faire une napolitaine ?"
-    a: "Pas nécessairement. Le 00 italien décrit la quantité de son et de minéraux (les cendres), et non la force de la farine. Pour une pizza, ce sont surtout la force boulangère et la quantité de protéines qui comptent. Pour la force, le cahier des charges de la napolitaine donne une plage de W de 220 à 380."
+    a: "Pas nécessairement. Le 00 italien décrit la quantité de son et de minéraux (les cendres), et non la force de la farine. Pour une pizza, ce sont surtout la force boulangère et la quantité de protéines qui comptent. Pour la force, la pizza napolitaine traditionnelle retient une plage de W de 220 à 380."
   - q: "Quelle farine française ressemble le plus à une farine 00 ?"
-    a: "Il n'existe pas d'équivalence exacte, car les deux classifications ne mesurent ni la même chose ni de la même façon. En France, le type se mesure aux cendres sur 100 g de farine. Je vous conseille donc de chercher avant tout une farine de blé tendre à fort taux de protéines."
+    a: "Il n'existe pas d'équivalence exacte, car les deux classifications ne mesurent ni la même chose ni de la même façon. En France, le type se mesure aux cendres sur 100 g de farine. Nous vous conseillons donc de chercher avant tout une farine de blé tendre à fort taux de protéines."
   - q: "Pourquoi un W plus élevé pour une biga ?"
     a: "La biga mûrit longtemps, au moins 16 heures, et la pâte obtenue fermente ensuite encore. Or, plus la fermentation est longue, plus le réseau de gluten doit résister. Les sources spécialisées recommandent donc un W supérieur à 300 pour une biga, en précisant qu'une farine de force moyenne (W 260 à 280) ne supporte pas la fermentation minimale de 16 heures."
   - q: "Quel W pour une pâte directe ?"
-    a: "Une pâte directe fermente moins longtemps qu'une pâte à la biga : une farine de force moyenne suffit donc. Pour ma part, j'utilise un W de 260 à 270. Cette valeur reste dans la fourchette de 220 à 380 du cahier des charges de la napolitaine."
+    a: "Une pâte directe fermente moins longtemps qu'une pâte à la biga : une farine de force moyenne suffit donc. Pour notre part, nous utilisons un W de 260 à 270. Cette valeur reste dans la fourchette de 220 à 380 retenue pour la pizza napolitaine traditionnelle."
   - q: "Où trouve-t-on la valeur W sur un sac ?"
     a: "Elle n'est pas toujours indiquée. Dans ce cas, regardez la ligne protéines du tableau nutritionnel. Plus elle est élevée, plus la farine a de chances d'être forte."
 related:
@@ -86,7 +89,7 @@ Le 00 est donc une farine très blanche, qui contient très peu de son, mais cel
 
 Le W décrit la force boulangère de la farine, c'est-à-dire sa capacité à former un réseau de gluten solide et élastique qui retient les gaz de la fermentation. Plus il est élevé, mieux la farine supporte une longue fermentation.
 
-Le cahier des charges de la pizza napolitaine STG fixe une fourchette de W de 220 à 380, avec une capacité d'absorption d'eau de 55 à 62 et des protéines de 11 à 12,5 g pour 100 g. Ce sont les caractéristiques de la farine de référence pour une pâte qui doit fermenter longtemps tout en gardant du volume au façonnage.
+La référence de la pizza napolitaine STG fixe une fourchette de W de 220 à 380, avec une capacité d'absorption d'eau de 55 à 62 et des protéines de 11 à 12,5 g pour 100 g. Ce sont les caractéristiques de la farine de référence pour une pâte qui doit fermenter longtemps tout en gardant du volume au façonnage.
 
 Le W n'est pas toujours indiqué sur les sacs vendus au grand public. Dans ce cas, la teneur en protéines indiquée dans le tableau nutritionnel constitue un indice utile, car une farine plus riche en protéines a plus de chances d'être forte.
 
@@ -94,25 +97,25 @@ Le W n'est pas toujours indiqué sur les sacs vendus au grand public. Dans ce ca
 
 Il n'existe pas une seule bonne réponse. Voici quelques repères pour vous orienter :
 
-- **Cherchez une farine de blé tendre,** avec une teneur en protéines autour de 11 à 12,5 g pour 100 g si elle est indiquée, comme dans le cahier des charges de la napolitaine.
+- **Cherchez une farine de blé tendre,** avec 11 g de protéines minimum conseillés pour 100 g si la teneur est indiquée. La pizza napolitaine traditionnelle retient de 11 à 12,5 g.
 - **Ne vous fiez pas au seul chiffre T ou 00.** Le T renseigne sur les cendres et le 00 sur la finesse, mais aucun des deux n'indique la force.
 - **Changez un paramètre à la fois.** Si vous changez de farine, gardez la même recette et la même durée afin de pouvoir comparer. Comme chaque farine absorbe plus ou moins d'eau, adaptez la quantité d'eau progressivement.
 - **Notez ce que vous faites.** En consignant la farine, la quantité d'eau et le temps de repos, vous pourrez comparer vos essais et progresser.
 
-## Ce que j'utilise : toujours du type 00, avec un W qui dépend de la méthode
+## Ce que nous utilisons : toujours du type 00, avec un W qui dépend de la méthode
 
-J'utilise toujours une farine de type 00 et je fais varier le W selon la façon dont je prépare la pâte.
+Nous utilisons toujours une farine de type 00 et nous faisons varier le W selon la façon dont nous préparons la pâte.
 
-- **Pour un simple empâtement (une pâte directe), je prends un W de 260 à 270.** On mélange la farine, l'eau, le sel et la levure en une seule fois, puis la pâte fermente quelques heures. Sur une telle durée, le réseau de gluten n'a pas besoin de tenir très longtemps, et une farine de force moyenne suffit. Cette valeur reste dans la fourchette de 220 à 380 du cahier des charges de la napolitaine.
-- **Quand je travaille avec une biga, je prends un W de 330 au minimum.** La biga est un pré-empâtement sec, préparé avec peu d'eau (autour de 44 à 50 % du poids de farine, selon les sources) et un peu de levure, qui mûrit au moins 16 heures, parfois 48 heures, avant de servir à faire la pâte. Comme la pâte qui en résulte fermente très longtemps, la farine doit être forte pour ne pas s'affaisser.
+- **Pour un simple empâtement (une pâte directe), nous prenons un W de 260 à 270.** On mélange la farine, l'eau, le sel et la levure en une seule fois, puis la pâte fermente quelques heures. Sur une telle durée, le réseau de gluten n'a pas besoin de tenir très longtemps, et une farine de force moyenne suffit. Cette valeur reste dans la fourchette de 220 à 380 retenue pour la pizza napolitaine traditionnelle.
+- **Quand nous travaillons avec une biga, nous prenons un W de 330 au minimum.** La biga est un pré-empâtement sec, préparé avec peu d'eau (autour de 44 à 50 % du poids de farine, selon les sources) et un peu de levure, qui mûrit au moins 16 heures, parfois 48 heures, avant de servir à faire la pâte. Comme la pâte qui en résulte fermente très longtemps, la farine doit être forte pour ne pas s'affaisser.
 
-Cette logique n'a rien d'arbitraire. Les professionnels qui décrivent la biga recommandent des farines équilibrées avec un W compris entre 280 et 380, et plus précisément un W supérieur à 300. L'un des articles que j'ai consultés ajoute qu'une biga faite avec une farine de force moyenne, W 260 à 280, ne garantit pas un excellent résultat, car cette farine ne supporte pas la fermentation minimale de la biga, soit 16 heures. En fixant mon minimum à 330, je garde une marge au-dessus de ce seuil de 300.
+Cette logique n'a rien d'arbitraire. Les professionnels qui décrivent la biga recommandent des farines équilibrées avec un W compris entre 280 et 380, et plus précisément un W supérieur à 300. L'un des articles que nous avons consultés ajoute qu'une biga faite avec une farine de force moyenne, W 260 à 280, ne garantit pas un excellent résultat, car cette farine ne supporte pas la fermentation minimale de la biga, soit 16 heures. En fixant notre minimum à 330, nous gardons une marge au-dessus de ce seuil de 300.
 
 Le principe à retenir est le suivant : **plus la fermentation est longue, plus la farine doit être forte.** Une fermentation courte demande un W moyen et une fermentation longue un W élevé. Ce qui compte n'est pas le chiffre en soi, mais l'accord entre la farine et le temps que vous donnez à la pâte.
 
 ## Pour aller plus loin
 
-C'est en travaillant la pâte avec les mains que l'on sent le mieux la différence entre deux farines. Dans l'[atelier Bases de la pizza maison](/atelier-pizza-lyon), nous préparons une pâte maison, et dans l'[initiation à la pizza napolitaine](/atelier-pizza-napolitaine-lyon), nous l'adaptons à la cuisson napolitaine dans un four à 500°C.
+C'est en travaillant la pâte avec les mains que l'on sent le mieux la différence entre deux farines. Dans l'[atelier Bases de la pizza maison](/atelier-pizza-lyon), nous préparons une pâte maison, et dans l'[initiation à la pizza napolitaine](/atelier-pizza-napolitaine-lyon), nous l'adaptons à la cuisson napolitaine dans un four à 500 °C.
 
 ## En résumé
 

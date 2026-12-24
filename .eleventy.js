@@ -8,6 +8,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/_headers": "_headers" });
   eleventyConfig.addPassthroughCopy({ "src/_redirects": "_redirects" });
   eleventyConfig.addPassthroughCopy({ "src/assets/images/og-makan-pizza.jpg": "assets/images/og-makan-pizza.jpg" });
+  eleventyConfig.addPassthroughCopy({ "src/assets/images/og-pate-a-pizza.jpg": "assets/images/og-pate-a-pizza.jpg" });
   eleventyConfig.addPassthroughCopy({ "src/assets/css": "assets/css" });
   eleventyConfig.addPassthroughCopy({ "src/assets/js": "assets/js" });
   eleventyConfig.addPassthroughCopy({ "src/assets/images/logo-trim.webp": "assets/images/logo-trim.webp" });

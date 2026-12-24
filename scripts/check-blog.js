@@ -29,7 +29,7 @@ for (const f of files) {
   for (const k of ["titre", "description", "date", "validé", "sujet", "offre", "photos"]) {
     if (data[k] === undefined) problems.push(`en-tête : « ${k} » manquant`);
   }
-  if (words < 800 || words > 1500) problems.push(`longueur ${words} mots (attendu : 800 à 1 500)`);
+  if (words < (data.court ? 300 : 800) || words > 1500) problems.push(`longueur ${words} mots (attendu : 800 à 1 500)`);
   if ((!data.sources || !data.sources.length) && !data.sansSourceExterne) problems.push("aucune source citée (ou sansSourceExterne: true si l'article ne repose que sur vos offres)");
   if (/[—–]/.test(raw)) problems.push("tiret long ou demi-cadratin trouvé");
   if (/\d\s?€/.test(content.replace(/\{\{[^}]*\}\}\s?€/g, ""))) problems.push("prix écrit en dur dans le texte (utiliser {{ prix.xxx }})");
@@ -45,6 +45,11 @@ for (const f of files) {
     if (!credits[p.fichier]) problems.push(`photo « ${p.fichier} » sans crédit dans images-credits.json`);
     if (!fs.existsSync(path.join(__dirname, "..", "src", "assets", "images", "blog", `${p.fichier}.webp`))) problems.push(`photo « ${p.fichier} » : fichier absent`);
     if (!p.alt) problems.push(`photo « ${p.fichier} » sans texte alternatif`);
+  }
+  if (data["validé"] === true) {
+    for (const m of content.matchAll(/\]\(\/blog\/([^)#]+)\)/g)) {
+      if (!fs.existsSync(path.join(dir, m[1] + ".md"))) problems.push(`validé: true mais lien vers un article absent : /blog/${m[1]}`);
+    }
   }
   const placeholders = (raw.match(/\[À (COMPLÉTER|CONFIRMER|DÉFINIR|DÉCIDER|FAIRE RELIRE|VÉRIFIER)[^\]]*\]/g) || []).length;
   if (data["validé"] === true && placeholders) problems.push(`validé: true mais ${placeholders} passage(s) entre crochets`);

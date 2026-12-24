@@ -14,33 +14,33 @@ questions:
   - q: "À partir de quel prix ?"
     a: "Une pizza party se fait sur devis, à partir de 15 € par personne. Comme chaque événement est différent, le prix exact se fixe avec vous, après votre demande."
   - q: "Le déplacement est-il compris ?"
-    a: "Je me déplace dans toute la région lyonnaise. Selon la distance, des frais de déplacement peuvent s'ajouter ; je les précise dans le devis. Le stationnement payant est facturé au prix réel."
+    a: "Nous nous déplaçons dans toute la région lyonnaise. Selon la distance, des frais de déplacement peuvent s'ajouter ; nous les précisons dans le devis. Le stationnement payant est facturé au prix réel."
   - q: "Que dois-je acheter pour la soirée ?"
-    a: "Vous n'avez rien à acheter pour les pizzas, puisque je m'occupe des ingrédients, de la pâte, du four, de la préparation et de la cuisson sur place."
+    a: "Vous n'avez rien à acheter pour les pizzas, puisque nous nous occupons des ingrédients, de la pâte, du four, de la préparation et de la cuisson sur place."
   - q: "Comment réserver ?"
-    a: "Indiquez-moi la date souhaitée, le nombre de personnes et l'occasion, par formulaire ou par téléphone."
+    a: "Indiquez-nous la date souhaitée, le nombre de personnes et l'occasion, par formulaire ou par téléphone."
 related:
   - { label: "La pizza party à domicile", href: "/pizza-party-domicile-lyon" }
   - { label: "Atelier ou pizza party : lequel choisir ?", href: "/blog/atelier-pizza-ou-pizza-party-lequel-choisir" }
   - { label: "Demander un devis", href: "/contact?atelier=pizza-party" }
 ---
-Une pizza party à domicile se fait sur devis. Son prix dépend surtout du nombre d'invités, des pizzas choisies, du temps dont je dispose et de la distance.
+Une pizza party à domicile se fait sur devis. Son prix dépend surtout du nombre d'invités, des pizzas choisies, du temps dont nous disposons et de la distance.
 
 ## Pourquoi un devis plutôt qu'un prix fixe ?
 
 Chaque événement est différent. Un anniversaire dans un jardin et un repas de famille dans un appartement ne demandent pas le même travail, car le nombre de pizzas, la place disponible pour le four et le temps que vous voulez consacrer à la soirée changent d'un cas à l'autre.
 
-Je préfère donc vous adresser un devis adapté à votre demande, plutôt que d'afficher une grille qui ne dit rien de votre soirée. Je vous l'envoie sous 24 h après votre demande.
+Nous préférons donc vous adresser un devis adapté à votre demande, plutôt que d'afficher une grille qui ne dit rien de votre soirée. Nous vous l'envoyons sous 24 h après votre demande.
 
 ## Pourquoi un prix de départ ?
 
-Même pour une petite soirée, la prestation demande du travail avant et après l'événement. J'achète les ingrédients et je prépare la pâte quelques jours avant, je me déplace avec le four et le matériel, puis je prépare et je cuis les pizzas sur place. C'est ce travail, et non le seul nombre de pizzas, qui explique l'existence d'un prix de départ.
+Même pour une petite soirée, la prestation demande du travail avant et après l'événement. Nous achetons les ingrédients et nous préparons la pâte quelques jours avant, nous nous déplaçons avec le four et le matériel, puis nous préparons et nous cuisons les pizzas sur place. C'est ce travail, et non le seul nombre de pizzas, qui explique l'existence d'un prix de départ.
 
 ## Ce qui fait varier le prix
 
 ### Le nombre d'invités
 
-Il s'agit du premier critère. Plus il y a d'invités, plus il faut d'ingrédients, de pâtons et de cuissons. Le nombre de pizzas dépend à la fois du nombre d'invités et du temps dont je dispose. Je vous indique dans le devis ce qui est réaliste.
+Il s'agit du premier critère. Plus il y a d'invités, plus il faut d'ingrédients, de pâtons et de cuissons. Le nombre de pizzas dépend à la fois du nombre d'invités et du temps dont nous disposons. Nous vous indiquons dans le devis ce qui est réaliste.
 
 ### Le choix des pizzas
 
@@ -48,25 +48,25 @@ Le prix dépend aussi des pizzas retenues, que nous choisissons ensemble dans la
 
 ### La durée
 
-Les pizzas sortent du four au fil de la soirée, une cuisson après l'autre. Plus vous souhaitez de pizzas, plus ma présence doit donc durer. Indiquez-moi les horaires de début et de fin souhaités, car le temps disponible détermine le nombre de pizzas réalisable.
+Les pizzas sortent du four au fil de la soirée, une cuisson après l'autre. Plus vous souhaitez de pizzas, plus notre présence doit donc durer. Indiquez-nous les horaires de début et de fin souhaités, car le temps disponible détermine le nombre de pizzas réalisable.
 
-Pour éviter l'attente, je peux aussi proposer des focaccias préparées à l'avance, par exemple pour l'apéritif, afin que vos invités aient quelque chose à manger pendant que les premières pizzas cuisent. D'autres solutions sont possibles selon votre soirée.
+Pour éviter l'attente, nous pouvons aussi proposer des focaccias préparées à l'avance, par exemple pour l'apéritif, afin que vos invités aient quelque chose à manger pendant que les premières pizzas cuisent. D'autres solutions sont possibles selon votre soirée.
 
 ### La distance
 
-Je me déplace dans toute la région lyonnaise. Selon la distance, des frais de déplacement peuvent s'ajouter ; je les précise dans le devis. Le stationnement payant est facturé au prix réel. Si vous connaissez une place gratuite près du lieu de la soirée, je vous remercie de me l'indiquer.
+Nous nous déplaçons dans toute la région lyonnaise. Selon la distance, des frais de déplacement peuvent s'ajouter ; nous les précisons dans le devis. Le stationnement payant est facturé au prix réel. Si vous connaissez une place gratuite près du lieu de la soirée, nous vous remercions de nous l'indiquer.
 
 ### Un événement sur mesure
 
-La prestation s'adapte à l'événement. Lors d'un mariage, par exemple, selon leur nombre, les enfants peuvent préparer leur propre pizza pendant que les parents profitent de leur repas entre adultes. Pour un anniversaire ou une soirée à thème, je peux adapter les recettes à votre thème ou composer un menu pensé pour l'occasion. Décrivez-moi vos envies, afin que je les intègre au devis.
+La prestation s'adapte à l'événement. Lors d'un mariage, par exemple, selon leur nombre, les enfants peuvent préparer leur propre pizza pendant que les parents profitent de leur repas entre adultes. Pour un anniversaire ou une soirée à thème, nous pouvons adapter les recettes à votre thème ou composer un menu pensé pour l'occasion. Décrivez-nous vos envies, afin que nous les intégrions au devis.
 
 ### Les allergies et les régimes
 
-Signalez-les-moi dès la demande, afin que j'en tienne compte dans le devis. En cas d'allergie sévère, parlons-en avant de réserver.
+Signalez-les-nous dès la demande, afin que nous en tenions compte dans le devis. En cas d'allergie sévère, parlons-en avant de réserver.
 
 ## Ce que comprend le prix
 
-Je m'occupe de tout, qu'il s'agisse des ingrédients, de la pâte, du four, de la préparation ou de la cuisson des pizzas sur place. Vous n'avez donc rien à acheter pour les pizzas, et vous restez avec vos invités pendant qu'elles sortent du four.
+Nous nous occupons de tout, qu'il s'agisse des ingrédients, de la pâte, du four, de la préparation ou de la cuisson des pizzas sur place. Vous n'avez donc rien à acheter pour les pizzas, et vous restez avec vos invités pendant qu'elles sortent du four.
 
 ## Comment comparer deux devis
 
@@ -82,7 +82,7 @@ Un devis clair répond à tous ces points sans que vous ayez à les demander.
 
 ## Les informations qui permettent un devis précis
 
-Plus votre demande est complète, plus mon devis sera précis. Pour obtenir un devis sans échanges supplémentaires, indiquez-moi les éléments suivants :
+Plus votre demande est complète, plus notre devis sera précis. Pour obtenir un devis sans échanges supplémentaires, indiquez-nous les éléments suivants :
 
 - la date, et l'horaire de début souhaité ;
 - le nombre d'invités ;
@@ -91,12 +91,12 @@ Plus votre demande est complète, plus mon devis sera précis. Pour obtenir un d
 - les allergies ou les régimes à connaître ;
 - ce que vous avez déjà en tête pour les pizzas, sachant que nous pouvons aussi les choisir ensemble dans la carte.
 
-Le formulaire de contact reprend l'essentiel de ces points. Vous pouvez également me joindre par téléphone.
+Le formulaire de contact reprend l'essentiel de ces points. Vous pouvez également nous joindre par téléphone.
 
 ## Comment demander un devis
 
-1. Indiquez-moi la date souhaitée, le nombre d'invités et l'occasion, par [formulaire](/contact?atelier=pizza-party) ou par téléphone.
-2. Je vous envoie un devis détaillé et la liste de ce qu'il faut prévoir de votre côté.
-3. Le jour venu, j'arrive avec tout le matériel et mon four, et vous profitez simplement de vos invités.
+1. Indiquez-nous la date souhaitée, le nombre d'invités et l'occasion, par [formulaire](/contact?atelier=pizza-party) ou par téléphone.
+2. Nous vous envoyons un devis détaillé et la liste de ce qu'il faut prévoir de votre côté.
+3. Le jour venu, nous arrivons avec tout le matériel et notre four, et vous profitez simplement de vos invités.
 
 Si vous hésitez sur la formule, un atelier peut être plus adapté pour un groupe de {{ prix.maxPossible }} personnes au plus. L'article [atelier pizza ou pizza party](/blog/atelier-pizza-ou-pizza-party-lequel-choisir) vous aidera à choisir. Pour une pizza party, toutes les informations se trouvent sur [la page dédiée](/pizza-party-domicile-lyon).

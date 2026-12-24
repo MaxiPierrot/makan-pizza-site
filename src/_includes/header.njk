@@ -16,7 +16,13 @@
         </ul>
       </li>
       <li><a href="/pizza-party-domicile-lyon"{% if path == "/pizza-party-domicile-lyon" %} aria-current="page"{% endif %}>Pizza party</a></li>
-      <li><a href="/galerie"{% if path == "/galerie" %} aria-current="page"{% endif %}>Galerie</a></li>
+      <li class="has-sub">
+        <a href="/calculateur-pate-a-pizza"{% if path == "/calculateur-pate-a-pizza" %} aria-current="page"{% endif %}>Calculer ma pâte</a>
+        <ul class="site-nav__sub">
+          <li><a href="/calculateur-pate-a-pizza"{% if path == "/calculateur-pate-a-pizza" %} aria-current="page"{% endif %}>Calculateur de pâte</a></li>
+          <li><a href="/recettes/pate-a-pizza-napolitaine"{% if path == "/recettes/pate-a-pizza-napolitaine" %} aria-current="page"{% endif %}>La recette pas à pas</a></li>
+        </ul>
+      </li>
       <li><a href="/a-propos"{% if path == "/a-propos" %} aria-current="page"{% endif %}>À propos</a></li>
       <li><a href="/faq"{% if path == "/faq" %} aria-current="page"{% endif %}>FAQ</a></li>
       {%- if collections.articles.length %}
@@ -24,7 +30,7 @@
       {%- endif %}
       <li><a href="/contact"{% if path == "/contact" %} aria-current="page"{% endif %}>Contact</a></li>
       <li class="site-nav__estimate-item"><a href="/preparer-mon-atelier" class="btn btn--secondary">{{ site.ctaEstimer }}</a></li>
-      <li class="site-nav__cta-item">{% if prix.noel %}<a href="/contact?atelier=bon-cadeau" class="btn btn--primary">Offrir un atelier</a>{% else %}<a href="/contact" class="btn btn--primary">Demander une date</a>{% endif %}</li>
+      <li class="site-nav__cta-item">{% if prix.noel %}<a href="/contact?atelier=bon-cadeau" class="btn btn--primary">Offrir un atelier</a>{% else %}<a href="/contact" class="btn btn--primary">Demander un devis</a>{% endif %}</li>
     </ul>
   </div>
 </nav>

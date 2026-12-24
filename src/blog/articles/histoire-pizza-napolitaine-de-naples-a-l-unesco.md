@@ -36,7 +36,7 @@ related:
 ---
 La pizza napolitaine est reconnue à deux niveaux. En 2010, l'Union européenne a enregistré « Pizza Napoletana » comme spécialité traditionnelle garantie (STG), puis, en 2017, l'UNESCO a inscrit l'art du pizzaiolo napolitain sur la Liste représentative du patrimoine culturel immatériel de l'humanité. Chacun à sa manière, ces deux textes retracent aussi son origine.
 
-Je m'appuie ici sur ces documents officiels, en précisant chaque fois qu'une information provient d'un dossier présenté par ses défenseurs.
+Nous nous appuyons ici sur ces documents officiels, en précisant chaque fois qu'une information provient d'un dossier présenté par ses défenseurs.
 
 ## Les premières traces : tomate et pizza, vers 1715-1725
 
@@ -46,7 +46,7 @@ Le cahier des charges de la STG, rédigé par les demandeurs italiens, situe l'a
 
 Toujours selon ce texte, les premières pizzerias sont apparues à Naples, et le produit y est resté une spécialité de la ville pendant longtemps, jusqu'au milieu du XXe siècle. Dès le XVIIIe siècle, plusieurs boutiques appelées pizzerias y étaient actives.
 
-Le dossier rapporte également une anecdote selon laquelle leur réputation serait parvenue jusqu'au roi de Naples, Ferdinand de Bourbon, qui aurait rompu l'étiquette de la cour pour goûter cette spécialité dans l'une des pizzerias les plus renommées. Je n'ai toutefois pas pu vérifier cette histoire ailleurs que dans le dossier.
+Le dossier rapporte également une anecdote selon laquelle leur réputation serait parvenue jusqu'au roi de Naples, Ferdinand de Bourbon, qui aurait rompu l'étiquette de la cour pour goûter cette spécialité dans l'une des pizzerias les plus renommées. Nous n'avons toutefois pas pu vérifier cette histoire ailleurs que dans le dossier.
 
 {% blogphoto "pizza-napolitaine-four-a-bois-cuisson" %}
 
@@ -54,7 +54,7 @@ Le dossier rapporte également une anecdote selon laquelle leur réputation sera
 
 Le même texte cite deux pizzas classiques de Naples. Il date la marinara de 1734 et la margherita de 1796-1810, en ajoutant que cette dernière aurait été offerte à la reine d'Italie lors d'une visite à Naples en 1889, en raison de ses couleurs (tomate, mozzarella, basilic) qui rappellent le drapeau italien.
 
-Je reste prudent sur ces dates, car elles proviennent d'un dossier de candidature et non d'une étude d'historien. L'histoire de la margherita de 1889, en particulier, fait débat. On peut seulement affirmer que le texte officiel la rapporte.
+Nous restons prudents sur ces dates, car elles proviennent d'un dossier de candidature et non d'une étude d'historien. L'histoire de la margherita de 1889, en particulier, fait débat. On peut seulement affirmer que le texte officiel la rapporte.
 
 ## 1984, 2010 : écrire les règles
 
@@ -72,9 +72,9 @@ L'UNESCO souligne aussi la transmission des savoir-faire, qui passent surtout pa
 
 ## Et chez vous, à Lyon ?
 
-Ces textes décrivent une tradition liée au four à bois, qui n'est pas celle que je pratique. Mon four est électrique et monte jusqu'à 500°C. Je ne prétends donc pas faire des pizzas STG : mon objectif est de réaliser une bonne pizza napolitaine à la maison.
+Ces textes décrivent une tradition liée au four à bois, qui n'est pas celle que nous pratiquons. Notre four est électrique et monte jusqu'à 500 °C. Nous ne prétendons donc pas faire des pizzas STG : notre objectif est de réaliser une bonne pizza napolitaine à la maison.
 
-De l'UNESCO, je retiens l'idée que la pizza se transmet par la pratique, avec les mains. C'est ainsi que je travaille en atelier. Dans l'[initiation à la pizza napolitaine](/atelier-pizza-napolitaine-lyon), nous travaillons une pâte à longue fermentation, puis nous la cuisons dans un four à 500°C, en 90 secondes environ. Dans l'[atelier Bases de la pizza maison](/atelier-pizza-lyon), vous apprenez à faire une pâte maison avec votre propre four.
+De l'UNESCO, nous retenons l'idée que la pizza se transmet par la pratique, avec les mains. C'est ainsi que nous travaillons en atelier. Dans l'[initiation à la pizza napolitaine](/atelier-pizza-napolitaine-lyon), nous travaillons une pâte à longue fermentation, puis nous la cuisons dans un four à 500 °C, en 90 secondes environ. Dans l'[atelier Bases de la pizza maison](/atelier-pizza-lyon), vous apprenez à faire une pâte maison avec votre propre four.
 
 ## Ce qu'il faut retenir
 

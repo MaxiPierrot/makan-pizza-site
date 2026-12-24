@@ -1,0 +1,24 @@
+---
+layout: page.njk
+path: /apercu-google
+crumb: "Aperçu Google"
+title: "Aperçu Google des articles | Makan Pizza"
+h1: "Aperçu Google des articles"
+lead: "Page de travail, visible seulement dans l'aperçu : le titre de la page, l'adresse et la description telles que Google les affichera. Au-delà de 60 caractères pour le titre et 160 pour la description, Google coupe."
+noindex: true
+sitemap: false
+---
+<section class="section">
+  <div class="container calc__text">
+    {%- for a in collections.articles %}
+    {%- set t = (a.data.seoTitre or a.data.titre) + " | Makan Pizza" %}
+    {%- set d = a.data.description | prixTokens %}
+    <div class="apercu-g">
+      <p class="apercu-g__url">makanpizza.com › blog › {{ a.fileSlug }}</p>
+      <p class="apercu-g__titre">{{ t }}</p>
+      <p class="apercu-g__desc">{{ d }}</p>
+      <p class="prep__hint">Titre : {{ t | length }} caractères{% if t | length > 60 %} (trop long){% endif %} · Description : {{ d | length }} caractères{% if d | length > 160 %} (trop longue){% endif %} · {% if a.data.brouillon %}brouillon{% else %}publié{% endif %} · <a href="{{ a.data.path }}">voir l'article</a></p>
+    </div>
+    {%- endfor %}
+  </div>
+</section>

@@ -1,0 +1,259 @@
+---
+layout: page.njk
+permalink: /calculateur-pate-a-pizza.html
+path: /calculateur-pate-a-pizza
+crumb: "Calculateur de pâte à pizza"
+nofab: true
+title: "Calculateur de pâte à pizza : doses et planning | Makan Pizza"
+description: "Calculateur gratuit de pâte à pizza : levure fraîche ou sèche, farine, eau et sel selon le nombre de pizzas, l'heure du repas et la température. Planning inclus."
+h1: "Calculateur de pâte à pizza"
+ogImage: /assets/images/og-pate-a-pizza.jpg
+ogImageAlt: "Pizza margherita de Pierre, au bord gonflé et tacheté"
+lead: "Indiquez le nombre de pizzas et l'heure du repas : le calculateur vous indique la recette au gramme près et l'heure de chaque étape. Pour 6 pizzas de 30 cm et une pâte préparée la veille, comptez 964 g de farine, 598 g d'eau, 29 g de sel et 2,9 g de levure fraîche."
+questions:
+  - id: levure-1-kg
+    q: "Combien de levure pour 1 kg de farine ?"
+    a: "À 20 °C, comptez environ 3 g de levure fraîche par kilo de farine, que la pâte lève 8 h à température ambiante ou 24 h dont 18 h au réfrigérateur. Plus la pièce est chaude et plus la levée est longue, moins il en faut. Le tableau ci-dessus donne les doses de 18 à 22 °C."
+  - id: levure-seche
+    q: "Levure fraîche ou levure sèche : comment convertir ?"
+    a: "La levure sèche en sachet, dite instantanée, se dose à 40 % de la levure fraîche : 3 g de fraîche correspondent à environ 1,2 g de sèche. La levure sèche active, en grains, se dose à la moitié et se réhydrate d'abord dans un peu d'eau tiède. Le calculateur fait la conversion selon la levure choisie."
+  - id: refrigerateur
+    q: "Pourquoi laisser la pâte au réfrigérateur ?"
+    a: "Le froid ralentit la levure sans arrêter le travail de la pâte. Elle gagne en goût, se tient mieux et s'étale plus facilement. C'est la méthode que nous présentons dans nos ateliers : pâte préparée la veille au soir, une nuit au réfrigérateur, puis quelques heures à température ambiante avant le repas."
+  - id: express
+    q: "Peut-on faire une pâte à pizza en 3 heures ?"
+    a: "Oui, avec davantage de levure et une pièce tempérée. La pâte sera bonne, mais moins parfumée et un peu moins légère qu'une pâte de 24 h. Choisissez « Express 3 h » : le calculateur augmente la dose de levure en conséquence."
+  - id: four-maison
+    q: "Ma pâte convient-elle à un four maison ?"
+    a: "Oui. Préchauffez le four à sa température maximale pendant 45 minutes à 1 heure, avec une pierre posée au milieu du four, et comptez 5 à 8 minutes de cuisson par pizza, plus 5 minutes entre deux pizzas pour que la pierre reprenne sa chaleur. Pour une cuisson de 90 secondes, il faut un four à pizza. C'est ce que nous apportons lors de l'[initiation à la pizza napolitaine](/atelier-pizza-napolitaine-lyon)."
+  - id: temperature-piece
+    q: "Quelle température de pièce choisir ?"
+    a: "Celle de la pièce où la pâte lève, relevée avec un simple thermomètre d'ambiance : le calculateur accepte de 16 à 28 °C. Plus la pièce est chaude, moins il faut de levure. Pour une pâte de 24 h, la dose à 24 °C est environ moitié moindre qu'à 18 °C."
+  - id: doses-differentes
+    q: "Pourquoi les doses de levure diffèrent-elles d'une recette à l'autre ?"
+    a: "Parce que la dose dépend de la durée, de la température de la pièce et du temps passé au réfrigérateur, et que beaucoup de recettes ne précisent pas ces conditions. Le calculateur les prend en compte : une heure au réfrigérateur compte pour une fraction d'heure à température ambiante. À 20 °C, il donne environ 3 g de levure fraîche par kilo de farine pour une pâte de 24 h dont 18 h au réfrigérateur. Certaines recettes en donnent moins, avec une pâte qui lève plus lentement. Pour une première pâte, mieux vaut un peu plus de levure que pas assez."
+  - id: farine-dose
+    q: "La farine change-t-elle la dose de levure ?"
+    a: "Non, le calculateur fixe la dose selon la durée, la température, l'hydratation et le sel. Nous conseillons une farine de type 00 pour pizza, avec 11 % de protéines minimum conseillées. Le guide [T55, T65, 00, W : que veulent dire les chiffres sur un sac de farine](/blog/farines-t55-t65-00-w-pizza-ce-que-veulent-dire-les-chiffres) explique comment lire le paquet."
+---
+{%- set pubs = [] %}{% for a in collections.articles %}{% set pubs = (pubs.push(a.data.path), pubs) %}{% endfor %}
+{# Calculs : src/assets/js/pate.js, partagé avec src/_data/pate.js : le tableau et le résultat par défaut
+   écrits dans la page sont ceux que le script affiche. Les chiffres du lead sont contrôlés par test/pate.test.js. #}
+<section class="section">
+  <div class="container">
+    <div hidden data-source="calculateur"></div>
+    <p class="calc__debut">Le calculateur se suffit à lui-même. Si vous voulez des conseils, des articles du blog sont indiqués au fil de la page : ils sont facultatifs. Vous débutez ? <a href="/recettes/pate-a-pizza-napolitaine">La recette pas à pas</a> explique chaque geste, du pétrissage à l'étalage.{%- for a in collections.articles %}{% if a.data.path == "/blog/calculateur-pate-a-pizza-mode-d-emploi" %} Une question sur un réglage ? Le <a href="{{ a.data.path }}">mode d'emploi du calculateur</a> y répond.{% endif %}{% endfor %}</p>
+    <form class="form prep calc" id="calc" action="#" aria-label="Calculateur de pâte à pizza">
+      <fieldset class="prep__block">
+        <legend class="prep__title">Vos pizzas</legend>
+        <div class="form__cols prep__cols">
+          <div class="form__row">
+            <label for="c-n">Nombre de pizzas</label>
+            <div class="prep__stepper">
+              <button type="button" class="prep__step" data-step="-1" aria-label="Une pizza de moins">−</button>
+              <input type="number" id="c-n" name="n" min="1" max="40" value="6" inputmode="numeric">
+              <button type="button" class="prep__step" data-step="1" aria-label="Une pizza de plus">+</button>
+            </div>
+          </div>
+          <div class="form__row">
+            <label for="c-p">Taille des pâtons</label>
+            <select id="c-p" name="p">
+              <option value="220">220 g, pizza de 26 cm</option>
+              <option value="260" selected>260 g, pizza de 30 cm (conseillé)</option>
+              <option value="280">280 g, pizza de 32 cm</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="prep__block">
+        <legend class="prep__title">Quand ?</legend>
+        <div class="form__row calc__repas">
+          <label for="c-repas">Heure du repas</label>
+          <input type="datetime-local" id="c-repas" step="900">
+        </div>
+        <p class="calc__pate">Vous préparez la pâte <strong id="c-pate"></strong>.</p>
+        <div class="prep__choices" role="radiogroup" aria-label="Raccourcis de durée">
+          <label class="prep__choice"><input type="radio" name="h" value="3"><span><strong>Express</strong><small>3 h avant</small></span></label>
+          <label class="prep__choice"><input type="radio" name="h" value="8"><span><strong>Journée</strong><small>8 h avant</small></span></label>
+          <label class="prep__choice"><input type="radio" name="h" value="24" checked><span><strong>Veille</strong><small>24 h avant</small></span></label>
+        </div>
+        <p class="prep__hint" id="c-duree">Pâte préparée 24 h avant le repas, dont 18 h au réfrigérateur. C'est la méthode que nous présentons dans nos ateliers.</p>
+        <p class="prep__hint prep__hint--warn" id="c-passe" hidden></p>
+      </fieldset>
+
+      <fieldset class="prep__block">
+        <legend class="prep__title">Votre cuisine</legend>
+        <div class="form__cols prep__cols">
+          <div class="form__row">
+            <label for="c-t">Température de la pièce</label>
+            <div class="prep__stepper">
+              <button type="button" class="prep__step" data-cible="c-t" data-step="-1" aria-label="Un degré de moins">−</button>
+              <select id="c-t" name="t">
+                {%- for t in range(16, 29) %}
+                <option value="{{ t }}"{% if t == 20 %} selected{% endif %}>{{ t }} °C</option>
+                {%- endfor %}
+              </select>
+              <button type="button" class="prep__step" data-cible="c-t" data-step="1" aria-label="Un degré de plus">+</button>
+            </div>
+            {%- if "/blog/pate-a-pizza-temperature-de-la-piece-hiver-et-ete" in pubs %}<p class="prep__hint"><a href="/blog/pate-a-pizza-temperature-de-la-piece-hiver-et-ete">Tout savoir sur les températures</a></p>{% endif %}
+          </div>
+          <div class="form__row">
+            <span class="calc__label" id="c-l-label">Levure</span>
+            <div class="prep__choices" role="radiogroup" aria-labelledby="c-l-label">
+              <label class="prep__choice"><input type="radio" name="l" value="fraiche" checked><span>Fraîche</span></label>
+              <label class="prep__choice"><input type="radio" name="l" value="instantanee"><span>Sèche, sachet</span></label>
+              <label class="prep__choice"><input type="radio" name="l" value="active"><span>Sèche active</span></label>
+            </div>
+            {%- if "/blog/levure-fraiche-ou-seche-pizza-conversion-pesee" in pubs %}<p class="prep__hint"><a href="/blog/levure-fraiche-ou-seche-pizza-conversion-pesee">Tout savoir sur la levure</a></p>{% endif %}
+          </div>
+        </div>
+        <div class="form__row calc__huile">
+          <label class="calc__check"><input type="checkbox" id="c-o" name="o"><span>Ajouter de l'huile d'olive à la pâte</span></label>
+          <div class="calc__huile-dose" id="c-o-dose" hidden>
+            <label for="c-op">Huile (% du poids de farine)</label>
+            <input type="number" id="c-op" name="op" min="{{ pate.bornes.huile[0] + 1 }}" max="{{ pate.bornes.huile[1] }}" step="0.5" value="2" inputmode="decimal">
+        </div>
+          <p class="prep__hint calc__huile-hint"><span id="c-o-hint">Facultative. Elle assouplit la pâte et aide la croûte à rester croustillante.</span> {%- for a in collections.articles %}{% if a.data.path == "/blog/huile-d-olive-dans-la-pate-a-pizza-avec-ou-sans" %} <a href="{{ a.data.path }}">Huile d'olive : pourquoi et combien ?</a>{% endif %}{% endfor %}</p>
+        </div>
+        <p class="prep__hint calc__farine-conseil"><a href="/blog/farines-t55-t65-00-w-pizza-ce-que-veulent-dire-les-chiffres">Quelle farine choisir ?</a></p>
+        <details class="prep__plus">
+          <summary>Réglages avancés : hydratation, sel et eau</summary>
+          <div class="calc__reglages">
+            <div class="form__row">
+              <label for="c-hy">Eau (%)</label>
+              <input type="number" id="c-hy" name="hy" min="{{ pate.bornes.hydratation[0] }}" max="{{ pate.bornes.hydratation[1] }}" step="1" value="62" inputmode="numeric">
+            </div>
+            <div class="form__row">
+              <label for="c-s">Sel (%)</label>
+              <input type="number" id="c-s" name="s" min="{{ pate.bornes.sel[0] }}" max="{{ pate.bornes.sel[1] }}" step="0.1" value="3" inputmode="decimal">
+            </div>
+            <div class="form__row">
+              <label for="c-e">Eau à (°C)</label>
+              <input type="number" id="c-e" name="e" min="4" max="40" step="1" value="22" inputmode="numeric">
+            </div>
+          </div>
+          
+        </details>
+      </fieldset>
+
+      <fieldset class="prep__block prep__estimate calc__result" aria-labelledby="c-res-title">
+        <legend class="prep__title" id="c-res-title">Votre recette</legend>
+        <p class="calc__contexte" id="r-contexte" aria-live="polite" aria-atomic="true">Pour 6 pizzas de 260 g, pâte préparée 24 h avant le repas.</p>
+        <dl class="prep__lines calc__lines">
+          <div><dt>Farine type 00</dt><dd id="r-farine">{{ pate.defaut.farine }} g</dd></div>
+          <div><dt>Eau, à <span id="r-eau-t">22</span> °C</dt><dd id="r-eau">{{ pate.defaut.eau }} g</dd></div>
+          <div><dt>Sel</dt><dd id="r-sel">{{ pate.defaut.sel }} g</dd></div>
+          <div id="r-huile-ligne" hidden><dt>Huile d'olive</dt><dd id="r-huile">0 g</dd></div>
+          <div class="prep__total"><dt id="r-levure-label">Levure fraîche</dt><dd id="r-levure">{{ pate.defaut.levure }} g</dd></div>
+        </dl>
+        <div class="calc__planning-titre"><h3 class="calc__subtitle">Votre planning</h3><a class="link-arrow" href="/recettes/pate-a-pizza-napolitaine">Voir la recette pas à pas</a></div>
+        <ol class="calc__plan" id="r-plan">
+          <li><strong>La veille, 20 h</strong> Pétrissez la pâte 15 à 20 minutes, puis laissez-la reposer en boule, couverte.</li>
+          <li><strong>La veille, 21 h</strong> Formez les pâtons et mettez-les au réfrigérateur, dans une boîte fermée.</li>
+          <li><strong>Le jour même, 15 h</strong> Sortez les pâtons du réfrigérateur.</li>
+          <li><strong>Le jour même, 19 h</strong> Allumez le four à sa température maximale.</li>
+          <li><strong>Le jour même, 20 h</strong> Étalez à la main, garnissez, enfournez.</li>
+        </ol>
+        <p class="calc__actions no-print">
+          <button type="button" class="btn btn--primary" id="c-share">Partager ma recette</button>
+          <button type="button" class="btn btn--secondary" id="c-print">Imprimer</button>
+        </p>
+        <p class="prep__hint" id="c-share-ok" role="status"></p>
+      </fieldset>
+    </form>
+
+    {#- Articles liés : affichés seulement quand ils sont publiés (validés et datés) #}
+    {#- Questions et articles : un lien n'apparaît que si l'article est publié (validé et daté). Un groupe vide disparaît. #}
+    {%- set groupes = [{ titre: "Vos quantités", liens: [["/blog/poids-paton-pizza-taille-et-nombre-par-personne", "Quelle taille de pâton, et combien de pizzas par personne ?"]] }, { titre: "Votre planning", liens: [["/blog/pate-a-pizza-3-h-8-h-ou-24-h-quelle-duree-choisir", "3 h, 8 h ou 24 h : laquelle choisir ?"], ["/blog/pate-a-pizza-rapide-en-3-heures", "Que vaut une pâte prête en 3 heures ?"], ["/blog/pourquoi-mettre-la-pate-a-pizza-au-refrigerateur", "Pourquoi laisser la pâte au réfrigérateur ?"], ["/blog/pate-a-pizza-temperature-de-la-piece-hiver-et-ete", "Que faire s'il fait très froid ou très chaud chez moi ?"]] }, { titre: "Vos ingrédients", liens: [["/blog/levure-fraiche-ou-seche-pizza-conversion-pesee", "Levure fraîche ou sèche : comment convertir et peser ?"], ["/blog/sel-dans-la-pate-a-pizza-combien-et-pourquoi", "Pourquoi 3 % de sel, et quand l'ajouter ?"], ["/blog/huile-d-olive-dans-la-pate-a-pizza-avec-ou-sans", "Faut-il mettre de l'huile d'olive dans la pâte ?"], ["/blog/farines-t55-t65-00-w-pizza-ce-que-veulent-dire-les-chiffres", "Quelle farine choisir ?"], ["/blog/tomate-mozzarella-fior-di-latte-pizza-napolitaine", "Quelle tomate et quelle mozzarella pour la garniture ?"]] }, { titre: "Pétrir et cuire", liens: [["/blog/erreurs-debutant-pate-pizza-qui-colle-ne-leve-pas-se-dechire", "Ma pâte colle, ne lève pas ou se déchire : pourquoi ?"], ["/blog/cuisson-pizza-four-de-maison-pierre-prechauffage-grill", "Comment cuire dans un four maison ?"], ["/blog/pierre-a-pizza-refractaire-four-de-maison-interet", "La pierre à pizza vaut-elle l'achat ?"], ["/blog/pourquoi-500-degres-90-secondes-pizza-napolitaine", "Pourquoi une napolitaine cuit-elle à 500 °C ?"]] }, { titre: "Matériel et conservation", liens: [["/blog/materiel-pizza-maison-pour-debuter-etape-par-etape", "Quel matériel acheter, et dans quel ordre ?"], ["/blog/quel-four-a-pizza-pour-la-maison", "Quel four choisir pour la maison ?"], ["/blog/congeler-pate-a-pizza-ou-pizza-precuite", "Peut-on congeler la pâte ou la pizza ?"]] }, { titre: "Utiliser le calculateur", liens: [["/blog/calculateur-pate-a-pizza-mode-d-emploi", "À quoi sert chaque réglage ?"]] }] %}
+    <aside class="calc__plus no-print" aria-labelledby="c-plus-titre">
+      <h2 class="calc__card-title" id="c-plus-titre">Une question ? Les réponses détaillées</h2>
+      <p class="prep__hint">Facultatif : le calculateur suffit pour préparer votre pâte. Chaque article répond à une question précise.</p>
+      <p><a href="/recettes/pate-a-pizza-napolitaine">La recette pas à pas, du pétrissage à l'étalage</a></p>
+      <p><a href="/faire-de-la-pizza-a-la-maison">Le guide complet : faire de la pizza à la maison</a></p>
+      {%- for g in groupes %}
+      {%- set vus = [] %}
+      {%- for lien in g.liens %}{% for a in collections.articles %}{% if a.data.path == lien[0] %}{% set vus = (vus.push(lien), vus) %}{% endif %}{% endfor %}{% endfor %}
+      {%- if vus.length %}
+      <h3 class="calc__plus-groupe">{{ g.titre }}</h3>
+      <ul class="calc__plus-liste">
+        {%- for lien in vus %}
+        <li><a href="{{ lien[0] }}">{{ lien[1] }}</a></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      {%- endfor %}
+    </aside>
+  </div>
+</section>
+
+<section class="section section--cream">
+  <div class="container calc__text">
+    <h2 class="section-title">Combien de levure fraîche pour 1 kg de farine ?</h2>
+    <p>À 20 °C, environ {{ pate.parKg24h20 }} g pour une pâte de 24 h dont 18 h au réfrigérateur, et {{ pate.parKg8h20 }} g pour une pâte de 8 h à température ambiante. Avec de la levure sèche en sachet, comptez 40 % de ces doses.</p>
+    <details class="prep__plus calc__table">
+      <summary>Voir les doses de 16 à 28 °C</summary>
+      {% include "tableau-levure.njk" %}
+      <p class="prep__hint">La pâte de 24 h passe la nuit au réfrigérateur ; celles de 3 h et de 8 h restent à température ambiante.</p>
+    </details>
+    <details class="prep__plus calc__table">
+      <summary>Voir les quantités pour 2 à 12 pizzas</summary>
+      {% include "tableau-quantites.njk" %}
+      <p class="prep__hint">Pour d'autres nombres de pizzas ou d'autres poids de pâton, utilisez le calculateur ci-dessus.</p>
+    </details>
+
+    <h2 class="section-title">Comment fonctionne le calcul</h2>
+    <p>Les quantités partent du poids des pâtons : farine, eau et sel en découlent, avec 2 % de pâte en plus pour ce qui reste collé au bol. La dose de levure suit le principe que retiennent les calculateurs de pâte : une heure de levée compte davantage quand la pièce est chaude, et très peu au réfrigérateur. Elle tient aussi compte de l'hydratation et du sel. Elle a été réglée d'après plusieurs calculateurs et tableaux publiés, qui concordent à environ 20 % près. À titre d'exemple, une pâte ayant fermenté 24 heures, dont 18 heures au réfrigérateur, nécessite un peu moins de levure qu'une pâte de 8 heures : environ 3 g contre 3,8 g par kilo de farine à 20 °C. Les quantités restent des repères : une cuisine, une farine et une levure ne se comportent jamais tout à fait de la même façon.</p>
+    <p>Le calculateur est réglé sur la pâte de nos ateliers : 62 % d'eau, 3 % de sel, préparée la veille et reposée une nuit au froid.</p>
+    <div class="calc__author">
+      <div class="photo-slot calc__author-photo">{% photo "pierre-pizzaiolo-lyon-carre", "Pierre, pizzaiolo à domicile à Lyon", 160, 160 %}</div>
+      <p><strong>Pierre</strong>, pizzaiolo à domicile à Lyon. Ce calculateur est réglé d'après la pâte préparée en atelier et d'après plusieurs calculateurs et tableaux publiés. <a href="/a-propos">Notre histoire</a>. Mis à jour le 22 décembre 2026.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Questions fréquentes</h2>
+    <div class="faq">
+      {%- for item in questions %}
+      <details class="faq__item" id="{{ item.id }}">
+        <summary>{{ item.q }}</summary>
+        <p>{{ item.a | faqHtml | safe }}</p>
+      </details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream no-print">
+  <div class="container calc__duo">
+    <div class="calc__card">
+      <h2 class="calc__card-title">Montrez-nous votre pizza</h2>
+      <p>Prenez-la en photo et identifiez-nous : nous repartageons volontiers vos stories.</p>
+      <p class="calc__social">
+        <a class="social-link" href="{{ site.instagram }}" target="_blank" rel="noopener"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><radialGradient id="ig-grad-calc" cx="0.3" cy="1.07" r="1.1"><stop offset="0" stop-color="#FFDD55"/><stop offset="0.1" stop-color="#FFDD55"/><stop offset="0.5" stop-color="#FF543E"/><stop offset="1" stop-color="#C837AB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#ig-grad-calc)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1.05" fill="#fff"/></svg><span>@makanpizza_officiel</span></a>
+        <a class="social-link" href="{{ site.facebook }}" target="_blank" rel="noopener"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M16.67 15.47 17.2 12h-3.33V9.75c0-.95.47-1.88 1.96-1.88h1.51V4.91s-1.37-.23-2.68-.23c-2.74 0-4.53 1.66-4.53 4.66V12H7.08v3.47h3.05V24a12.1 12.1 0 0 0 3.74 0v-8.53h2.8Z"/></svg><span>@makanpizzaofficiel</span></a>
+      </p>
+    </div>
+  </div>
+</section>
+
+{% faqLd questions %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Calculateur de pâte à pizza",
+  "url": "{{ site.url }}{{ path }}",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Tous",
+  "inLanguage": "fr-FR",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+  "author": { "@type": "Person", "name": "Pierre", "url": "{{ site.url }}/a-propos" },
+  "publisher": { "@id": "{{ site.url }}/#entreprise" }
+}
+</script>
+<script src="/assets/js/pate.js"></script>
+<script src="/assets/js/calculateur.js"></script>

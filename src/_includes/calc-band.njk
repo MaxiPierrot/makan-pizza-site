@@ -1,0 +1,11 @@
+{# Bandeau qui renvoie vers le calculateur de pâte : accueil, page merci et articles qui parlent de pâte (calculateur: true). calcBandPlain : fond clair, quand la section voisine est crème. #}
+<section class="section{% if not calcBandPlain %} section--cream{% endif %} calc-band no-print" aria-labelledby="calc-band-title">
+  <div class="container calc-band__inner">
+    <div>
+      <h2 class="calc-band__title" id="calc-band-title">Trouvez votre recette de pâte à pizza, au gramme près et au moment voulu</h2>
+      <p>Indiquez le nombre de pizzas et l'heure du repas : le calculateur donne les quantités de farine, d'eau, de sel et de levure, fraîche ou sèche, ainsi que l'heure de chaque étape.</p>
+      <p class="calc-band__facts">Il est gratuit, sans inscription, et reprend la recette de mes ateliers.</p>
+    </div>
+    <p><a href="/calculateur-pate-a-pizza" class="btn btn--primary">Calculer ma pâte</a></p>
+  </div>
+</section>

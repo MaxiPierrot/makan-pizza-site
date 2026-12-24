@@ -1,0 +1,9 @@
+<table>
+  <caption>Quantités pour des pâtons de 260 g, pâte à 62 % d'eau et 3 % de sel, pièce à 20 °C</caption>
+  <thead><tr><th scope="col">Pizzas</th><th scope="col">Farine</th><th scope="col">Eau</th><th scope="col">Sel</th>{% for d in pate.durees %}<th scope="col">Levure fraîche, {{ d.label }}</th>{% endfor %}</tr></thead>
+  <tbody>
+    {%- for row in pate.quantites %}
+    <tr><th scope="row">{{ row.n }}</th><td>{{ row.farine }} g</td><td>{{ row.eau }} g</td><td>{{ row.sel }} g</td>{% for c in row.levures %}<td>{{ c }} g</td>{% endfor %}</tr>
+    {%- endfor %}
+  </tbody>
+</table>

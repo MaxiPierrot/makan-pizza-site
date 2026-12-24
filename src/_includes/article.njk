@@ -29,6 +29,7 @@ layout: base.njk
 <article class="section article">
   <div class="container">
     <div class="article__body">
+      {% if enBref %}<aside class="en-bref" aria-label="En bref"><p class="en-bref__titre">En bref</p><p>{{ enBref | prixTokens }}</p></aside>{% endif %}
       {{ content | safe }}
     </div>
   </div>
@@ -67,17 +68,22 @@ layout: base.njk
 </section>
 {% endif %}
 
-{% if related and related.length %}
-<nav class="related" aria-label="Voir aussi">
+{#- Liens « Pour aller plus loin » : le lien vers le calculateur est omis quand le bandeau du calculateur suit, il ferait doublon. #}
+{%- set voirAussi = [] %}
+{%- for l in related %}{% if not (calculateur and l.href == "/calculateur-pate-a-pizza") %}{% set voirAussi = (voirAussi.push(l), voirAussi) %}{% endif %}{% endfor %}
+{% if voirAussi.length %}
+<nav class="related related--article" aria-labelledby="related-title">
   <div class="container">
+    <p class="related__title" id="related-title">Pour aller plus loin</p>
     <ul>
-      {% for l in related %}
-      <li><a class="link-arrow" href="{{ l.href }}">{{ l.label }} <span class="arrow" aria-hidden="true">→</span></a></li>
+      {% for l in voirAussi %}
+      <li><a class="related__card" href="{{ l.href }}"><span>{{ l.label }}</span> <span class="arrow" aria-hidden="true">→</span></a></li>
       {% endfor %}
     </ul>
   </div>
 </nav>
 {% endif %}
+{% if calculateur %}{% include "calc-band.njk" %}{% endif %}
 {% set stripTitle = "À lire aussi" %}
 {% include "blog-strip.njk" %}
 {% articleLd titre, description, path, page.date, miseAJour, ("/assets/images/blog/" + cover + ".webp") if coverFig else "" %}

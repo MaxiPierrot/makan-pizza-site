@@ -1,8 +1,10 @@
 ---
 titre: "Tomate et mozzarella : pourquoi de la fior di latte sur une pizza napolitaine ?"
+seoTitre: "Fior di latte ou mozzarella pour la pizza ?"
 description: "Fior di latte, mozzarella di bufala, tomates pelées : ce que dit le cahier des charges de la pizza napolitaine et comment choisir pour une pizza maison."
 date: 2026-11-27
 validé: true
+enBref: "La fior di latte est la mozzarella au lait de vache, celle que l'on met le plus souvent sur la pizza napolitaine. La mozzarella di bufala, au lait de bufflonne, convient aussi : elle a un autre goût."
 sujet: ingredients
 offre: initiation
 aussi: [atelier]
@@ -30,14 +32,14 @@ questions:
   - q: "Fior di latte ou mozzarella di bufala : laquelle choisir ?"
     a: "Les deux conviennent. La bufala est faite avec du lait de bufflonne et la fior di latte avec du lait de vache, si bien que leur goût n'est pas le même. Le plus simple est de goûter les deux nature avant de choisir."
   - q: "Peut-on mettre de la fior di latte et de la bufala sur la même pizza ?"
-    a: "Rien ne l'interdit. C'est avant tout une question de goût. Pour ma part, je mets la fior di latte avant la cuisson et la bufala après, et je choisis en général l'une ou l'autre. Avec une burrata, en revanche, il m'arrive de faire les deux : la fior di latte cuite avec la pizza, puis je pose la burrata dessus à la sortie du four."
+    a: "Rien ne l'interdit. C'est avant tout une question de goût. Pour notre part, nous mettons la fior di latte avant la cuisson et la bufala après, et nous choisissons en général l'une ou l'autre. Avec une burrata, en revanche, il nous arrive de faire les deux : la fior di latte cuite avec la pizza, puis nous posons la burrata dessus à la sortie du four."
   - q: "Faut-il cuire la sauce tomate avant ?"
     a: "Ce n'est pas nécessaire pour la napolitaine telle que le cahier des charges la décrit, puisque les tomates pelées sont concassées et déposées à la cuillère sur la pâte, puis cuisent au four avec la pizza."
   - q: "Peut-on utiliser de la mozzarella râpée ?"
     a: "Le cahier des charges parle de mozzarella coupée en tranches. Pour une pizza maison, la mozzarella en tranches ou en morceaux, bien égouttée, donne des plaques fondues plutôt qu'une couche uniforme."
 related:
   - { label: "Initiation à la pizza napolitaine", href: "/atelier-pizza-napolitaine-lyon" }
-  - { label: "Mes pizzas en photos", href: "/galerie" }
+  - { label: "Nos pizzas en photos", href: "/galerie" }
   - { label: "Questions fréquentes", href: "/faq" }
 ---
 Une pizza napolitaine se compose de tomate, de mozzarella, de basilic et d'un filet d'huile d'olive. Comme il n'y a rien d'autre, chaque ingrédient compte. Le cahier des charges européen de la pizza napolitaine STG autorise deux mozzarellas : la Mozzarella di Bufala Campana AOP et la Mozzarella STG. Vous entendrez aussi parler de « fior di latte », le nom usuel de la mozzarella au lait de vache.
@@ -83,21 +85,21 @@ Le cahier des charges ne choisit pas pour vous, puisqu'il autorise les deux. Voi
 - **L'eau.** Quelle que soit la mozzarella, égouttez-la, afin de mieux voir la différence sur la pizza.
 - **Votre four.** Goûtez aussi la pizza cuite, et pas seulement la mozzarella nature, car le résultat peut varier selon la durée et la température de cuisson.
 
-## Mes habitudes : un choix personnel, pas une règle
+## Nos habitudes : un choix personnel, pas une règle
 
-Ce qui suit correspond à ma façon de faire. Il ne s'agit pas d'une règle, et d'autres pizzaiolos font autrement, chacun ayant ses goûts.
+Ce qui suit correspond à notre façon de faire. Il ne s'agit pas d'une règle, et d'autres pizzaiolos font autrement, chacun ayant ses goûts.
 
-J'aime utiliser la fior di latte en cuisson : je la pose avant l'enfournement, si bien qu'elle cuit avec la pizza et fond en plaques sur la tomate. Je préfère au contraire ajouter la bufala après la cuisson : posée sur la pizza à la sortie du four, elle ne cuit pas et garde son goût de lait et sa fraîcheur.
+Nous aimons utiliser la fior di latte en cuisson : nous la posons avant l'enfournement, si bien qu'elle cuit avec la pizza et fond en plaques sur la tomate. Nous préférons au contraire ajouter la bufala après la cuisson : posée sur la pizza à la sortie du four, elle ne cuit pas et garde son goût de lait et sa fraîcheur.
 
-En général, je choisis l'une ou l'autre plutôt que les deux sur la même pizza. Avec une burrata, en revanche, il m'arrive de faire les deux : la fior di latte cuite avec la pizza, puis je pose la burrata dessus à la sortie du four.
+En général, nous choisissons l'une ou l'autre plutôt que les deux sur la même pizza. Avec une burrata, en revanche, il nous arrive de faire les deux : la fior di latte cuite avec la pizza, puis nous posons la burrata dessus à la sortie du four.
 
-Pour la tomate, j'apprécie une sauce de qualité de type San Marzano. San Marzano est le nom d'une tomate de la région de Naples, qui bénéficie d'une appellation d'origine protégée (AOP) européenne : « Pomodoro San Marzano dell'Agro Sarnese-Nocerino ». Le nom San Marzano ne suffit toutefois pas à garantir cette origine. Si ce point compte pour vous, cherchez sur l'emballage la mention de l'appellation protégée.
+Pour la tomate, nous apprécions une sauce de qualité de type San Marzano. San Marzano est le nom d'une tomate de la région de Naples, qui bénéficie d'une appellation d'origine protégée (AOP) européenne : « Pomodoro San Marzano dell'Agro Sarnese-Nocerino ». Le nom San Marzano ne suffit toutefois pas à garantir cette origine. Si ce point compte pour vous, cherchez sur l'emballage la mention de l'appellation protégée.
 
 ## Pour une pizza maison
 
-Un atelier permet de comparer facilement, puisqu'on y voit la même pâte avec une garniture mesurée et qu'on goûte ce que change la mozzarella. Dans l'[initiation à la pizza napolitaine](/atelier-pizza-napolitaine-lyon), je cuis les pizzas dans mon four électrique à 500°C, en 90 secondes environ. Dans l'[atelier Bases de la pizza maison](/atelier-pizza-lyon), les ingrédients prévus sont ceux de la pizza margherita ; si vous souhaitez d'autres garnitures, elles restent à votre charge, mais je vous conseille volontiers dans leur choix.
+Un atelier permet de comparer facilement, puisqu'on y voit la même pâte avec une garniture mesurée et qu'on goûte ce que change la mozzarella. Dans l'[initiation à la pizza napolitaine](/atelier-pizza-napolitaine-lyon), nous cuisons les pizzas dans notre four électrique à 500 °C, en 90 secondes environ. Dans l'[atelier Bases de la pizza maison](/atelier-pizza-lyon), les ingrédients prévus sont ceux de la pizza margherita ; si vous souhaitez d'autres garnitures, elles restent à votre charge, mais nous vous conseillons volontiers dans leur choix.
 
-Si vous cherchez des idées de garnitures, vous en trouverez quelques-unes dans [la galerie de mes pizzas](/galerie).
+Si vous cherchez des idées de garnitures, vous en trouverez quelques-unes dans [la galerie de nos pizzas](/galerie).
 
 ## En résumé
 

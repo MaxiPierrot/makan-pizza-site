@@ -2475,3 +2475,135 @@ textarea:focus-visible {
   text-decoration-color: currentColor;
 }
 .contact-card a, .contact-quick a { font-weight: 600; }
+
+/* ---------- Calculateur de pâte (réutilise les blocs .prep de l'estimateur) ---------- */
+.calc__label { font-weight: 600; font-size: 0.98rem; }
+.calc .prep__choice span { align-items: center; text-align: center; }
+.calc__subtitle { margin: 0.4rem 0 0; font-family: var(--font-title); font-size: var(--fs-md); }
+.calc__plan { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.6rem; }
+.calc__plan strong { display: block; }
+.calc__plan strong::first-letter { text-transform: uppercase; }
+.calc__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; margin: 0.4rem 0 0; }
+.calc__text { max-width: 46rem; }
+.calc__text > p { margin: 0 0 1.2rem; }
+.calc__text .section-title { margin-top: 2.4rem; }
+.calc__text .section-title:first-child { margin-top: 0; }
+.calc__table table { width: 100%; margin-top: 1rem; border-collapse: collapse; background: var(--white); font-variant-numeric: tabular-nums; }
+.calc__table caption { text-align: left; font-size: var(--fs-sm); padding-bottom: 0.5rem; }
+.calc__table th, .calc__table td { padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line); text-align: right; }
+.calc__table th:first-child { text-align: left; }
+.calc__table thead th { border-bottom: 2px solid var(--green); }
+.calc__author { display: flex; align-items: center; gap: 1rem; margin-top: 1.6rem; }
+.calc__author p { margin: 0; }
+.calc__author-photo { flex: none; width: 80px; height: 80px; border-radius: 50%; overflow: hidden; }
+.calc__author-photo img { width: 100%; height: 100%; object-fit: cover; }
+.calc__duo { display: grid; gap: 1.5rem; }
+@media (min-width: 900px) { .calc__duo { grid-template-columns: 1fr 1fr; } }
+.calc__card { background: var(--white); border-radius: var(--radius); padding: 1.6rem; }
+.calc__card p { margin: 0 0 0.8rem; }
+.calc__card-title { margin: 0 0 0.6rem; font-family: var(--font-title); font-size: var(--fs-md); }
+.calc__social { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; }
+.calc__social .social-link { min-height: 44px; font-weight: 500; }
+@media print {
+  .calc > fieldset:not(.calc__result), .calc__text, .faq, .section:has(.faq) { display: none !important; }
+  /* Feuille imprimée : la recette et le planning seuls, sur toute la largeur */
+  .page-lead, .calc__debut, #c-share-ok, .calc__planning-titre a { display: none !important; }
+  .calc { display: block !important; }
+  .calc > .calc__result, .calc__result { position: static !important; width: 100% !important; max-width: none !important; max-height: none !important; overflow: visible !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; font-size: 1.2rem; }
+  .calc__result .calc__lines, .calc__result .calc__plan { font-size: 1.2rem; line-height: 1.6; }
+  .calc__plan li { break-inside: avoid; margin-bottom: 0.6rem; }
+}
+
+/* Bandeau du calculateur sur l'accueil et dans les articles */
+.calc-band__inner { display: grid; gap: 1rem 2.5rem; align-items: center; }
+@media (min-width: 900px) { .calc-band__inner { grid-template-columns: 1fr auto; } }
+.calc-band__title { margin: 0 0 0.5rem; font-family: var(--font-title); font-size: var(--fs-lg, 1.8rem); }
+.calc-band p { margin: 0; }
+.calc-band__facts { margin-top: 0.6rem !important; font-weight: 600; }
+.recette__photo { margin: 0 0 1.4rem; }
+.recette__photo img { width: 100%; height: auto; border-radius: var(--radius); }
+.recette__bandeau { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.6rem; }
+.recette__bandeau li { background: var(--white); border: 1.5px solid var(--line); border-radius: 12px; padding: 0.7rem 0.9rem; font-size: var(--fs-sm); }
+.recette__bandeau strong { display: block; font-size: 1.05rem; }
+.recette__ingredients { margin-bottom: 0.8rem; }
+.recette__etapes { display: grid; gap: 0.9rem; padding-left: 1.3rem; margin: 0 0 1.4rem; }
+.recette__detail { background: var(--cream); border-radius: var(--radius); padding: 1.1rem 1.3rem; margin-bottom: 1rem; }
+.recette__detail p { margin: 0; }
+.recette__detail-titre { font-size: var(--fs-sm); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; margin-bottom: 0.3rem !important; }
+.calc__card--line { border: 1.5px solid var(--line); }
+.calc__contexte { margin: 0; font-weight: 600; }
+.calc__planning-titre { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.calc__planning-titre .calc__subtitle { margin-right: auto; }
+.calc__huile { margin-top: 1.25rem; }
+.calc__huile-hint { margin-top: 0.6rem; }
+@media (min-width: 960px) {
+  /* Le résultat est plus long que l'écran : il suit la page au lieu d'être coupé */
+  .calc > .calc__result { position: static; max-height: none; overflow: visible; }
+}
+/* Contrastes : bordures des choix et option cochée au-dessus de 3:1 */
+.calc .prep__choice span { border-color: color-mix(in srgb, var(--green) 55%, transparent); }
+.calc .prep__choice input:checked + span { border-color: var(--green); }
+/* Le focus clavier ne passe pas sous la barre « Demander une date » sur téléphone */
+.calc :focus-visible { scroll-margin-bottom: 6rem; }
+/* Menus déroulants : chevron dessiné, à la place de la flèche du système */
+.form select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 2.8rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%232B1D16' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.1rem center;
+  background-size: 12px 8px;
+  text-overflow: ellipsis;
+}
+.calc__debut { margin: 0 0 1.4rem; }
+.calc__recette { margin: 0.4rem 0 0; }
+
+/* Calculateur : un seul composant pour les choix (colonnes égales) et des champs compacts */
+.calc .prep__choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+.calc .prep__choice span { min-height: 3.4rem; padding: 0.6rem 0.5rem; }
+.calc__repas input { max-width: 16rem; }
+.calc__pate { margin: 0.8rem 0 0.2rem; padding: 0.8rem 1.1rem; background: var(--cream); border-radius: 12px; }
+.calc__pate strong { font-weight: 600; }
+.calc__farine-conseil { margin-top: 1rem; }
+.calc__reglages { display: grid; grid-template-columns: repeat(3, minmax(0, 8rem)); gap: 1rem; margin: 1rem 0 0.4rem; }
+.calc__reglages input { text-align: center; }
+.calc .prep__plus select { max-width: 22rem; }
+.calc__actions .btn { flex: 1 1 11rem; justify-content: center; }
+.calc__recette { margin: 0.8rem 0 0; }
+.calc .prep__stepper select { border-radius: 0; border-left: 0; border-right: 0; text-align: center; text-align-last: center; padding-inline: 0.4rem; background-image: none; }
+.calc .prep__hint:empty { display: none; }
+.calc__plus { margin-top: 2rem; padding: 1.4rem 1.6rem; border: 1.5px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.calc__plus-liste { margin: 0.6rem 0 0; padding-left: 1.2rem; display: grid; gap: 0.5rem; }
+
+/* Calculateur : option huile d'olive */
+.calc__check { display: flex; align-items: center; gap: 0.6rem; cursor: pointer; font-weight: 600; }
+.calc__check input { width: 1.25rem; height: 1.25rem; flex: none; accent-color: var(--brick, #a63d2a); }
+.calc__huile-dose { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.6rem; }
+.calc__huile-dose input { width: 5rem; }
+
+/* Articles : liens « Pour aller plus loin » en cartes */
+.related--article ul { align-items: stretch; gap: 0.9rem; }
+.related--article li { flex: 1 1 14rem; max-width: 22rem; }
+.related--article .related__card { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; height: 100%; padding: 1rem 1.2rem; background: #fff; border: 1px solid var(--line, rgba(0, 0, 0, 0.12)); border-radius: 0.8rem; font-weight: 600; text-decoration: none; }
+.related--article .related__card:hover { border-color: var(--green); }
+
+.related--article .related__title { width: 100%; text-align: center; }
+
+.calc__plus-groupe { margin: 1.2rem 0 0.3rem; font-size: 1rem; color: var(--green); }
+
+/* Articles : encadré « En bref » */
+.en-bref { margin: 0 0 1.8rem; padding: 1rem 1.2rem; background: #fff; border-left: 4px solid var(--mustard, #c9972b); border-radius: 0 0.6rem 0.6rem 0; }
+.en-bref p { margin: 0; }
+.en-bref__titre { margin-bottom: 0.3rem !important; font-weight: 700; color: var(--green); }
+
+/* Page de travail « Aperçu Google » (aperçu seulement) */
+.apercu-g { margin: 0 0 1.6rem; max-width: 40rem; }
+.apercu-g p { margin: 0; }
+.apercu-g__url { font-size: 0.85rem; color: #4d5156; }
+.apercu-g__titre { font-size: 1.25rem; color: #1a0dab; line-height: 1.3; }
+.apercu-g__desc { font-size: 0.92rem; color: #4d5156; margin-top: 0.2rem !important; }
+
+
+/* Liens d'aide sous les réglages : zone de toucher plus haute */
+.calc .prep__hint a { display: inline-block; padding: 0.35rem 0; }

@@ -4,6 +4,7 @@ description: "Four électrique, à gaz, à bois ou four ménager avec pierre : l
 date: 2026-10-23
 validé: true
 sujet: four
+calculateur: true
 offre: initiation
 photo_pierre: false
 photos:
@@ -21,31 +22,31 @@ questions:
   - q: "Quel budget prévoir pour un four à pizza ?"
     a: "Pour un four convenable, il faut compter {prix.fourMin} € minimum."
   - q: "Un four ménager suffit-il ?"
-    a: "Pour l'atelier Bases de la pizza maison, un four domestique suffit, avec une pierre à pizza si vous en avez une ; dans le cas contraire, comptez environ {prix.accessoiresBases} € pour la pierre et quelques accessoires. Pour une pizza napolitaine, en revanche, je travaille avec un four qui monte jusqu'à 500°C."
+    a: "Pour l'atelier Bases de la pizza maison, un four domestique suffit, avec une pierre à pizza si vous en avez une ; dans le cas contraire, comptez environ {prix.accessoiresBases} € pour la pierre et quelques accessoires. Pour une pizza napolitaine, en revanche, nous travaillons avec un four qui monte jusqu'à 500 °C."
   - q: "Peut-on utiliser un four à gaz ou à bois à l'intérieur ?"
     a: "Il faut avant tout suivre le mode d'emploi du fabricant. Par simple prudence, un appareil qui brûle du gaz ou du bois s'utilise dehors ou dans un lieu prévu pour cela, jamais dans une pièce fermée."
-  - q: "Pouvez-vous m'aider à choisir un four ?"
-    a: "Oui, je peux vous aider avant ou pendant l'initiation. Si votre projet est de vous équiper, prévenez-moi à l'avance, afin que nous puissions organiser l'atelier avec votre propre four."
+  - q: "Pouvez-vous nous aider à choisir un four ?"
+    a: "Oui, nous pouvons vous aider avant ou pendant l'initiation. Si votre projet est de vous équiper, prévenez-nous à l'avance, afin que nous puissions organiser l'atelier avec votre propre four."
 related:
   - { label: "Initiation à la pizza napolitaine", href: "/atelier-pizza-napolitaine-lyon" }
   - { label: "Atelier Bases de la pizza maison", href: "/atelier-pizza-lyon" }
   - { label: "Questions fréquentes", href: "/faq" }
 ---
-Pour un four à pizza convenable, il faut compter {{ prix.fourMin }} € minimum. Au-delà du budget, le bon four dépend de l'endroit où vous cuisinez, du mode de chauffe possible chez vous et du type de pizza que vous voulez faire. Je vous présente ici les critères que j'examine, sans citer de marque ni de modèle, car les modèles et les prix changent alors que les critères restent.
+Pour un four à pizza convenable, il faut compter {{ prix.fourMin }} € minimum. Au-delà du budget, le bon four dépend de l'endroit où vous cuisinez, du mode de chauffe possible chez vous et du type de pizza que vous voulez faire. Nous présentons ici les critères que nous examinons, sans citer de marque ni de modèle, car les modèles et les prix changent alors que les critères restent.
 
 ## Qu'attend-on d'un four à pizza ?
 
 Une pizza napolitaine repose sur une pâte qui a fermenté longtemps, un four très chaud et une cuisson d'environ 90 secondes, si bien que le four fait une grande partie du travail.
 
-À titre de repère, le cahier des charges européen de la pizza napolitaine STG (spécialité traditionnelle garantie) prévoit une cuisson exclusivement dans un four à bois, avec une température d'environ 485 °C sur la pierre, d'environ 430 °C à la voûte, et une cuisson de 60 à 90 secondes. Ce texte fait référence pour la pizza napolitaine STG, mais rien ne vous oblige à le respecter chez vous : il sert seulement à comprendre ce que l'on cherche, c'est-à-dire une chaleur forte et une cuisson courte.
+À titre de repère, la pizza napolitaine traditionnelle cuit dans un four à bois, à environ 500 °C sur la pierre, pendant 60 à 90 secondes. Rien ne vous oblige à reproduire ces valeurs chez vous : elles servent seulement à comprendre ce que l'on cherche, c'est-à-dire une chaleur forte et une cuisson courte.
 
-De mon côté, je travaille avec un four électrique qui monte jusqu'à 500°C et cuit une pizza en 90 secondes environ.
+De notre côté, nous travaillons avec un four électrique qui monte jusqu'à 500 °C et cuit une pizza en 90 secondes environ.
 
 ## Les quatre grandes familles de fours
 
 ### Le four électrique
 
-Il se branche sur une prise et fonctionne sans flamme ; c'est d'ailleurs celui que j'utilise pour mes ateliers. Avant d'acheter, vérifiez la puissance indiquée dans la notice et comparez-la à votre installation électrique et à l'endroit où vous le brancherez.
+Il se branche sur une prise et fonctionne sans flamme ; c'est d'ailleurs celui que nous utilisons pour nos ateliers. Avant d'acheter, vérifiez la puissance indiquée dans la notice et comparez-la à votre installation électrique et à l'endroit où vous le brancherez.
 
 ### Le four à gaz
 
@@ -80,13 +81,13 @@ Un four à gaz ou à bois brûle un combustible et peut dégager du monoxyde de 
 Comme un four à pizza est un achat qui peut peser dans le budget, mieux vaut ne pas acheter à l'aveugle. Voici quelques moyens de vous faire une idée avant de vous décider :
 
 1. **Goûter chez quelqu'un** qui a le même type de four, en lui posant des questions sur le temps de chauffe et l'entretien.
-2. **Faire une initiation.** Si vous pensez à acheter un four à pizza, je peux vous aider à choisir, avant ou pendant l'atelier. Si votre projet est de vous équiper, prévenez-moi à l'avance, et nous organiserons l'atelier avec votre propre four si cela vous est plus utile. Vous trouverez tous les détails sur la page [initiation à la pizza napolitaine](/atelier-pizza-napolitaine-lyon).
+2. **Faire une initiation.** Si vous pensez à acheter un four à pizza, nous pouvons vous aider à choisir, avant ou pendant l'atelier. Si votre projet est de vous équiper, prévenez-nous à l'avance, et nous organiserons l'atelier avec votre propre four si cela vous est plus utile. Vous trouverez tous les détails sur la page [initiation à la pizza napolitaine](/atelier-pizza-napolitaine-lyon).
 3. **Faire une cuisson d'essai** dès la réception, avec une pâte simple, afin de vérifier la montée en température et la facilité d'utilisation.
 
-## Le four que j'utilise, et pourquoi
+## Le four que nous utilisons, et pourquoi
 
-J'utilise un four électrique qui monte jusqu'à 500°C. Je l'ai choisi pour deux raisons. D'abord, il me permet d'organiser de grandes soirées pizza à la maison, jusqu'à une vingtaine de pizzas sans difficulté. Ensuite, comme il est électrique, je peux aussi m'en servir l'hiver, à l'intérieur.
+Nous utilisons un four électrique qui monte jusqu'à 500 °C. Nous l'avons choisi pour deux raisons. D'abord, il nous permet d'organiser de grandes soirées pizza à la maison, jusqu'à une vingtaine de pizzas sans difficulté. Ensuite, comme il est électrique, nous pouvons aussi nous en servir l'hiver, à l'intérieur.
 
 ## En résumé
 
-Il n'y a pas de four idéal pour tout le monde. Le four électrique se prête bien à un logement, tandis que le four à bois, qui reste la référence de la napolitaine, demande de la place et de la prudence. Quant au four ménager avec une pierre à pizza, il permet de commencer sans gros budget. Avant d'acheter, prenez le temps de vérifier quatre points : la température que le four peut atteindre, son mode de chauffe, la place dont vous disposez et la garantie proposée. Si vous voulez voir un four qui monte à 500°C en action, l'[initiation à la pizza napolitaine](/atelier-pizza-napolitaine-lyon) est faite pour cela, et l'[atelier Bases de la pizza maison](/atelier-pizza-lyon) vous aidera à tirer le meilleur du four que vous avez déjà.
+Il n'y a pas de four idéal pour tout le monde. Le four électrique se prête bien à un logement, tandis que le four à bois, qui reste la référence de la napolitaine, demande de la place et de la prudence. Quant au four ménager avec une pierre à pizza, il permet de commencer sans gros budget. Avant d'acheter, prenez le temps de vérifier quatre points : la température que le four peut atteindre, son mode de chauffe, la place dont vous disposez et la garantie proposée. Si vous voulez voir un four qui monte à 500 °C en action, l'[initiation à la pizza napolitaine](/atelier-pizza-napolitaine-lyon) est faite pour cela, et l'[atelier Bases de la pizza maison](/atelier-pizza-lyon) vous aidera à tirer le meilleur du four que vous avez déjà.

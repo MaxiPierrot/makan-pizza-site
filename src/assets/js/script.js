@@ -71,6 +71,9 @@ if (requestType) document.addEventListener('DOMContentLoaded', () => {
 try {
   const src = new URLSearchParams(window.location.search).get('utm_source');
   if (src) sessionStorage.setItem('mp-source', src.slice(0, 40));
+  // Pages du calculateur et de la recette : marque l'origine si aucune autre n'est connue
+  const page = document.querySelector('[data-source]');
+  if (page && !sessionStorage.getItem('mp-source')) sessionStorage.setItem('mp-source', page.dataset.source);
 } catch (e) { /* stockage indisponible : sans importance */ }
 
 // Bandeau d'articles : boutons précédent/suivant, barre de progression, glisser à la souris.

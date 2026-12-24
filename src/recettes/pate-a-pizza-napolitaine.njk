@@ -1,0 +1,137 @@
+---
+layout: page.njk
+permalink: /recettes/pate-a-pizza-napolitaine.html
+path: /recettes/pate-a-pizza-napolitaine
+crumb: "Recette de la pâte à pizza napolitaine"
+title: "Recette de la pâte à pizza napolitaine maison, pas à pas | Makan Pizza"
+description: "La recette de pâte à pizza napolitaine de mes ateliers : 62 % d'eau, 3 % de sel et une nuit au réfrigérateur. Un exemple chiffré pour 4 pizzas et chaque geste expliqué."
+h1: "Recette de la pâte à pizza napolitaine"
+ogImage: /assets/images/og-pate-a-pizza.jpg
+ogImageAlt: "Pizza margherita de Pierre, au bord gonflé et tacheté"
+lead: "Par exemple, pour 4 pizzas de 30 cm : 643 g de farine, 399 g d'eau, 19 g de sel et 1,9 g de levure fraîche, pétris la veille et reposés une nuit au réfrigérateur."
+questions:
+  - id: farine
+    q: "Quelle farine choisir ?"
+    a: "Une farine de blé tendre de type 00, destinée à la pizza. Pour une pâte qui passe la nuit au réfrigérateur, prenez-en une prévue pour les longues fermentations. Le paquet le précise souvent ; à défaut, choisissez une force (W) de 260 à 300, ou 11 % de protéines minimum. Le [guide des farines](/blog/farines-t55-t65-00-w-pizza-ce-que-veulent-dire-les-chiffres) explique ces chiffres."
+  - id: semoule
+    q: "Pourquoi étaler sur de la semoule et pas sur de la farine ?"
+    a: "La semoule de blé dur empêche la pâte de coller sans s'y incorporer. La farine, elle, brûle au fond du four et donne un goût amer au dessous de la pizza."
+  - id: rouleau
+    q: "Peut-on utiliser un rouleau à pâtisserie ?"
+    a: "Mieux vaut l'éviter. Le rouleau chasse l'air du bord, qui ne gonfle plus à la cuisson. Étalez du bout des doigts, en partant du centre et en laissant un bord d'un centimètre et demi."
+  - id: autre-quantite
+    q: "Comment adapter la recette à 6 ou 10 pizzas, ou à une autre heure ?"
+    a: "Le [calculateur de pâte](/calculateur-pate-a-pizza) donne les quantités pour le nombre de pizzas voulu et l'heure de chaque étape, selon l'heure du repas et la température de votre cuisine."
+---
+{# Recette validée par Pierre (contexte/fiche-projet.md) ; quantités calculées par src/_data/pate.js, comme le calculateur. #}
+<section class="section">
+  <div hidden data-source="recette-pate"></div>
+  <div class="container calc__text">
+    <figure class="recette__photo">
+      <img src="/assets/images/galerie/margherita-bord-gonfle.webp" srcset="/assets/images/galerie/margherita-bord-gonfle-600.webp 600w, /assets/images/galerie/margherita-bord-gonfle.webp 1200w" sizes="(min-width: 800px) 736px, 100vw" alt="Pizza margherita au bord gonflé et tacheté, préparée avec cette pâte" width="1200" height="991" loading="eager" fetchpriority="high" decoding="async">
+    </figure>
+
+    <ul class="recette__bandeau">
+      <li><strong>30 min</strong> de travail</li>
+      <li><strong>La veille</strong> au soir, pour le lendemain soir</li>
+      <li><strong>Toutes tailles</strong> de 26 à 32 cm</li>
+    </ul>
+
+    <h2 class="section-title">Les ingrédients</h2>
+    <p>Exemple pour 4 pizzas de 30 cm. Pour un autre nombre de pizzas ou une autre taille, le calculateur donne les quantités exactes.</p>
+    <dl class="prep__lines recette__ingredients">
+      <div><dt>Farine de type 00</dt><dd>{{ pate.recette.farine }} g</dd></div>
+      <div><dt>Eau, à 22 °C environ</dt><dd>{{ pate.recette.eau }} g</dd></div>
+      <div><dt>Sel fin</dt><dd>{{ pate.recette.sel }} g</dd></div>
+      <div><dt>Levure fraîche de boulanger</dt><dd>{{ pate.recette.levure }} g</dd></div>
+      <div><dt>Semoule de blé dur, pour étaler</dt><dd>un bol</dd></div>
+    </dl>
+    <p class="prep__hint">Avec de la levure sèche en sachet : {{ pate.recette.levureSeche }} g. Jamais de levure chimique. Pesez la levure sur une balance de précision, au dixième de gramme ; à défaut, le <a href="/calculateur-pate-a-pizza">calculateur</a> explique comment la diluer.</p>
+    <p><a class="btn btn--primary" href="/calculateur-pate-a-pizza">Calculer pour mes pizzas</a></p>
+
+    <h2 class="section-title">Les étapes de la pâte de 24 heures</h2>
+    <ol class="recette__etapes">
+      <li><strong>Dissolvez la levure.</strong> Versez environ 90 % de l'eau dans un grand saladier et délayez-y la levure. Gardez le reste de l'eau de côté.</li>
+      <li><strong>Ajoutez la farine en deux fois.</strong> Versez la moitié de la farine et mélangez jusqu'à obtenir une pâte lisse, puis ajoutez le reste.</li>
+      <li><strong>Ajoutez le sel, puis le reste de l'eau en filet.</strong> Versez l'eau restante peu à peu, en pétrissant, jusqu'à ce qu'elle soit absorbée.</li>
+      <li><strong>Pétrissez 15 à 20 minutes.</strong> Sur le plan de travail, étirez la pâte avec la paume puis repliez-la. Une pause de 10 minutes à mi-parcours la rend plus facile à travailler. Elle est prête quand elle est lisse et ne colle plus aux doigts. <em>Facultatif : si vous avez coché l'huile d'olive dans le calculateur, versez-la à ce moment, une fois la pâte lisse, puis pétrissez 2 à 3 minutes de plus pour qu'elle soit absorbée. Ne la versez pas avec la farine au début.</em></li>
+      <li><strong>Laissez reposer une heure.</strong> Couvrez la pâte en boule et laissez-la à température ambiante.</li>
+      <li><strong>Formez les pâtons.</strong> Divisez la pâte en autant de morceaux de même poids que de pizzas et formez des boules bien tendues, en rabattant les bords dessous.</li>
+      <li><strong>Pâte de 24 heures : laissez-les une nuit au réfrigérateur.</strong> Placez les pâtons dans une boîte plate fermée, espacés, pour environ {{ pate.recette.heuresFrigo }}.</li>
+      <li><strong>Pâte de 24 heures : sortez-les {{ pate.recette.appret }} avant le repas.</strong> Laissez-les couverts à température ambiante (20 °C). Ils doivent presque doubler de volume.</li>
+    </ol>
+    <p><strong>Pâte de 3 ou de 8 heures :</strong> les gestes sont les mêmes jusqu'à la formation des pâtons, mais il n'y a pas de réfrigérateur. Les pâtons restent couverts, à température ambiante, jusqu'à la cuisson. La dose de levure change : le <a href="/calculateur-pate-a-pizza">calculateur</a> indique les quantités et l'heure de chaque étape.</p>
+    <div class="recette__detail">
+      <p class="recette__detail-titre">Le détail qui change tout</p>
+      <p>Posez le pâton sur la semoule, pas sur la farine, et étalez-le du bout des doigts sans toucher le bord. C'est cet air préservé qui fait gonfler la corniche au four.</p>
+    </div>
+
+    <h2 class="section-title">La cuisson</h2>
+    <p>Dans un four de maison, préchauffez une heure à la température maximale, avec une pierre ou une plaque en acier en haut du four, et comptez 5 à 8 minutes par pizza, plus quelques minutes entre deux pizzas pour que la pierre reprenne sa chaleur. Dans un four à pizza à 450 °C, la cuisson dure environ 90 secondes. Le guide <a href="/blog/quel-four-a-pizza-pour-la-maison">quel four à pizza pour la maison</a> compare les deux.</p>
+    {#- Lien affiché seulement quand l'article est publié #}
+    {%- for a in collections.articles %}{% if a.data.path == "/blog/erreurs-debutant-pate-pizza-qui-colle-ne-leve-pas-se-dechire" %}
+    <p>Si la pâte colle, ne lève pas ou se déchire, l'article sur <a href="{{ a.data.path }}">les erreurs de débutant</a> donne les causes et les remèdes.</p>
+    {%- endif %}{% endfor %}
+  </div>
+</section>
+
+<section class="section section--cream">
+  <div class="container">
+    <h2 class="section-title">Questions fréquentes</h2>
+    <div class="faq">
+      {%- for item in questions %}
+      <details class="faq__item" id="{{ item.id }}">
+        <summary>{{ item.q }}</summary>
+        <p>{{ item.a | faqHtml | safe }}</p>
+      </details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container calc__duo">
+    <div class="calc__card calc__card--line">
+      <h2 class="calc__card-title">Apprendre le geste chez vous</h2>
+      <p>Pendant l'atelier Bases de la pizza maison, je viens vous apprendre à préparer la pâte, à l'étaler et à cuire vos pizzas dans votre propre four.</p>
+      <p><a class="link-arrow" href="/atelier-pizza-lyon">Découvrir l'atelier <span class="arrow" aria-hidden="true">→</span></a></p>
+      <p class="prep__hint"><a href="/atelier-pizza-napolitaine-lyon">Initiation à la pizza napolitaine</a> · <a href="/bon-cadeau">Offrir un atelier</a></p>
+    </div>
+    <div class="calc__card calc__card--line">
+      <h2 class="calc__card-title">Pierre</h2>
+      <p>Pizzaiolo à domicile à Lyon. C'est la pâte que je prépare pour mes ateliers et mes pizza parties.</p>
+      <p><a class="link-arrow" href="/a-propos">Mon histoire <span class="arrow" aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>
+
+{% faqLd questions %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Recipe",
+  "name": "Pâte à pizza napolitaine",
+  "description": {{ description | dump | safe }},
+  "url": "{{ site.url }}{{ path }}",
+  "image": ["{{ site.url }}/assets/images/galerie/margherita-bord-gonfle.webp"],
+  "author": { "@type": "Person", "name": "Pierre", "url": "{{ site.url }}/a-propos" },
+  "publisher": { "@id": "{{ site.url }}/#entreprise" },
+  "recipeCategory": "Pâte",
+  "recipeCuisine": "Italienne",
+  "recipeYield": "4 pizzas de 30 cm",
+  "prepTime": "PT30M",
+  "totalTime": "PT24H",
+  "keywords": "pâte à pizza napolitaine, pâte à pizza maison, pâte 24 h",
+  "recipeIngredient": ["{{ pate.recette.farine }} g de farine de type 00", "{{ pate.recette.eau }} g d'eau", "{{ pate.recette.sel }} g de sel fin", "{{ pate.recette.levure }} g de levure fraîche de boulanger", "Semoule de blé dur pour étaler"],
+  "recipeInstructions": [
+    { "@type": "HowToStep", "text": "Délayer la levure dans environ 90 % de l'eau." },
+    { "@type": "HowToStep", "text": "Ajouter la farine en deux fois." },
+    { "@type": "HowToStep", "text": "Ajouter le sel, puis le reste de l'eau en filet en pétrissant." },
+    { "@type": "HowToStep", "text": "Pétrir 15 à 20 minutes, jusqu'à obtenir une pâte lisse. Facultatif : ajouter l'huile d'olive à ce moment, puis pétrir 2 à 3 minutes de plus." },
+    { "@type": "HowToStep", "text": "Laisser reposer une heure à température ambiante, couvert." },
+    { "@type": "HowToStep", "text": "Former autant de pâtons de même poids que de pizzas." },
+    { "@type": "HowToStep", "text": "Les placer environ {{ pate.recette.heuresFrigo }} au réfrigérateur dans une boîte fermée." },
+    { "@type": "HowToStep", "text": "Les sortir {{ pate.recette.appret }} avant le repas, puis étaler à la main sur de la semoule." }
+  ]
+}
+</script>

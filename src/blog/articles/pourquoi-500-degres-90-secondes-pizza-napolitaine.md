@@ -17,7 +17,7 @@ sources:
     note: "Cuisson dans un four à bois, environ 485 °C sur la pierre, environ 430 °C à la voûte, 60 à 90 secondes ; températures atteintes : pâte 60 à 65 °C, tomate 75 à 80 °C, huile 75 à 85 °C, mozzarella 65 à 70 °C."
 questions:
   - q: "Pourquoi 485 °C dans le texte et 500 °C pour votre four ?"
-    a: "Le cahier des charges de la pizza napolitaine STG parle d'environ 485 °C sur la pierre d'un four à bois. Mon four est électrique et monte jusqu'à 500°C. Les deux valeurs sont donc très proches, mais elles concernent deux fours différents."
+    a: "Le cahier des charges de la pizza napolitaine STG parle d'environ 485 °C sur la pierre d'un four à bois. Notre four est électrique et monte jusqu'à 500 °C. Les deux valeurs sont donc très proches, mais elles concernent deux fours différents."
   - q: "Peut-on cuire une napolitaine dans un four ménager ?"
     a: "Oui, vous obtiendrez une bonne pizza, même si elle ne sera pas identique à celle que l'on cuit à très haute température. Vérifiez la température maximale indiquée dans la notice de votre four, préchauffez-le longtemps avec une pierre à pizza et acceptez un résultat un peu différent. C'est justement le principe de l'atelier Bases de la pizza maison."
   - q: "Faut-il un four à bois ?"
@@ -27,7 +27,7 @@ related:
   - { label: "Atelier Bases de la pizza maison", href: "/atelier-pizza-lyon" }
   - { label: "Questions fréquentes", href: "/faq" }
 ---
-Une pizza napolitaine cuit à très haute température et très rapidement parce que le résultat recherché est un bord gonflé et doré, un centre tendre, et une garniture qui ne dessèche pas. Le cahier des charges européen de la pizza napolitaine STG fixe des chiffres précis : environ 485 °C sur la pierre du four, environ 430 °C à la voûte, et une cuisson de 60 à 90 secondes. Mon four électrique monte jusqu'à 500°C et cuit une pizza en 90 secondes environ.
+Une pizza napolitaine cuit à très haute température et très rapidement parce que le résultat recherché est un bord gonflé et doré, un centre tendre, et une garniture qui ne dessèche pas. Le cahier des charges européen de la pizza napolitaine STG fixe des chiffres précis : environ 485 °C sur la pierre du four, environ 430 °C à la voûte, et une cuisson de 60 à 90 secondes. Notre four électrique monte jusqu'à 500 °C et cuit une pizza en 90 secondes environ.
 
 ## Ce que dit le cahier des charges
 
@@ -69,12 +69,12 @@ Quelques gestes vous aideront toutefois à vous approcher du résultat.
 
 ## Faut-il un four à bois ?
 
-Le cahier des charges de la STG l'impose : la cuisson de la pizza napolitaine STG s'effectue exclusivement dans des fours à bois. Pour une pizza maison, en revanche, aucun texte ne vous l'impose. Un four électrique qui atteint une température très élevée permet de cuire en peu de temps, sans flamme ni bois, et à l'intérieur. C'est le choix que j'ai fait : mon four électrique monte à 500°C et, comme il est électrique, je peux aussi cuire l'hiver, à l'intérieur.
+Le cahier des charges de la STG l'impose : la cuisson de la pizza napolitaine STG s'effectue exclusivement dans des fours à bois. Pour une pizza maison, en revanche, aucun texte ne vous l'impose. Un four électrique qui atteint une température très élevée permet de cuire en peu de temps, sans flamme ni bois, et à l'intérieur. C'est le choix que nous avons fait : notre four électrique monte à 500 °C et, comme il est électrique, nous pouvons aussi cuire l'hiver, à l'intérieur.
 
 ## Pour voir la différence
 
-Le plus parlant reste de voir une pizza cuire en 90 secondes. C'est pourquoi, dans l'[initiation à la pizza napolitaine](/atelier-pizza-napolitaine-lyon), j'apporte mon four et nous cuisons les pizzas à 500°C. Si vous souhaitez plutôt tirer le meilleur du four que vous avez déjà, c'est ce que nous faisons dans l'[atelier Bases de la pizza maison](/atelier-pizza-lyon).
+Le plus parlant reste de voir une pizza cuire en 90 secondes. C'est pourquoi, dans l'[initiation à la pizza napolitaine](/atelier-pizza-napolitaine-lyon), nous apportons notre four et nous cuisons les pizzas à 500 °C. Si vous souhaitez plutôt tirer le meilleur du four que vous avez déjà, c'est ce que nous faisons dans l'[atelier Bases de la pizza maison](/atelier-pizza-lyon).
 
 ## En résumé
 
-La napolitaine cuit à très haute température pendant très peu de temps, soit environ 485 °C et 60 à 90 secondes dans le cahier des charges, et 500°C pendant 90 secondes environ dans mon four électrique. Le but est de garder l'intérieur tendre et le bord gonflé. À la maison, vous pouvez vous en approcher en préchauffant longtemps le four avec une pierre, en garnissant légèrement la pizza et en faisant preuve d'un peu de patience.
+La napolitaine cuit à très haute température pendant très peu de temps, soit environ 485 °C et 60 à 90 secondes dans le cahier des charges, et 500 °C pendant 90 secondes environ dans notre four électrique. Le but est de garder l'intérieur tendre et le bord gonflé. À la maison, vous pouvez vous en approcher en préchauffant longtemps le four avec une pierre, en garnissant légèrement la pizza et en faisant preuve d'un peu de patience.

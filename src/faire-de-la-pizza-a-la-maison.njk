@@ -1,0 +1,39 @@
+---
+layout: page.njk
+path: /faire-de-la-pizza-a-la-maison
+permalink: /faire-de-la-pizza-a-la-maison.html
+crumb: "Faire de la pizza à la maison"
+title: "Faire de la pizza à la maison : le guide pas à pas | Makan Pizza"
+description: "Matériel, pâte, durée de levée, cuisson, garniture et dépannage : le parcours complet pour réussir une pizza napolitaine dans un four maison."
+h1: "Faire de la pizza à la maison"
+lead: "Un parcours en six étapes, du matériel à la cuisson, pour réussir une pizza napolitaine dans un four ménager. Chaque étape renvoie vers l'article qui répond aux questions qu'on se pose."
+---
+{#- Un lien n'apparaît que si l'article est publié (validé et daté). Une étape sans article publié disparaît. #}
+{%- set etapes = [
+  { titre: "1. Le matériel", intro: "Pour débuter, une pierre et une pelle suffisent. Le reste s'ajoute avec l'envie.", liens: [["/blog/materiel-pizza-maison-pour-debuter-etape-par-etape", "Quel matériel acheter, et dans quel ordre ?"], ["/blog/pierre-a-pizza-refractaire-four-de-maison-interet", "La pierre à pizza vaut-elle l'achat ?"], ["/blog/quel-four-a-pizza-pour-la-maison", "Quel four choisir pour la maison ?"]] },
+  { titre: "2. La pâte", intro: "Le calculateur donne les quantités et l'heure de chaque étape. Ces articles expliquent chaque réglage.", liens: [["/blog/calculateur-pate-a-pizza-mode-d-emploi", "À quoi sert chaque réglage du calculateur ?"], ["/blog/poids-paton-pizza-taille-et-nombre-par-personne", "Quelle taille de pâton, et combien de pizzas par personne ?"], ["/blog/farines-t55-t65-00-w-pizza-ce-que-veulent-dire-les-chiffres", "Quelle farine choisir ?"], ["/blog/levure-fraiche-ou-seche-pizza-conversion-pesee", "Levure fraîche ou sèche : comment convertir et peser ?"], ["/blog/sel-dans-la-pate-a-pizza-combien-et-pourquoi", "Pourquoi 3 % de sel, et quand l'ajouter ?"], ["/blog/huile-d-olive-dans-la-pate-a-pizza-avec-ou-sans", "Faut-il mettre de l'huile d'olive dans la pâte ?"]] },
+  { titre: "3. Le temps de repos", intro: "Trois durées de levée, selon que vous êtes pressé, que vous avez la journée ou que vous lancez la pâte la veille.", liens: [["/blog/pate-a-pizza-3-h-8-h-ou-24-h-quelle-duree-choisir", "3 h, 8 h ou 24 h : laquelle choisir ?"], ["/blog/pate-a-pizza-rapide-en-3-heures", "Que vaut une pâte prête en 3 heures ?"], ["/blog/pourquoi-mettre-la-pate-a-pizza-au-refrigerateur", "Pourquoi laisser la pâte au réfrigérateur ?"], ["/blog/pate-a-pizza-temperature-de-la-piece-hiver-et-ete", "Que faire s'il fait très froid ou très chaud chez moi ?"]] },
+  { titre: "4. La cuisson", intro: "Un four maison cuit une très bonne pizza à condition de bien le préparer.", liens: [["/blog/cuisson-pizza-four-de-maison-pierre-prechauffage-grill", "Comment cuire dans un four maison ?"], ["/blog/pourquoi-500-degres-90-secondes-pizza-napolitaine", "Pourquoi une napolitaine cuit-elle à 500 °C ?"]] },
+  { titre: "5. La garniture", intro: "Peu d'ingrédients, mais de bons ingrédients.", liens: [["/blog/tomate-mozzarella-fior-di-latte-pizza-napolitaine", "Quelle tomate et quelle mozzarella ?"], ["/blog/ingredients-de-saison-pizza-simple-et-de-qualite", "Que mettre sur la pizza en hiver ?"]] },
+  { titre: "6. Quand ça ne va pas, et pour conserver", intro: "Les difficultés des débutants ont presque toujours une cause simple.", liens: [["/blog/erreurs-debutant-pate-pizza-qui-colle-ne-leve-pas-se-dechire", "Ma pâte colle, ne lève pas ou se déchire : pourquoi ?"], ["/blog/congeler-pate-a-pizza-ou-pizza-precuite", "Peut-on congeler la pâte ou la pizza ?"]] }
+] %}
+<section class="section">
+  <div class="container calc__text">
+    <p>Commencez par le <a href="/calculateur-pate-a-pizza">calculateur de pâte à pizza</a> : indiquez le nombre de pizzas et l'heure du repas, il vous donne les quantités et l'heure de chaque étape. La <a href="/recettes/pate-a-pizza-napolitaine">recette pas à pas</a> explique les gestes, du pétrissage à l'étalage.</p>
+    {%- for e in etapes %}
+    {%- set vus = [] %}
+    {%- for lien in e.liens %}{% for a in collections.articles %}{% if a.data.path == lien[0] %}{% set vus = (vus.push(lien), vus) %}{% endif %}{% endfor %}{% endfor %}
+    {%- if vus.length %}
+    <h2 class="section-title">{{ e.titre }}</h2>
+    <p>{{ e.intro }}</p>
+    <ul>
+      {%- for lien in vus %}
+      <li><a href="{{ lien[0] }}">{{ lien[1] }}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- endfor %}
+    <h2 class="section-title">Apprendre les gestes avec nous</h2>
+    <p>Pour voir les gestes de près, l'<a href="/atelier-pizza-napolitaine-lyon">initiation à la pizza napolitaine</a> se déroule chez vous, avec le four que nous apportons.</p>
+  </div>
+</section>
