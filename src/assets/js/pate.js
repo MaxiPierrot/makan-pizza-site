@@ -28,6 +28,7 @@
   const appret = (t) => borne(6 - (t - 18) * 0.5, [3, 7]);
 
   // Étapes en heures depuis le pétrissage. Au-delà de 16 h, la pâte passe la nuit au réfrigérateur.
+  // shortcut: saut de dose à 16 h (à 20 °C, 1,4 g/kg à 15,9 h contre 3,9 g/kg à 16 h), sans effet tant que seuls 3, 8 et 24 h sont proposés ; à lisser (froid partiel entre 8 et 16 h) avant d'ouvrir la durée libre.
   function etapes(h, t) {
     if (h >= 16) {
       const a = appret(t);

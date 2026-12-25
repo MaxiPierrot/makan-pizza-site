@@ -10,22 +10,12 @@ lead: "Offrez un atelier à domicile à quelqu'un qui aime cuisiner, ou qui souh
 whatsappText: "Bonjour, je voudrais offrir un bon cadeau pour un atelier pizza."
 heroCta: { label: "Offrir un atelier", href: "/contact?atelier=bon-cadeau" }
 ---
-{# Prix, durée de validité, bandeau et date limite de Noël : src/_data/prix.js. Commande : formulaire de contact (?atelier=bon-cadeau) ou WhatsApp. Paiement par virement uniquement (décision du 9 nov. 2026). #}
-{% if prix.noel %}
-<section class="section section--green section--center noel-band">
-  <div class="container">
-    <h2 class="section-title">Pour Noël</h2>
-    <p>Pour un atelier Bases de la pizza maison offert jusqu'au {{ prix.noelDateLimite }}, une pierre à pizza est offerte à l'hôte le jour de l'atelier. C'est écrit sur le bon.</p>
-    <p>Le bon cadeau vous est envoyé par e-mail, prêt à être imprimé ou glissé sous le sapin.</p>
-  </div>
-</section>
-{% endif %}
-
+{# Prix, durée de validité, src/_data/prix.js. Commande : formulaire de contact (?atelier=bon-cadeau) ou WhatsApp. Paiement par virement uniquement (décision du 9 nov. 2026). #}
 <section class="section">
   <div class="container">
     <h2 class="section-title">Ce que vous offrez</h2>
     <ul class="bon-offres">
-      <li><strong>Bases de la pizza maison</strong> : {{ prix.bases }} € par personne, avec le four de la maison. Pour 4 personnes : {{ prix.basesGroupeMin }} €.{% if prix.noel %} Pour Noël, une pierre à pizza est offerte à l'hôte.{% endif %}</li>
+      <li><strong>Bases de la pizza maison</strong> : {{ prix.bases }} € par personne, avec le four de la maison. Pour 4 personnes : {{ prix.basesGroupeMin }} €.</li>
       <li><strong>Initiation à la pizza napolitaine</strong> : {{ prix.initiation }} € par personne, sur le four de la personne invitée, ou sur le mien. Pour 4 personnes : {{ prix.initiationGroupeMin }} €.</li>
       <li><strong>Un montant libre</strong> : à partir de {{ prix.bonMontantMin }} €, à utiliser sur l'atelier de son choix. Pratique si vous ne savez pas encore combien de personnes seront présentes.</li>
     </ul>
@@ -41,7 +31,7 @@ heroCta: { label: "Offrir un atelier", href: "/contact?atelier=bon-cadeau" }
     <h2 class="section-title">Comment se passe la commande</h2>
     <ol class="steps">
       <li><p>Indiquez-moi l'atelier choisi, le nombre de participants et le prénom de la personne à qui vous l'offrez, par formulaire ou sur WhatsApp.</p></li>
-      <li><p>Le règlement se fait par virement. Je vous envoie le bon cadeau en PDF le jour même de la réception du virement, prêt à être imprimé ou transmis.{% if prix.noel %} Pour le recevoir avant Noël, faites le virement au plus tard le 22 décembre.{% endif %}</p></li>
+      <li><p>Le règlement se fait par virement. Je vous envoie le bon cadeau en PDF le jour même de la réception du virement, prêt à être imprimé ou transmis.</p></li>
       <li><p>La personne invitée me contacte et nous choisissons la date ensemble. Le bon est valable {{ prix.bonValiditeMois }} mois.</p></li>
     </ol>
     <p class="date-cta__actions">

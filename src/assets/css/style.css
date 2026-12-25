@@ -663,12 +663,12 @@ textarea:focus-visible {
   color: var(--cream);
 }
 
-/* Bandeau de saison (Noël) : court, une phrase et un bouton */
-.noel-band {
+/* Bandeau d'offre : court, une phrase et un bouton */
+.offre-band {
   padding-top: 2.5rem;
   padding-bottom: 2.5rem;
 }
-.noel-band .section-title { margin-bottom: 0.6rem; }
+.offre-band .section-title { margin-bottom: 0.6rem; }
 
 .section--green a:hover {
   text-decoration-color: var(--cream);
@@ -2384,12 +2384,7 @@ textarea:focus-visible {
 }
 .legal__form p { margin: 0.4rem 0; }
 
-.prep__offre dt, .prep__offre dd { color: var(--green-hover); font-weight: 600; }
-/* Texte long : sous l'intitulé, à la ligne, pour ne pas élargir la page sur téléphone */
-.prep__offre { flex-direction: column; gap: 0.2rem; }
-.prep__offre dt { flex: none; }
 .prep__lines dd { margin-left: auto; }
-.prep__offre dd { margin-left: 0; white-space: normal; text-align: left; }
 
 /* Boutons en haut de page : cadre « L'essentiel » des offres et haut de la page Bon cadeau */
 .facts__actions, .tarif__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 1.6rem 0 0; }
@@ -2436,11 +2431,7 @@ textarea:focus-visible {
 .hero__avis a { color: inherit; text-decoration: none; }
 .hero__avis span { color: var(--mustard); letter-spacing: 0.05em; }
 
-/* Bandeau de Noël : trois points */
-.noel-band__points { list-style: none; padding: 0; margin: 1.4rem auto; max-width: 60rem; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); text-align: center; }
-.noel-band__points li { padding: 1.1rem 1rem; border: 1px solid color-mix(in srgb, var(--mustard) 45%, transparent); border-radius: var(--radius); }
-.noel-band__points strong { display: block; color: var(--mustard); font-family: var(--font-title); font-size: var(--fs-md); margin-bottom: 0.3rem; }
-.noel-band__limite { font-size: var(--fs-sm); }
+.offre-band__limite { font-size: var(--fs-sm); }
 
 /* Mobile : bouton « Demander une date » toujours visible en bas, à côté du bouton WhatsApp */
 .mobile-cta { display: none; }
@@ -2679,7 +2670,7 @@ textarea:focus-visible {
 .prep__jauge--clair .prep__cases li.is-on { background: var(--cream); border-color: var(--cream); color: var(--green); }
 .prep__jauge--clair .prep__cases li.is-offerte.is-on { background: var(--mustard); border-color: var(--mustard); }
 .prep__jauge--clair .prep__legende { color: var(--cream); }
-.prep__jauge--fixe + .tarif__note, .prep__jauge--fixe + .noel-band__limite { margin-top: 1.4rem; }
+.prep__jauge--fixe + .tarif__note, .prep__jauge--fixe + .offre-band__limite { margin-top: 1.4rem; }
 
 /* Textes des deux ateliers superposés : la hauteur du bloc ne bouge pas quand on change d'atelier */
 .prep__pile, .prep__hint--pile { display: grid; }

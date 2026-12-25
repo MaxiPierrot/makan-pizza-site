@@ -10,7 +10,6 @@
     bases: Number(cfg.bases),
     initiation: Number(cfg.initiation),
     min: Number(cfg.min),
-    max: Number(cfg.max),
     maxPossible: Number(cfg.maxPossible),
     rayon: Number(cfg.rayon),
     tarifKm: Number(cfg.tarifKm),
@@ -90,15 +89,18 @@
       hint.classList.toggle('prep__hint--warn', depasse);
       hint.classList.toggle('prep__hint--pile', !depasse);
       if (depasse) {
+        hint.dataset.cle = '';
         hint.innerHTML = `Un atelier réunit ${P.maxPossible} personnes au maximum. Pour un groupe plus grand, <a href="/contact?atelier=sur-mesure">demandez un devis sur mesure</a>.`;
       } else {
         // Les phrases des deux ateliers sont superposées : la hauteur ne change pas quand on passe de l'un à l'autre.
-        hint.replaceChildren(...['bases', 'initiation'].map((f) => {
+        const spans = ['bases', 'initiation'].map((f) => {
           const sp = document.createElement('span');
           sp.textContent = phrase(LL[f]);
           if (f === sf) sp.className = 'is-actif';
           return sp;
-        }));
+        });
+        const cle = spans.map((x) => x.className + x.textContent).join('|');
+        if (hint.dataset.cle !== cle) { hint.dataset.cle = cle; hint.replaceChildren(...spans); }
       }
     } else {
       hint.hidden = true;
@@ -112,12 +114,11 @@
     if (isAtelier) {
       const pu = key === 'bases' ? P.bases : P.initiation;
       // Dès P.hoteSeuil participants qui paient, une place de plus est offerte (celle de l'hôte ou d'un invité) ; n = personnes à table.
-      const hote = n >= P.hoteSeuil + 1 && n <= P.maxPossible;
-      const payants = hote ? n - 1 : n;
-      const factures = Math.max(payants, P.min);
-      base = factures * pu;
+      const r = tarifAtelier({ n, pu, min: P.min, seuil: P.hoteSeuil, max: P.maxPossible });
+      const { hote, payants, factures } = r;
+      base = r.base;
       hoteOffre = hote ? { pu, payants } : null;
-      baseAffichee = hote ? base + pu : base; // avec la place de l'hôte, avant la remise
+      baseAffichee = r.baseAffichee; // avec la place offerte, avant la remise
       label = `${key === 'bases' ? 'Bases de la pizza maison' : 'Initiation à la pizza napolitaine'} · ${hote ? factures + 1 : factures}\u00a0×\u00a0${eur(pu)}`
         + (n < P.min ? ` (tarif de ${P.min} personnes)` : '');
     } else if (key === 'pizza-party') {
@@ -141,10 +142,7 @@
     barre.dataset.ok = base !== null ? '1' : '';
     majBarre();
 
-    // Acompte calculé après la remise de Noël sur l'Initiation (décision de Pierre, 16 nov. 2026)
-    const noelEl = $('p-noel');
-    const remisePct = noelEl && key === 'initiation' ? Number(noelEl.dataset.remise) : 0;
-    const acompteBase = base !== null ? base * (1 - remisePct / 100) + frais : null;
+    const acompteBase = base !== null ? base + frais : null;
     $('p-v-acompte').textContent = acompteBase === null ? 'sur devis'
       : eur(Math.round(acompteBase * P.acompte * 100) / 100);
 
@@ -174,7 +172,7 @@
         bt.type = 'button';
         bt.textContent = String(i);
         bt.setAttribute('aria-label', `${i} personne${i > 1 ? 's' : ''}`);
-        bt.addEventListener('click', () => { nbInput.value = i; update(); });
+        bt.addEventListener('click', () => { nbInput.value = i; nbInput.dispatchEvent(new Event('input', { bubbles: true })); });
         li.appendChild(bt);
         ol.appendChild(li);
       }
@@ -234,18 +232,7 @@
     $('p-h-km').value = trajet ? `${trajet.km.toFixed(1)}${trajet.approx ? ' (à vol d\'oiseau x1,3)' : ''}` : '';
     $('p-h-frais').value = trajet ? String(trajet.frais) : '';
     $('p-h-total').value = total;
-
-    // Offre de Noël (bloc présent seulement pendant l'offre) : une ligne d'information, le total reste le même.
-    const noel = $('p-noel');
-    if (noel) {
-      const remise = Number(noel.dataset.remise);
-      const txt = key === 'bases' ? "Pierre à pizza offerte à l'hôte"
-        : key === 'initiation' ? `Remise de ${remise}\u00a0%, soit -${eur(Math.round(base * remise) / 100)}, déduite sur le devis`
-        : '';
-      noel.hidden = !txt;
-      $('p-v-noel').textContent = txt;
-      $('p-h-noel').value = txt;
-    }
+    $('p-h-payants').value = isAtelier ? String(hoteOffre ? hoteOffre.payants : Math.max(n, P.min)) : '';
   }
 
   // Préremplissage avec ?atelier=bases|initiation|pizza-party|autre (mêmes valeurs que /contact)
@@ -261,7 +248,7 @@
   form.querySelectorAll('[data-step]').forEach((b) => {
     b.addEventListener('click', () => {
       nbInput.value = Math.max(1, nb() + Number(b.dataset.step));
-      update();
+      nbInput.dispatchEvent(new Event('input', { bubbles: true }));
     });
   });
 

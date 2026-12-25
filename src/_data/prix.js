@@ -6,24 +6,17 @@ const bases = 59; // atelier Bases, euros par personne
 const initiation = 69; // initiation napolitaine, euros par personne
 // Pizza party : aucun prix affiché, uniquement « sur devis » (décision de Pierre, 25 déc. 2026 : 15 € par personne était trop bas).
 const minPersonnes = 4;
-const maxPersonnes = 6;
-// Offre de Noël : seules dates à changer si la sortie du site glisse (format "AAAA-MM-JJ", entre guillemets :
-// la tâche quotidienne GitHub reconstruit le site ces jours-là). Tout le reste en découle, CGV comprises.
-const noelDebut = "2026-11-16"; // premier jour de l'offre, 2 jours après la sortie du site (décision de Pierre, 10 nov. 2026)
-const noelFin = "2026-12-25"; // premier jour sans l'offre
-const minuitParis = (jour) => new Date(`${jour}T00:00:00+01:00`); // novembre et décembre : heure d'hiver
-const jourFr = (date) => date.toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "Europe/Paris" });
-const maintenant = new Date();
+
+const hoteSeuil = 4;
+const hotePalier2 = 6;
+const hotePalier3 = 7;
 
 module.exports = {
   bases,
   initiation,
   minPersonnes,
-  maxPersonnes,
   basesGroupeMin: bases * minPersonnes,
-  basesGroupeMax: bases * maxPersonnes,
   initiationGroupeMin: initiation * minPersonnes,
-  initiationGroupeMax: initiation * maxPersonnes,
   accessoiresBases: 50, // kit pour débutants (pierre, pelle, coupe-pâte), à acheter avant l'atelier : 40 à 50 € dans l'article matériel
   fourMin: 300, // budget minimum d'un four qui convient (information de Pierre)
   rayonKm: 10,
@@ -38,24 +31,15 @@ module.exports = {
   // Bons cadeaux (page /bon-cadeau, CGV, FAQ, bandeau de l'accueil). Valeurs à confirmer par Pierre (9 nov. 2026).
   bonValiditeMois: 12,
   bonMontantMin: 50, // bon à montant libre (décision de Pierre, 26 nov. 2026 ; minimum de 50 € à confirmer)
-  // Offre de Noël : bandeau de l'accueil et de /bon-cadeau jusqu'au 24 décembre inclus.
-  // Calculé à la construction du site : le bandeau disparaît à la reconstruction du 25 décembre (jour d'article).
-  // NOEL=1 force l'affichage pour un aperçu local, jamais sur Netlify.
-  noel: process.env.NOEL === "1" || (maintenant >= minuitParis(noelDebut) && maintenant < minuitParis(noelFin)),
-  noelDateDebut: jourFr(minuitParis(noelDebut)), // « 16 novembre »
-  noelDateLimite: jourFr(new Date(minuitParis(noelFin) - 12 * 3600e3)), // dernier jour : « 24 décembre »
-  noelAnnee: noelFin.slice(0, 4),
-  // Offres validées par Pierre le 9 nov. 2026 (atelier réservé ou offert jusqu'au 24 décembre inclus). Pizza party : pas d'offre.
-  noelRemiseInitiation: 10, // en %
   // Offre permanente « hôte » (décision de Pierre, 25 déc. 2026) : participants payants, hôte non facturé dès le premier seuil.
   // L'hôte fait partie des 8 personnes au maximum. Les cadeaux s'ajoutent d'un palier à l'autre.
-  hoteSeuil: 4,
-  hotePalier2: 6,
-  hotePalier3: 7,
+  hoteSeuil,
+  hotePalier2,
+  hotePalier3,
   // Mêmes seuils en personnes à table, place offerte comprise (c'est ce que montrent la jauge et le simulateur).
-  hoteTable1: 5,
-  hoteTable2: 7,
-  hoteTable3: 8,
+  hoteTable1: hoteSeuil + 1,
+  hoteTable2: hotePalier2 + 1,
+  hoteTable3: hotePalier3 + 1,
   // p2 : cadeau dès le palier 2 ; p3 : cadeau complet dès le palier 3 (il remplace p2, il ne s'y ajoute pas).
   // Lignes affichées dans l'estimation « Préparer mon atelier » : t = intitulé, d = détail à droite.
   hoteLignes: {

@@ -166,6 +166,25 @@ module.exports = function (eleventyConfig) {
     }
     return content.replace(/<p>(\[À (?:COMPLÉTER|CONFIRMER|DÉFINIR|DÉCIDER|FAIRE RELIRE|VÉRIFIER))/g, '<p class="a-completer">$1');
   });
+  // Un lien vers un article pas encore sorti ne mène nulle part (404) : il devient du texte simple, ou disparaît
+  // s'il était seul dans une puce de liste. Le lien se rétablit tout seul à la reconstruction du jour de sortie.
+  const sorties = () => {
+    const ok = new Set();
+    for (const f of fs.readdirSync("src/blog/articles").filter((n) => n.endsWith(".md"))) {
+      const fm = (fs.readFileSync(`src/blog/articles/${f}`, "utf8").match(/^---\n([\s\S]*?)\n---/) || [])[1] || "";
+      const date = (fm.match(/^date:\s*"?(\d{4}-\d{2}-\d{2})/m) || [])[1];
+      if (isVisible({ date, "validé": /^validé:\s*true\s*$/m.test(fm) })) ok.add(f.replace(/\.md$/, ""));
+    }
+    return ok;
+  };
+  eleventyConfig.addTransform("liens-articles-non-sortis", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html") || !content.includes('href="/blog/')) return content;
+    const ok = sorties();
+    const lien = (slug) => /^[a-z0-9-]+$/.test(slug) && !ok.has(slug);
+    return content
+      .replace(/<li>\s*<a href="\/blog\/([^"#\/]+)\/?(?:#[^"]*)?"[^>]*>[^<]*<\/a>\s*<\/li>/g, (m, slug) => (lien(slug) ? "" : m))
+      .replace(/<a href="\/blog\/([^"#/]+)\/?(?:#[^"]*)?"[^>]*>([\s\S]*?)<\/a>/g, (m, slug, texte) => (lien(slug) ? texte : m));
+  });
   if (PREVIEW) console.log("[blog] Mode aperçu : les brouillons sont construits (noindex, hors sitemap).");
 
   // Polices hébergées sur le site (aucune requête vers Google Fonts)

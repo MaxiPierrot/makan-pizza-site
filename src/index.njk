@@ -16,33 +16,13 @@ description: "Ateliers de pizza napolitaine, cours de cuisine à domicile et piz
       <p class="hero__facts">{{ prix.minPersonnes }} à {{ prix.maxPossible }} personnes · dès {{ prix.bases }} € par personne · Lyon et région lyonnaise</p>
       <p class="hero__lead">Deux ateliers à faire chez vous, en petit groupe, ou une pizza party où je prépare les pizzas de vos invités : choisissez ce qui vous correspond.</p>
       <p class="hero__actions">
-        {%- if prix.noel %}
-        <a href="/contact?atelier=bon-cadeau" class="btn btn--primary">Offrir un atelier</a>
-        <a href="/preparer-mon-atelier" class="btn btn--secondary">{{ site.ctaEstimer }}</a>
-        {%- else %}
         <a href="#ateliers" class="btn btn--primary">Choisir mon atelier</a>
         <a href="/preparer-mon-atelier" class="btn btn--secondary">{{ site.ctaEstimer }}</a>
-        {%- endif %}
       </p>
       {% if avis.nombre %}<p class="hero__avis"><a href="{{ avis.lien }}" target="_blank" rel="noopener"><span aria-hidden="true">★★★★★</span> {{ avis.note }} sur 5 · {{ avis.nombre }} avis Google</a></p>{% endif %}
     </div>
   </div>
 </section>
-
-{% if prix.noel %}
-<section class="section section--green section--center noel-band" aria-label="Bons cadeaux de Noël">
-  <div class="container">
-    <h2 class="section-title">Pour Noël, offrez un atelier pizza</h2>
-    <ul class="noel-band__points">
-      <li><strong>Une pierre à pizza offerte</strong> à l'hôte d'un atelier Bases de la pizza maison, réservé ou offert</li>
-      <li><strong>{{ prix.noelRemiseInitiation }} % de remise</strong> sur l'initiation à la pizza napolitaine réservée (hors bons cadeaux)</li>
-      <li><strong>Le bon envoyé le jour du virement</strong> à imprimer ou à glisser sous le sapin</li>
-    </ul>
-    <p class="noel-band__limite">Jusqu'au {{ prix.noelDateLimite }}. Pour recevoir le bon avant Noël, virement au plus tard le 22 décembre.</p>
-    <p><a href="/contact?atelier=bon-cadeau" class="btn btn--primary">Offrir un atelier</a></p>
-  </div>
-</section>
-{% endif %}
 
 
 <section class="offers" id="ateliers">
@@ -84,11 +64,11 @@ description: "Ateliers de pizza napolitaine, cours de cuisine à domicile et piz
 </section>
 {% include "comparatif.njk" %}
 
-<section class="section section--green section--center noel-band" aria-label="Offre pour l'hôte">
+<section class="section section--green section--center offre-band" aria-label="Offre pour l'hôte">
   <div class="container">
     <h2 class="section-title">Invitez vos amis, votre place est offerte</h2>
     {% set p2 = "Un cadeau pour votre cuisine : pierre à pizza, balance de précision ou caisse à pâtons, selon l'atelier" %}{% set p3 = "Un kit de matériel complet, selon l'atelier" %}{% set clair = true %}{% include "jauge-offre.njk" %}
-    <p class="noel-band__limite">Exemple : à 5 personnes avec l'hôte, l'atelier est facturé pour {{ prix.hoteSeuil }}. L'hôte fait partie des {{ prix.maxPossible }} personnes au maximum. Le détail des cadeaux : <a href="/atelier-pizza-lyon#offre-hote">Bases de la pizza maison</a> · <a href="/atelier-pizza-napolitaine-lyon#offre-hote">Initiation à la pizza napolitaine</a> · <a href="/cgv#offre-hote">Conditions</a></p>
+    <p class="offre-band__limite">Exemple : à 5 personnes avec l'hôte, l'atelier est facturé pour {{ prix.hoteSeuil }}. L'hôte fait partie des {{ prix.maxPossible }} personnes au maximum. Le détail des cadeaux : <a href="/atelier-pizza-lyon#offre-hote">Bases de la pizza maison</a> · <a href="/atelier-pizza-napolitaine-lyon#offre-hote">Initiation à la pizza napolitaine</a> · <a href="/cgv#offre-hote">Conditions</a></p>
   </div>
 </section>
 

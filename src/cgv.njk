@@ -43,17 +43,6 @@ h1: "Conditions générales"
     </ul>
     <p>La place offerte fait partie des {{ prix.maxPossible }} personnes au maximum. Le nombre de participants est confirmé à la réservation, au moment de l'acompte. Pour un bon cadeau de {{ prix.hoteSeuil }} participants payants, une personne de plus est invitée sans supplément ; les cadeaux d'équipement ne s'appliquent pas aux bons.</p>
 
-{% if prix.noel %}
-    <h2>Offre de Noël {{ prix.noelAnnee }}</h2>
-    <p>Elle s'applique à tout atelier réservé (acompte reçu) ou à tout bon cadeau réglé du {{ prix.noelDateDebut }} au {{ prix.noelDateLimite }} {{ prix.noelAnnee }} inclus, même si l'atelier a lieu après cette date.</p>
-    <ul>
-      <li>atelier Bases de la pizza maison : une pierre à pizza est remise à l'hôte le jour de l'atelier ;</li>
-      <li>initiation à la pizza napolitaine réservée (acompte reçu) : une remise de {{ prix.noelRemiseInitiation }} % s'applique au prix de l'initiation. Elle ne s'applique pas aux bons cadeaux.</li>
-    </ul>
-    <p>Cette offre ne concerne pas la pizza party, qui reste sur devis.</p>
-
-{% endif %}
-
     <h2>Annulation ou report par le client</h2>
     <p>Vous m'écrivez par e-mail à <a href="mailto:{{ site.email }}">{{ site.email }}</a>, ou par message au contact qui vous a envoyé le devis. La date prise en compte est celle de votre message.</p>
     <ul>

@@ -20,7 +20,7 @@ const recette = {
   eau: g(exemple.eau),
   sel: g(exemple.sel),
   levure: g(exemple.levure, 1),
-  levureSeche: g(exemple.levure / 3, 1),
+  levureSeche: g(exemple.levure * 0.4, 1), // 40 % de la levure fraîche, comme le calculateur et l'article sur les levures
   heuresFrigo: duree(exemple.etapes.heuresFrigo),
   appret: duree(P.appret(20)),
 };

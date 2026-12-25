@@ -29,6 +29,9 @@ for (const f of files) {
   for (const k of ["titre", "description", "date", "validé", "sujet", "offre", "photos"]) {
     if (data[k] === undefined) problems.push(`en-tête : « ${k} » manquant`);
   }
+  // La reconstruction quotidienne (GitHub) cherche ces deux lignes exactes dans l'en-tête.
+  if (!/^date: \d{4}-\d{2}-\d{2}\s*$/m.test(raw)) problems.push("la ligne « date: AAAA-MM-JJ » (sans guillemets) est introuvable");
+  if (!/^validé: (true|false)\s*$/m.test(raw)) problems.push("la ligne « validé: true » ou « validé: false » est introuvable");
   if (words < (data.court ? 300 : 800) || words > 1500) problems.push(`longueur ${words} mots (attendu : 800 à 1 500)`);
   if ((!data.sources || !data.sources.length) && !data.sansSourceExterne) problems.push("aucune source citée (ou sansSourceExterne: true si l'article ne repose que sur vos offres)");
   if (/[—–]/.test(raw)) problems.push("tiret long ou demi-cadratin trouvé");

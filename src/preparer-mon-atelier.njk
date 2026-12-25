@@ -17,13 +17,13 @@ nofab: true
 <noscript><style>#p-structure-row,#p-adresse-devis-row,#p-bases-row{display:grid!important}</style></noscript>
 <section class="section">
   <div class="container">
-    <form class="form prep" id="prep" name="preparer-atelier" method="POST" action="/merci" data-netlify="true" netlify-honeypot="bot-field" data-sauvegarde="preparer-atelier-v1"
+    <form class="form prep" id="prep" name="preparer-atelier" method="POST" action="/merci" data-netlify="true" netlify-honeypot="bot-field" data-sauvegarde="preparer-atelier-v2"
       data-bases="{{ prix.bases }}" data-initiation="{{ prix.initiation }}"
       data-hote-seuil="{{ prix.hoteSeuil }}" data-hote-deux="{{ prix.hotePalier2 }}" data-hote-trois="{{ prix.hotePalier3 }}"
       data-lignes="{{ prix.hoteLignes | dump }}"
       data-cadeaux-bases="{{ prix.hoteCadeaux.bases.court }}" data-cadeaux-initiation="{{ prix.hoteCadeaux.initiation.court }}"
       data-cadeau2-bases="{{ prix.hoteCadeaux.bases.p2 }}" data-cadeau2-initiation="{{ prix.hoteCadeaux.initiation.p2 }}"
-      data-min="{{ prix.minPersonnes }}" data-max="{{ prix.maxPersonnes }}" data-max-possible="{{ prix.maxPossible }}"
+      data-min="{{ prix.minPersonnes }}" data-max-possible="{{ prix.maxPossible }}"
       data-rayon="{{ prix.rayonKm }}" data-tarif-km="{{ prix.tarifKm }}" data-acompte="{{ prix.acomptePct }}"
       data-origine="{{ prix.origine.lon }},{{ prix.origine.lat }}">
       <input type="hidden" name="form-name" value="preparer-atelier">
@@ -106,14 +106,10 @@ nofab: true
           <div><dt>Déplacement</dt><dd id="p-v-km">inclus jusqu'à {{ prix.rayonKm }} km</dd></div>
           <div class="prep__total"><dt>Total estimé</dt><dd id="p-v-total">276 €</dd></div>
           <div><dt>Acompte de {{ prix.acomptePct }} % pour réserver la date</dt><dd id="p-v-acompte">82,80 €</dd></div>
-          {%- if prix.noel %}
-          {# Offre de Noël : ligne d'information seulement, le total ne change pas. Disparaît avec prix.noel. #}
-          <div class="prep__offre" id="p-noel" data-remise="{{ prix.noelRemiseInitiation }}" hidden><dt>Offre de Noël</dt><dd id="p-v-noel"></dd></div>
-          {%- endif %}
         </dl>
-        {%- if prix.noel %}<input type="hidden" name="offre_noel" id="p-h-noel">{% endif %}
         <p class="prep__hint">Cette estimation est indicative ; je vous envoie le devis ferme sous 24 h. Les éventuels péages et frais de stationnement sont facturés au coût réel. TVA non applicable, art. 293 B du CGI. <a href="/cgv">Conditions générales</a>.</p>
         <input type="hidden" name="offre_hote" id="p-h-hote">
+        <input type="hidden" name="participants_payants" id="p-h-payants">
         <input type="hidden" name="distance_km" id="p-h-km">
         <input type="hidden" name="frais_deplacement_estimes" id="p-h-frais">
         <input type="hidden" name="estimation_totale" id="p-h-total">
@@ -269,4 +265,5 @@ nofab: true
   </div>
 </section>
 <script src="/assets/js/form-sauvegarde.js" defer></script>
+<script src="/assets/js/tarif.js" defer></script>
 <script src="/assets/js/preparer.js" defer></script>
