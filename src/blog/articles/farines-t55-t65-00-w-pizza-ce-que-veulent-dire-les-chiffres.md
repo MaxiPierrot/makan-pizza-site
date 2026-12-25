@@ -1,5 +1,5 @@
 ---
-titre: "T55, T65, 00, W : que veulent dire les chiffres sur un sac de farine ?"
+titre: "T55, T65, 00, W : les chiffres d'un sac de farine"
 seoTitre: "Farine à pizza : T55, T65, 00, W, laquelle ?"
 description: "Farine 00, T55, T65, force W : ce que signifient ces chiffres et comment choisir sa farine pour une pâte à pizza maison réussie."
 date: 2026-12-11

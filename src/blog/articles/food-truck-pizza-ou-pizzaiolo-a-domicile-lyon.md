@@ -1,5 +1,5 @@
 ---
-titre: "Food truck pizza ou pizzaiolo à domicile : quelle différence pour votre fête ?"
+titre: "Food truck ou pizzaiolo à domicile : la différence"
 description: "Pour un anniversaire ou une fête à Lyon, comparez le food truck pizza et le pizzaiolo à domicile : cuisine ouverte au milieu des invités, ambiance, place nécessaire, météo et devis."
 date: 2027-01-22
 validé: false

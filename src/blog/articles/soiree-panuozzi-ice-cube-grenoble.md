@@ -1,5 +1,5 @@
 ---
-titre: "Soirée panuozzi chez Ice Cube à Grenoble : retour sur le 11 décembre"
+titre: "Soirée panuozzi chez Ice Cube à Grenoble"
 description: "Le 11 décembre 2026, Makan Pizza a préparé des mini panuozzi au bar Ice Cube, à Grenoble. Retour sur la soirée, avec Ice Cube et L'un Des Trois."
 date: 2026-12-22
 validé: true

@@ -1,5 +1,5 @@
 ---
-titre: "Tomate et mozzarella : pourquoi de la fior di latte sur une pizza napolitaine ?"
+titre: "Pourquoi de la fior di latte sur une napolitaine ?"
 seoTitre: "Fior di latte ou mozzarella pour la pizza ?"
 description: "Fior di latte, mozzarella di bufala, tomates pelées : ce que dit le cahier des charges de la pizza napolitaine et comment choisir pour une pizza maison."
 date: 2026-11-27

@@ -1,5 +1,5 @@
 ---
-titre: "Quel poids de pâton choisir pour une pizza, et combien de pizzas prévoir par personne ?"
+titre: "Quel poids de pâton pour une pizza ?"
 seoTitre: "Poids d'un pâton de pizza selon la taille"
 description: "Quel poids de pâton pour une pizza de 26, 30 ou 32 cm, et combien de pizzas prévoir par personne pour un repas à la maison."
 date: 2026-12-29

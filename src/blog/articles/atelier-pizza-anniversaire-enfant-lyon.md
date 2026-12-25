@@ -1,5 +1,5 @@
 ---
-titre: "Atelier pizza pour un anniversaire d'enfant à Lyon : comment ça se passe"
+titre: "Atelier pizza pour un anniversaire d'enfant à Lyon"
 description: "Un atelier pizza à domicile pour l'anniversaire de votre enfant, à Lyon et dans la région lyonnaise : déroulé, nombre d'enfants, encadrement, four, allergies et devis."
 date: 2027-01-08
 validé: false

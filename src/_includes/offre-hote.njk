@@ -1,0 +1,11 @@
+{# Offre permanente « hôte offert ». Variable : formule = "bases" ou "initiation". Seuils et cadeaux : src/_data/prix.js. #}
+{% set c = prix.hoteCadeaux[formule] %}
+<div class="hote">
+  <h2 class="tarif__title">Invitez vos amis, votre place est offerte</h2>
+  <ul class="hote__paliers">
+    <li><strong>{{ prix.hoteSeuil }} participants payants</strong> La place de l'hôte est offerte.</li>
+    <li><strong>{{ prix.hotePalier2 }} participants payants</strong> En plus : {{ c.p2 }}.</li>
+    <li><strong>{{ prix.hotePalier3 }} participants payants</strong> En plus : {{ c.p3 }}.</li>
+  </ul>
+  <p class="tarif__note">Exemple : à 5 personnes avec l'hôte, l'atelier est facturé pour {{ prix.hoteSeuil }}. L'hôte fait partie des {{ prix.maxPossible }} personnes au maximum. Offre valable pour les ateliers Bases de la pizza maison et Initiation à la pizza napolitaine, hors pizza party. <a href="/cgv#offre-hote">Conditions</a>{%- set pubs = [] %}{% for a in collections.articles %}{% set pubs = (pubs.push(a.data.path), pubs) %}{% endfor %}{% if "/blog/materiel-pizza-maison-pour-debuter-etape-par-etape" in pubs %} · <a href="/blog/materiel-pizza-maison-pour-debuter-etape-par-etape">Le contenu des kits</a>{% endif %}</p>
+</div>

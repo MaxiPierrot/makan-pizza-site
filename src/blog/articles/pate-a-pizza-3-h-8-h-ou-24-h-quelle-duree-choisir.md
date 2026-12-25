@@ -1,5 +1,5 @@
 ---
-titre: "Pâte à pizza : 3 heures, 8 heures ou 24 heures, quelle durée choisir ?"
+titre: "Pâte à pizza : 3, 8 ou 24 heures de fermentation ?"
 seoTitre: "Pâte à pizza : 3 h, 8 h ou 24 h ?"
 description: "Pâte à pizza de 3, 8 ou 24 heures : différences de goût et de texture, dose de levure, planning et durée à choisir selon votre emploi du temps."
 date: 2026-12-26

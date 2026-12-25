@@ -19,6 +19,10 @@ nofab: true
   <div class="container">
     <form class="form prep" id="prep" name="preparer-atelier" method="POST" action="/merci" data-netlify="true" netlify-honeypot="bot-field" data-sauvegarde="preparer-atelier-v1"
       data-bases="{{ prix.bases }}" data-initiation="{{ prix.initiation }}"
+      data-hote-seuil="{{ prix.hoteSeuil }}" data-hote-deux="{{ prix.hotePalier2 }}" data-hote-trois="{{ prix.hotePalier3 }}"
+      data-lignes="{{ prix.hoteLignes | dump }}"
+      data-cadeaux-bases="{{ prix.hoteCadeaux.bases.court }}" data-cadeaux-initiation="{{ prix.hoteCadeaux.initiation.court }}"
+      data-cadeau2-bases="{{ prix.hoteCadeaux.bases.p2 }}" data-cadeau2-initiation="{{ prix.hoteCadeaux.initiation.p2 }}"
       data-min="{{ prix.minPersonnes }}" data-max="{{ prix.maxPersonnes }}" data-max-possible="{{ prix.maxPossible }}"
       data-rayon="{{ prix.rayonKm }}" data-tarif-km="{{ prix.tarifKm }}" data-acompte="{{ prix.acomptePct }}"
       data-origine="{{ prix.origine.lon }},{{ prix.origine.lat }}">
@@ -30,8 +34,8 @@ nofab: true
         <legend class="prep__title">Votre atelier</legend>
         <div class="prep__choices prep__choices--cards" role="radiogroup" aria-label="Formule">
           <label class="prep__choice"><input type="radio" name="formule" value="Atelier Bases" data-key="bases"><span><strong>Bases de la pizza maison</strong><small>{{ prix.bases }} € par personne, avec votre four</small></span></label>
-          <label class="prep__choice"><input type="radio" name="formule" value="Initiation napolitaine" data-key="initiation" checked><span><strong>Initiation à la pizza napolitaine</strong><small>{{ prix.initiation }} € par personne, avec mon four</small></span></label>
-          <label class="prep__choice"><input type="radio" name="formule" value="Pizza party" data-key="pizza-party"><span><strong>Pizza party</strong><small>dès 15 €/pers., sur devis</small></span></label>
+          <label class="prep__choice"><input type="radio" name="formule" value="Initiation napolitaine" data-key="initiation" checked><span><strong>Initiation à la pizza napolitaine</strong><small>{{ prix.initiation }} € par personne, sur votre four à pizza ou le mien</small></span></label>
+          <label class="prep__choice"><input type="radio" name="formule" value="Pizza party" data-key="pizza-party"><span><strong>Pizza party</strong><small>sur devis</small></span></label>
           <label class="prep__choice"><input type="radio" name="formule" value="Autre envie" data-key="autre"><span><strong>Autre envie</strong><small>sur mesure, à définir ensemble</small></span></label>
         </div>
         <div class="form__cols prep__cols">
@@ -52,6 +56,10 @@ nofab: true
             <button type="button" class="prep__step" data-step="1" aria-label="Une personne de plus">+</button>
           </div>
           <p class="prep__hint" id="p-nb-hint">Un atelier réunit de {{ prix.minPersonnes }} à {{ prix.maxPossible }} personnes. Il est facturé au minimum pour {{ prix.minPersonnes }} personnes, y compris pour un groupe de 2 ou 3.</p>
+        </div>
+        <div class="prep__hote-choix" id="p-hote-row">
+          <label class="prep__check"><input type="checkbox" id="p-hote" name="je_recois_chez_moi" value="oui"> Je reçois l'atelier chez moi</label>
+          <p class="prep__hint">Votre place est offerte dès {{ prix.hoteSeuil }} participants payants, hôte non compris. Comptez-vous dans le nombre de personnes ci-dessus.</p>
         </div>
         <div class="form__cols prep__cols">
           <div class="form__row">
@@ -96,6 +104,7 @@ nofab: true
         <legend class="prep__title" id="p-est-title">Votre estimation</legend>
         <dl class="prep__lines" aria-live="polite">
           <div><dt id="p-l-formule">Initiation à la pizza napolitaine</dt><dd id="p-v-formule">276 €</dd></div>
+          <div class="prep__hote" id="p-hote-ligne" hidden><dt>Place de l'hôte offerte</dt><dd id="p-v-hote"></dd></div>
           <div><dt>Déplacement</dt><dd id="p-v-km">inclus jusqu'à {{ prix.rayonKm }} km</dd></div>
           <div class="prep__total"><dt>Total estimé</dt><dd id="p-v-total">276 €</dd></div>
           <div><dt>Acompte de {{ prix.acomptePct }} % pour réserver la date</dt><dd id="p-v-acompte">82,80 €</dd></div>
@@ -107,6 +116,7 @@ nofab: true
         {%- if prix.noel %}<input type="hidden" name="offre_noel" id="p-h-noel">{% endif %}
         <p class="prep__hint">Cette estimation est indicative ; je vous envoie le devis ferme sous 24 h. Les éventuels péages et frais de stationnement sont facturés au coût réel. TVA non applicable, art. 293 B du CGI. <a href="/cgv">Conditions générales</a>.</p>
         <p class="prep__wa"><a class="btn wa-btn" id="p-wa" href="{{ site.whatsappBase }}?text={{ site.whatsappText | urlencode }}" target="_blank" rel="noopener">{% include "wa-icon.njk" %}Envoyer sur WhatsApp</a></p>
+        <input type="hidden" name="offre_hote" id="p-h-hote">
         <input type="hidden" name="distance_km" id="p-h-km">
         <input type="hidden" name="frais_deplacement_estimes" id="p-h-frais">
         <input type="hidden" name="estimation_totale" id="p-h-total">
@@ -114,6 +124,11 @@ nofab: true
 
       <fieldset class="prep__block">
         <legend class="prep__title">Vous</legend>
+        <p class="calc__label prep__label">Vous réservez</p>
+        <div class="prep__choices prep__choices--cards" role="radiogroup" aria-label="Vous réservez pour">
+          <label class="prep__choice"><input type="radio" name="vous_etes" value="Particulier" checked><span>Pour moi et mes proches</span></label>
+          <label class="prep__choice"><input type="radio" name="vous_etes" value="Entreprise ou association"><span>Pour une entreprise ou une association</span></label>
+        </div>
         <div class="form__row">
           <label for="p-nom">Prénom et nom <span class="req" aria-hidden="true">*</span></label>
           <input type="text" id="p-nom" name="nom" autocomplete="name" required aria-required="true">
@@ -127,10 +142,6 @@ nofab: true
             <label for="p-email">Email <span class="req" aria-hidden="true">*</span></label>
             <input type="email" id="p-email" name="email" autocomplete="email" required aria-required="true">
           </div>
-        </div>
-        <div class="prep__choices" role="radiogroup" aria-label="Vous réservez pour">
-          <label class="prep__choice"><input type="radio" name="vous_etes" value="Particulier" checked><span>Pour moi et mes proches</span></label>
-          <label class="prep__choice"><input type="radio" name="vous_etes" value="Entreprise ou association"><span>Pour une entreprise ou une association</span></label>
         </div>
         <div class="form__row" id="p-structure-row" hidden>
           <label for="p-structure">Nom de l'entreprise ou de l'association</label>

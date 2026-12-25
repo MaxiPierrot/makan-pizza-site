@@ -12,14 +12,15 @@ facts:
   - { label: "Durée", value: "2h à 2h30" }
   - { label: "Participants", value: "{prix.minPersonnes} à {prix.maxPossible} personnes" }
   - { label: "Tarif", value: "{prix.bases} € par personne (minimum 4 personnes)" }
-  - { label: "Lieu", value: "chez vous, Lyon et région lyonnaise" }
-  - { label: "À avoir", value: "un four à 250 °C au moins et un petit kit (environ {prix.accessoiresBases} €, je vous conseille)" }
+  - { label: "Offre pour l'hôte", value: "Dès {prix.hoteSeuil} participants payants, votre place est offerte, avec des cadeaux dès {prix.hotePalier2} participants" }
+  - { label: "Lieu", value: "chez vous, Lyon et région lyonnaise (toute demande sera étudiée)" }
+  - { label: "À avoir", value: "un four à 250 °C au moins et le kit pour débutants (environ {prix.accessoiresBases} €, je vous conseille)" }
 photoFile: "atelier-pizza-domicile-lyon-pate"
 photoAlt: "Une pizza cuit sur une grille dans un four électrique domestique à la porte ouverte, dans une cuisine"
 tarifTitle: "Tarif"
 tarifText: "{prix.bases} € par personne, à partir de 4 personnes."
 tarifNote: true
-noelText: "Offre de Noël : pour un atelier Bases de la pizza maison réservé ou offert jusqu'au {prix.noelDateLimite}, une pierre à pizza est offerte à l'hôte."
+hote: "bases"
 ctaLabel: "Réserver cet atelier"
 ctaHref: "/contact?atelier=bases"
 servicePrice: "{prix.bases}"
@@ -50,15 +51,11 @@ whatsappText: "Bonjour, je voudrais des informations sur l'atelier Bases de la p
         <li>un grand saladier par personne, pour pétrir sa pâte ;</li>
         <li>les assiettes, les couverts, les verres et les boissons pour le repas.</li>
       </ul>
-      <p>Pour cuire de bonnes pizzas au four de la maison, il faut aussi un petit kit, à acheter avant l'atelier (comptez environ {{ prix.accessoiresBases }} € si vous partez de rien) :</p>
+      <p>Pour cuire de bonnes pizzas au four de la maison, il faut aussi le kit pour débutants, à acheter avant l'atelier (comptez environ {{ prix.accessoiresBases }} € si vous partez de rien) :</p>
       <ul>
         <li>une pierre à pizza, le plus important : elle cuit le dessous de la pâte ;</li>
-        <li>une pelle à pizza : pas besoin d'une chère pour commencer ;</li>
-        <li>un coupe-pâton, pour diviser la pâte ;</li>
-        <li>une roulette à pizza ;</li>
-        <li>une balance de précision, au 0,1 g près, pour peser la levure et le sel ;</li>
-        <li>une boîte avec couvercle, pour faire lever les pâtons ;</li>
-        <li>de la semoule fine, pour fleurer le plan de travail.</li>
+        <li>une pelle à pizza : inutile de choisir un modèle cher pour commencer ;</li>
+        <li>un coupe-pâte, pour diviser la pâte.</li>
       </ul>
       <p>Avant l'atelier, je vous aide à choisir le bon matériel : c'est compris dans la prestation.{% if prix.noel %} Et jusqu'au {{ prix.noelDateLimite }}, la pierre à pizza est offerte à l'hôte.{% endif %}</p>
     </div>

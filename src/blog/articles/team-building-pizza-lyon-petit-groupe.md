@@ -1,5 +1,5 @@
 ---
-titre: "Team building pizza à Lyon : un atelier en petit groupe pour votre équipe"
+titre: "Team building pizza à Lyon : un atelier pour votre équipe"
 description: "Un team building culinaire à Lyon, autour de la pizza, pour une équipe de 4 à 8 personnes : déroulé, lieu, intérêt du petit groupe et solutions pour une équipe plus nombreuse."
 date: 2027-02-05
 validé: false

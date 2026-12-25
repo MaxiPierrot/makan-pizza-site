@@ -14,7 +14,7 @@ description: "Ateliers de pizza napolitaine, cours de cuisine à domicile et piz
       <h1 class="hero__title"><span class="line">Ateliers pizza et pizza party</span> <span class="line">à domicile, à Lyon</span></h1>
       <p class="hero__tagline">{{ site.slogan }}</p>
       <p class="hero__facts">{{ prix.minPersonnes }} à {{ prix.maxPossible }} personnes · dès {{ prix.bases }} € par personne · Lyon et région lyonnaise</p>
-      <p class="hero__lead">Je viens chez vous avec mon four : en petit groupe, nous préparons ensemble la pâte et les pizzas, ou bien je prépare moi-même les pizzas de vos invités.</p>
+      <p class="hero__lead">Je viens chez vous : en petit groupe, nous préparons ensemble la pâte et les pizzas, ou bien je prépare moi-même les pizzas de vos invités avec mon four.</p>
       <p class="hero__actions">
         {%- if prix.noel %}
         <a href="/contact?atelier=bon-cadeau" class="btn btn--primary">Offrir un atelier</a>
@@ -44,6 +44,19 @@ description: "Ateliers de pizza napolitaine, cours de cuisine à domicile et piz
 </section>
 {% endif %}
 
+<section class="section section--green section--center noel-band" aria-label="Offre pour l'hôte">
+  <div class="container">
+    <h2 class="section-title">Invitez vos amis, votre place est offerte</h2>
+    <ul class="noel-band__points">
+      <li><strong>{{ prix.hoteSeuil }} participants payants</strong> La place de l'hôte est offerte, pour Bases comme pour Initiation.</li>
+      <li><strong>{{ prix.hotePalier2 }} participants payants</strong> En plus : une pierre à pizza (Bases) ou, au choix, une balance de précision ou une caisse à pâtons (Initiation).</li>
+      <li><strong>{{ prix.hotePalier3 }} participants payants</strong> En plus : le kit pour débutants, pierre, pelle et coupe-pâte (Bases), ou le kit « accro de la pizza », balance, caisses à pâtons et spatule (Initiation).</li>
+    </ul>
+    <p class="noel-band__limite">Exemple : à 5 personnes avec l'hôte, l'atelier est facturé pour {{ prix.hoteSeuil }}. L'hôte fait partie des {{ prix.maxPossible }} personnes au maximum. <a href="/cgv#offre-hote">Conditions</a></p>
+    <p><a href="/preparer-mon-atelier" class="btn btn--primary">{{ site.ctaEstimer }}</a></p>
+  </div>
+</section>
+
 <section class="offers" id="ateliers">
   <div class="container">
     <h2 class="section-title">Ce que je propose</h2>
@@ -62,7 +75,7 @@ description: "Ateliers de pizza napolitaine, cours de cuisine à domicile et piz
         <div class="photo-slot card__photo">{% photo "atelier-initiation", "Gros plan sur le bord gonflé et tacheté d'une pizza napolitaine, avec sauce tomate, mozzarella et basilic", 900, 600 %}</div>
         <div class="card__body">
           <h3 class="card__title" id="offre-initiation">Initiation à la pizza napolitaine</h3>
-          <p class="card__text">J'apporte mon four électrique et nous faisons ensemble des pizzas comparables à celles d'une pizzeria.</p>
+          <p class="card__text">Vous vous entraînez sur votre four à pizza, choisi avec mon aide, ou sur le mien si vous préférez essayer avant d'acheter.</p>
           <p class="card__meta">2h30 à 3h, {{ prix.minPersonnes }} à {{ prix.maxPossible }} personnes.</p>
           <p class="card__price">{{ prix.initiation }} € par personne.</p>
           <a class="card__more" href="/atelier-pizza-napolitaine-lyon" aria-describedby="offre-initiation">Voir l'atelier <span class="arrow" aria-hidden="true">→</span></a>
@@ -73,7 +86,7 @@ description: "Ateliers de pizza napolitaine, cours de cuisine à domicile et piz
         <div class="card__body">
           <h3 class="card__title" id="offre-pizza-party">Pizza party</h3>
           <p class="card__text">Je prépare les pizzas de vos invités sur place.</p>
-          <p class="card__price">À partir de {{ prix.partyDes }} € par personne, sur devis.</p>
+          <p class="card__price">Sur devis, réponse sous 24 h.</p>
           <a class="card__more" href="/pizza-party-domicile-lyon" aria-describedby="offre-pizza-party">Voir la pizza party <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </li>
@@ -91,7 +104,7 @@ description: "Ateliers de pizza napolitaine, cours de cuisine à domicile et piz
   <div class="container split">
     <h2 class="section__title">Une vraie pizza napolitaine, chez vous</h2>
     <div class="split__body">
-      <p>Une pizza napolitaine repose sur une pâte qui a fermenté longtemps, un four très chaud et une cuisson d'environ 90 secondes. Je reproduis ces conditions chez vous, dans votre salon, votre jardin ou la salle de votre événement. Pour l'initiation et la pizza party, j'apporte mon four.</p>
+      <p>Une pizza napolitaine repose sur une pâte qui a fermenté longtemps, un four très chaud et une cuisson d'environ 90 secondes. Je reproduis ces conditions chez vous, dans votre salon, votre jardin ou la salle de votre événement. Pour la pizza party, j'apporte mon four ; pour l'initiation, nous travaillons sur votre four, ou sur le mien si vous préférez essayer avant d'acheter.</p>
       <p>Je ne livre pas de pizzas : je viens les faire sur place. Mes ateliers se font en petit groupe, de {{ prix.minPersonnes }} à {{ prix.maxPossible }} personnes. Chacun a sa place autour du plan de travail. Nous prenons le temps de discuter et de rire, puis nous partageons les pizzas.</p>
     </div>
   </div>

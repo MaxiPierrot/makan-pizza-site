@@ -1,5 +1,5 @@
 ---
-titre: "Cuisson de la pizza dans un four maison : préchauffage, pierre et grill"
+titre: "Cuire une pizza au four maison : pierre et grill"
 seoTitre: "Cuire une pizza dans un four maison"
 description: "Comment cuire une pizza dans un four ménager : durée de préchauffage, place de la pierre, chaleur du haut et du bas, grill, temps entre deux pizzas."
 date: 2027-01-01

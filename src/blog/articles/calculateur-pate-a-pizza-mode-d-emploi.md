@@ -1,5 +1,5 @@
 ---
-titre: "Calculateur de pâte à pizza : le mode d'emploi, réglage par réglage"
+titre: "Calculateur de pâte à pizza : le mode d'emploi"
 seoTitre: "Calculateur de pâte à pizza : mode d'emploi"
 description: "Nombre de pizzas, heure du repas, température de la pièce : comment utiliser le calculateur de pâte à pizza et lire la recette et le planning qu'il donne."
 date: 2026-12-26

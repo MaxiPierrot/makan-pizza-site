@@ -15,6 +15,9 @@
     rayon: Number(cfg.rayon),
     tarifKm: Number(cfg.tarifKm),
     acompte: Number(cfg.acompte) / 100,
+    hoteSeuil: Number(cfg.hoteSeuil),
+    hote2: Number(cfg.hoteDeux),
+    hote3: Number(cfg.hoteTrois),
   };
   const [oLon, oLat] = cfg.origine.split(',').map(Number);
   const API = 'https://data.geopf.fr';
@@ -43,6 +46,7 @@
     $('p-structure-row').hidden = form.querySelector('input[name="vous_etes"]:checked')?.value === 'Particulier';
     $('p-adresse-devis-row').hidden = $('p-meme').checked;
     $('p-bases-row').hidden = key !== 'bases';
+    $('p-hote-row').hidden = !isAtelier;
 
     const hint = $('p-nb-hint');
     if (isAtelier) {
@@ -58,11 +62,18 @@
     const frais = trajet ? trajet.frais : 0;
     let base = null;
     let label = '';
+    let hoteOffre = null;
+    let baseAffichee = null;
     if (isAtelier) {
       const pu = key === 'bases' ? P.bases : P.initiation;
-      const factures = Math.max(n, P.min);
+      // Hôte offert : il compte dans le nombre de personnes ; sa place n'est pas facturée dès P.hoteSeuil participants payants.
+      const hote = $('p-hote').checked && n - 1 >= P.hoteSeuil;
+      const payants = hote ? n - 1 : n;
+      const factures = Math.max(payants, P.min);
       base = factures * pu;
-      label = `${key === 'bases' ? 'Bases de la pizza maison' : 'Initiation à la pizza napolitaine'} · ${factures}\u00a0×\u00a0${eur(pu)}`
+      hoteOffre = hote ? { pu, payants } : null;
+      baseAffichee = hote ? base + pu : base; // avec la place de l'hôte, avant la remise
+      label = `${key === 'bases' ? 'Bases de la pizza maison' : 'Initiation à la pizza napolitaine'} · ${hote ? factures + 1 : factures}\u00a0×\u00a0${eur(pu)}`
         + (n < P.min ? ` (tarif de ${P.min} personnes)` : '');
     } else if (key === 'pizza-party') {
       label = `Pizza party · ${n} personnes`;
@@ -71,7 +82,7 @@
     }
 
     $('p-l-formule').textContent = label;
-    $('p-v-formule').textContent = base !== null ? eur(base)
+    $('p-v-formule').textContent = base !== null ? eur(baseAffichee)
       : 'sur devis';
 
     $('p-v-km').textContent = !trajet ? `inclus jusqu'à ${P.rayon} km`
@@ -88,6 +99,36 @@
     const acompteBase = base !== null ? base * (1 - remisePct / 100) + frais : null;
     $('p-v-acompte').textContent = acompteBase === null ? 'sur devis'
       : eur(Math.round(acompteBase * P.acompte * 100) / 100);
+
+    // Offre « hôte » : lignes d'information, le total tient déjà compte de la place offerte.
+    const hl = $('p-hote-ligne');
+    hl.hidden = !hoteOffre;
+    form.querySelectorAll('.js-cadeau').forEach((r) => r.remove());
+    $('p-h-hote').value = '';
+    if (hoteOffre) {
+      const suf = key === 'bases' ? 'Bases' : 'Initiation';
+      $('p-v-hote').textContent = `\u2212${eur(hoteOffre.pu)}`;
+      let cadeau = '';
+      if (hoteOffre.payants >= P.hote3) cadeau = cfg[`cadeaux${suf}`];
+      else if (hoteOffre.payants >= P.hote2) cadeau = cfg[`cadeau2${suf}`];
+      const palier = hoteOffre.payants >= P.hote3 ? 'p3' : hoteOffre.payants >= P.hote2 ? 'p2' : '';
+      const lignes = palier ? JSON.parse(cfg.lignes)[suf.toLowerCase()][palier] : [];
+      if (lignes.length) {
+        const total = form.querySelector('.prep__total');
+        const ligne = (cls, t, d) => {
+          const row = document.createElement('div');
+          row.className = `${cls} js-cadeau`;
+          const dt = document.createElement('dt');
+          dt.textContent = t;
+          row.appendChild(dt);
+          if (d) { const dd = document.createElement('dd'); dd.textContent = d; row.appendChild(dd); }
+          total.before(row);
+        };
+        ligne('prep__hote', lignes.length > 1 ? 'Cadeaux pour l\'hôte' : 'Cadeau pour l\'hôte');
+        lignes.forEach((l) => ligne('prep__cadeau', l.t, l.d));
+      }
+      $('p-h-hote').value = `Place de l'hôte offerte (${hoteOffre.payants} payants)` + (cadeau ? `, cadeau : ${cadeau.replace('\n', ' : ')}` : '');
+    }
 
     $('p-h-km').value = trajet ? `${trajet.km.toFixed(1)}${trajet.approx ? ' (à vol d\'oiseau x1,3)' : ''}` : '';
     $('p-h-frais').value = trajet ? String(trajet.frais) : '';
@@ -261,6 +302,15 @@
     if (r.estimation_totale) lignes.push(`Estimation : ${r.estimation_totale}`);
     wa.href = `${wa.href.split('?')[0]}?text=${encodeURIComponent(lignes.join('\n'))}`;
   };
+  // À l'envoi : l'estimation affichée est gardée dans l'onglet pour la page de remerciement.
+  form.addEventListener('submit', () => {
+    const lignes = [...form.querySelectorAll('.prep__lines > div:not([hidden])')].map((d) => [
+      d.className.replace('js-cadeau', '').trim(),
+      d.querySelector('dt').textContent.trim(),
+      (d.querySelector('dd')?.textContent || '').trim(),
+    ]);
+    try { sessionStorage.setItem('estimation-recap', JSON.stringify({ lignes })); } catch (e) { /* sans importance */ }
+  });
   form.addEventListener('input', majWhatsApp);
   form.addEventListener('change', majWhatsApp);
   update();

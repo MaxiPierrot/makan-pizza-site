@@ -1,5 +1,5 @@
 ---
-titre: "Pâte à pizza en hiver ou en été : l'effet de la température de la pièce"
+titre: "Pâte à pizza : l'effet de la température de la pièce"
 seoTitre: "Pâte à pizza en hiver et en été"
 description: "Pourquoi la température de la cuisine change la dose de levure de la pâte à pizza, et que faire s'il fait très froid ou très chaud chez vous."
 date: 2026-12-29

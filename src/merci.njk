@@ -9,4 +9,16 @@ h1: "Merci, j'ai bien reçu votre demande."
 lead: "Je vous réponds sous 24 h, par email ou par téléphone."
 ---
 
+<section class="section" id="recap" data-wa="{{ site.whatsappBase }}" hidden>
+  <div class="container">
+    <div class="prep__block prep__estimate">
+      <h2 class="prep__title">Récapitulatif de votre estimation</h2>
+      <dl class="prep__lines" id="recap-lignes"></dl>
+      <p class="prep__hint">Cette estimation est indicative ; je vous envoie le devis ferme sous 24 h. Vous pouvez aussi me l'envoyer directement sur WhatsApp.</p>
+      <p class="prep__wa"><a class="btn wa-btn" id="recap-wa" href="{{ site.whatsappBase }}" target="_blank" rel="noopener">{% include "wa-icon.njk" %}Envoyer cette estimation sur WhatsApp</a></p>
+    </div>
+  </div>
+</section>
+
 {% include "calc-band.njk" %}
+<script src="/assets/js/merci-recap.js" defer></script>

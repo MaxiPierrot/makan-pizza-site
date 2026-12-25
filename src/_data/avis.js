@@ -6,7 +6,7 @@ module.exports = {
   lien: "https://share.google/nJa8rkH1PZ41Q8drq",
   // Note et nombre affichés sous les boutons de l'accueil : à recopier depuis la fiche.
   note: "5,0",
-  nombre: 19,
+  nombre: 28,
   liste: [
     { texte: "Merci Pierre, on a passé un super moment ! Le cours de pizza était vraiment génial, on apprend, on rigole, on met la main à la pâte et on se régale avec d’excellentes pizzas à la fin !", auteur: "Pierre M.", date: "novembre 2026", note: 5 },
     { texte: "Pizza au top, moment sympa! (L’élève dépassera t’il le maître?)", auteur: "Sophie G.", date: "novembre 2026", note: 5 },

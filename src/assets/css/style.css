@@ -2392,7 +2392,11 @@ textarea:focus-visible {
 .prep__offre dd { margin-left: 0; white-space: normal; text-align: left; }
 
 /* Boutons en haut de page : cadre « L'essentiel » des offres et haut de la page Bon cadeau */
-.facts__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; margin: 1.4rem 0 0; }
+.facts__actions, .tarif__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin: 1.6rem 0 0; }
+.tarif__actions { margin: 2rem auto 0 !important; max-width: 34rem; }
+.facts__actions, .tarif__actions { align-items: stretch; justify-items: stretch; }
+.facts__actions .btn, .tarif__actions .btn { width: 100%; height: auto; min-height: 3.9rem; margin: 0; padding: 0.6rem 0.8rem; text-align: center; line-height: 1.25; align-self: stretch; }
+.facts__actions > :nth-child(3):last-child, .tarif__actions > :nth-child(3):last-child { grid-column: 1 / -1; }
 .page-hero__actions { margin: 1.4rem 0 0; }
 
 /* Photo sous un titre de colonne (accueil, « Qui je suis ») */
@@ -2407,7 +2411,6 @@ textarea:focus-visible {
 .section--green .btn--secondary { color: var(--cream); border-color: var(--cream); }
 .section--green .btn--secondary:hover { background-color: var(--cream); color: var(--green); }
 .offers__estimate { margin: 1.4rem auto 0; text-align: center; }
-.facts__actions .btn--secondary { margin-top: 0.6rem; }
 .estimate-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.6rem; padding: 1.2rem 1.4rem; margin-bottom: 2rem; background: var(--white); border: 2px solid var(--mustard); border-radius: var(--radius); }
 .estimate-band p { margin: 0; flex: 1 1 22rem; }
 
@@ -2449,8 +2452,8 @@ textarea:focus-visible {
 }
 
 /* Estimateur : logistique facultative, repliée */
-.prep__plus { margin: 0 0 1.6rem; border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1.1rem; }
-.prep__plus > summary { cursor: pointer; font-weight: 500; }
+.prep__plus { margin: 0; border: 1.5px solid var(--line); border-radius: var(--radius); background-color: var(--white); padding: 1.1rem 1.3rem; }
+.prep__plus > summary { cursor: pointer; font-weight: 600; color: var(--green); }
 .prep__plus[open] > summary { margin-bottom: 1rem; }
 
 /* Pied de page : logos Instagram et Facebook cliquables */
@@ -2607,3 +2610,37 @@ textarea:focus-visible {
 
 /* Liens d'aide sous les réglages : zone de toucher plus haute */
 .calc .prep__hint a { display: inline-block; padding: 0.35rem 0; }
+
+/* Offre « hôte » : trois paliers sur les pages d'ateliers */
+.hote__paliers { list-style: none; padding: 0; margin: 1rem 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+.hote__paliers li { padding: 1.1rem 1rem; border: 1px solid color-mix(in srgb, var(--mustard) 45%, transparent); border-radius: var(--radius); }
+.hote__paliers strong { display: block; font-family: var(--font-title); font-size: var(--fs-md); margin-bottom: 0.3rem; }
+
+/* Lignes « hôte » de l'estimation : même mise en page que les autres lignes (intitulé à gauche, valeur à droite) */
+.prep__hote { align-items: flex-start; }
+.prep__hote dt, .prep__hote dd { color: var(--green-hover); font-weight: 600; }
+.prep__hote dd { white-space: pre-line; text-align: right; margin-left: auto; }
+
+/* Estimation : tous les choix en colonnes égales, texte centré, même hauteur (comme le calculateur) */
+.prep .prep__choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 0.6rem; }
+.prep .prep__choice span { align-items: center; text-align: center; min-height: 3.4rem; }
+.prep__hote-choix { display: grid; gap: 0.3rem; }
+.prep__hote-choix .prep__hint { margin: 0 0 0 2rem; }
+
+.prep__label { margin: 0 0 -0.4rem; }
+
+/* Cadeaux de l'hôte : titre en accent, puis une ligne par cadeau, détail à droite */
+.prep__cadeau dt { padding-left: 1rem; font-weight: 500; }
+.prep__cadeau dd { font-weight: 400; color: var(--text-soft, inherit); }
+
+/* Comparatif Bases / Initiation : sur téléphone, une carte par critère, sans défilement latéral (25 déc. 2026) */
+@media (max-width: 639px) {
+  .comparatif__table { min-width: 0; }
+  .comparatif__table, .comparatif__table tbody, .comparatif__table tr { display: block; }
+  .comparatif__head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .comparatif__table tbody tr { margin-bottom: 1rem; border: 1px solid var(--line); border-radius: var(--radius, 6px); background: var(--white); overflow: hidden; }
+  .comparatif__table tbody th { display: block; width: auto; padding: 0.6rem 0.9rem; background: var(--cream); border-bottom: 1px solid var(--line); font-weight: 600; }
+  .comparatif__table td, .comparatif__table td:last-child { display: block; padding: 0.7rem 0.9rem; border-bottom: 0; background: transparent; }
+  .comparatif__table td + td { border-top: 1px solid var(--line); background: color-mix(in srgb, var(--mustard) 12%, transparent); }
+  .comparatif__table td::before { content: attr(data-label); display: block; margin-bottom: 0.15rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--green); }
+}

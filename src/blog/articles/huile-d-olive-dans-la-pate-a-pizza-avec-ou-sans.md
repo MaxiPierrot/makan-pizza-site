@@ -1,5 +1,5 @@
 ---
-titre: "Huile d'olive dans la pâte à pizza : avec ou sans, et en quelle quantité ?"
+titre: "Huile d'olive dans la pâte à pizza : avec ou sans ?"
 seoTitre: "Huile d'olive dans la pâte à pizza ?"
 description: "Faut-il mettre de l'huile d'olive dans la pâte à pizza ? Ce qu'elle change au bord, à la croûte et à la cuisson, la quantité à employer et quand s'en passer."
 date: 2026-12-29

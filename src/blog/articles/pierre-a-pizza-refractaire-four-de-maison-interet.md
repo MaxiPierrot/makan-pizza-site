@@ -1,5 +1,5 @@
 ---
-titre: "Pierre à pizza réfractaire : à quoi sert-elle dans un four maison ?"
+titre: "À quoi sert une pierre à pizza réfractaire ?"
 seoTitre: "Pierre à pizza : à quoi sert-elle au four ?"
 description: "Ce que change une pierre à pizza dans un four ménager : stockage de la chaleur, dessous croustillant, matière, taille, entretien et précautions."
 date: 2027-01-01

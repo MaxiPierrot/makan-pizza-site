@@ -35,6 +35,15 @@ h1: "Conditions générales"
     <h2>Bons cadeaux</h2>
     <p>Un bon cadeau donne droit à l'atelier et au nombre de personnes indiqués dessus. Un bon à montant libre se déduit du prix de l'atelier choisi ; si l'atelier coûte plus cher, la différence se règle comme le reste de la prestation, et la part non utilisée n'est pas remboursée. Il se règle en entier par virement, et je l'envoie en PDF dès réception du paiement. Il est valable {{ prix.bonValiditeMois }} mois à partir de sa date d'émission, inscrite sur le bon. La personne invitée me contacte pour choisir la date, selon mes disponibilités ; une fois la date fixée, les présentes conditions s'appliquent comme pour une réservation (annulation, report, nombre de participants). Le bon peut être offert à quelqu'un d'autre. Il n'est ni remboursable ni échangeable contre de l'argent, sauf pendant le délai de rétractation ci-dessous ou si je ne peux pas assurer l'atelier. Si l'atelier a lieu à plus de {{ prix.rayonKm }} km de Lyon 9e, les frais de déplacement s'ajoutent, comme pour toute prestation.</p>
 
+    <h2 id="offre-hote">Offre pour l'hôte</h2>
+    <p>L'hôte est la personne chez qui se déroule l'atelier. Il n'est pas facturé lorsque l'atelier compte au moins {{ prix.hoteSeuil }} participants payants, hôte non compris. L'offre vaut pour les ateliers Bases de la pizza maison et Initiation à la pizza napolitaine. Elle ne concerne pas la pizza party, qui reste sur devis.</p>
+    <ul>
+      <li>à partir de {{ prix.hotePalier2 }} participants payants : atelier Bases, une pierre à pizza remise à l'hôte le jour de l'atelier ; atelier Initiation, au choix une balance de précision ou une caisse à pâtons ;</li>
+      <li>à partir de {{ prix.hotePalier3 }} participants payants : atelier Bases, le kit pour débutants (une pierre à pizza, une pelle à pizza et un coupe-pâte) ; atelier Initiation, le kit « accro de la pizza » (une balance de précision, des caisses à pâtons et une spatule).</li>
+    </ul>
+    <p>L'hôte fait partie des {{ prix.maxPossible }} personnes au maximum. Le nombre de participants payants est confirmé à la réservation, au moment de l'acompte. Pour un bon cadeau de {{ prix.hoteSeuil }} participants payants, une personne de plus est invitée sans supplément ; les cadeaux d'équipement ne s'appliquent pas aux bons.</p>
+
+{% if prix.noel %}
     <h2>Offre de Noël {{ prix.noelAnnee }}</h2>
     <p>Elle s'applique à tout atelier réservé (acompte reçu) ou à tout bon cadeau réglé du {{ prix.noelDateDebut }} au {{ prix.noelDateLimite }} {{ prix.noelAnnee }} inclus, même si l'atelier a lieu après cette date.</p>
     <ul>
@@ -42,6 +51,8 @@ h1: "Conditions générales"
       <li>initiation à la pizza napolitaine réservée (acompte reçu) : une remise de {{ prix.noelRemiseInitiation }} % s'applique au prix de l'initiation. Elle ne s'applique pas aux bons cadeaux.</li>
     </ul>
     <p>Cette offre ne concerne pas la pizza party, qui reste sur devis.</p>
+
+{% endif %}
 
     <h2>Annulation ou report par le client</h2>
     <p>Vous m'écrivez par e-mail à <a href="mailto:{{ site.email }}">{{ site.email }}</a>, ou par message au contact qui vous a envoyé le devis. La date prise en compte est celle de votre message.</p>
@@ -95,7 +106,7 @@ h1: "Conditions générales"
       <li>une pièce propre et dégagée à mon arrivée ;</li>
       <li>les assiettes, les couverts, les verres et les boissons.</li>
     </ul>
-    <p>Pour l'atelier Bases de la pizza maison, prévoyez aussi un four qui monte à 250 °C au moins, un grand saladier par personne et le petit matériel décrit sur la page de l'atelier (pierre à pizza, pelle, coupe-pâton, roulette, balance de précision, boîte, semoule). J'apporte la farine, la levure et les ingrédients de la pizza margherita. Pour l'initiation et la pizza party, j'apporte le four et tout le matériel de cuisson.</p>
+    <p>Pour l'atelier Bases de la pizza maison, prévoyez aussi un four qui monte à 250 °C au moins, un grand saladier par personne et le kit pour débutants décrit sur la page de l'atelier (pierre à pizza, pelle et coupe-pâte). J'apporte la farine, la levure et les ingrédients de la pizza margherita. Pour l'initiation, l'atelier se déroule sur votre four à pizza ; si vous préférez essayer avant d'acheter, j'apporte le mien. Pour la pizza party, j'apporte le four et tout le matériel de cuisson.</p>
     <p>Je vous précise le reste dans le devis.</p>
 
     <h2>Sécurité et enfants</h2>

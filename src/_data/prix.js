@@ -4,7 +4,7 @@
 // et par les articles du blog ({{ prix.bases }} dans le texte).
 const bases = 59; // atelier Bases, euros par personne
 const initiation = 69; // initiation napolitaine, euros par personne
-const partyDes = 15; // pizza party : « à partir de 15 € par personne », sur devis (décision de Pierre, 26 nov. 2026)
+// Pizza party : aucun prix affiché, uniquement « sur devis » (décision de Pierre, 25 déc. 2026 : 15 € par personne était trop bas).
 const minPersonnes = 4;
 const maxPersonnes = 6;
 // Offre de Noël : seules dates à changer si la sortie du site glisse (format "AAAA-MM-JJ", entre guillemets :
@@ -18,14 +18,13 @@ const maintenant = new Date();
 module.exports = {
   bases,
   initiation,
-  partyDes,
   minPersonnes,
   maxPersonnes,
   basesGroupeMin: bases * minPersonnes,
   basesGroupeMax: bases * maxPersonnes,
   initiationGroupeMin: initiation * minPersonnes,
   initiationGroupeMax: initiation * maxPersonnes,
-  accessoiresBases: 50, // pierre à pizza et petits accessoires, à acheter avant l'atelier
+  accessoiresBases: 50, // kit pour débutants (pierre, pelle, coupe-pâte), à acheter avant l'atelier : 40 à 50 € dans l'article matériel
   fourMin: 300, // budget minimum d'un four qui convient (information de Pierre)
   rayonKm: 10,
   maxPossible: 8, // atelier : de minPersonnes à maxPossible personnes (texte du site : « de 4 à 8 personnes »)
@@ -48,4 +47,19 @@ module.exports = {
   noelAnnee: noelFin.slice(0, 4),
   // Offres validées par Pierre le 9 nov. 2026 (atelier réservé ou offert jusqu'au 24 décembre inclus). Pizza party : pas d'offre.
   noelRemiseInitiation: 10, // en %
+  // Offre permanente « hôte » (décision de Pierre, 25 déc. 2026) : participants payants, hôte non facturé dès le premier seuil.
+  // L'hôte fait partie des 8 personnes au maximum. Les cadeaux s'ajoutent d'un palier à l'autre.
+  hoteSeuil: 4,
+  hotePalier2: 6,
+  hotePalier3: 7,
+  // p2 : cadeau dès le palier 2 ; p3 : cadeau complet dès le palier 3 (il remplace p2, il ne s'y ajoute pas).
+  // Lignes affichées dans l'estimation « Préparer mon atelier » : t = intitulé, d = détail à droite.
+  hoteLignes: {
+    bases: { p2: [{ t: "Une pierre à pizza" }], p3: [{ t: "Le kit pour débutants", d: "pierre, pelle et coupe-pâte" }] },
+    initiation: { p2: [{ t: "Une balance ou une caisse à pâtons", d: "au choix" }], p3: [{ t: "Le kit « accro de la pizza »", d: "balance, caisses à pâtons et spatule" }] },
+  },
+  hoteCadeaux: {
+    bases: { p2: "une pierre à pizza", p3: "le kit pour débutants (une pierre à pizza, une pelle à pizza et un coupe-pâte)", court: "le kit pour débutants\npierre, pelle et coupe-pâte" },
+    initiation: { p2: "une balance de précision ou une caisse à pâtons, au choix", p3: "le kit « accro de la pizza » (une balance de précision, des caisses à pâtons et une spatule)", court: "le kit « accro de la pizza »\nbalance, caisses à pâtons, spatule" },
+  },
 };
