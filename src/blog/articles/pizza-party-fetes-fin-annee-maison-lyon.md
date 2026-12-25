@@ -4,6 +4,7 @@ description: "Une pizza party chez vous pour les fêtes, entre amis ou en famill
 date: 2027-11-19
 validé: false
 sujet: fetes-fin-annee
+theme: ateliers
 offre: pizza-party
 aussi: [atelier]
 photo_pierre: true

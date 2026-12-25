@@ -4,6 +4,7 @@ description: "Comment choisir les garnitures d'une pizza maison au fil des saiso
 date: 2027-01-15
 validé: false
 sujet: ingredients
+theme: ingredients
 offre: initiation
 aussi: [atelier, pizza-party]
 photo_pierre: true

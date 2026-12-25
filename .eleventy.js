@@ -76,7 +76,7 @@ module.exports = function (eleventyConfig) {
 
   // ---------- Blog ----------
   const prix = require("./src/_data/prix.js");
-  const { isVisible, PREVIEW } = require("./lib/blog");
+  const { isVisible, PREVIEW, retirerLiensNonSortis } = require("./lib/blog");
   eleventyConfig.addPassthroughCopy({ "src/assets/images/blog": "assets/images/blog" });
 
   // Articles visibles : (date passée ET validé: true), ou tous en mode aperçu. Du plus récent au plus ancien.
@@ -179,11 +179,7 @@ module.exports = function (eleventyConfig) {
   };
   eleventyConfig.addTransform("liens-articles-non-sortis", function (content) {
     if (!(this.page.outputPath || "").endsWith(".html") || !content.includes('href="/blog/')) return content;
-    const ok = sorties();
-    const lien = (slug) => /^[a-z0-9-]+$/.test(slug) && !ok.has(slug);
-    return content
-      .replace(/<li>\s*<a href="\/blog\/([^"#\/]+)\/?(?:#[^"]*)?"[^>]*>[^<]*<\/a>\s*<\/li>/g, (m, slug) => (lien(slug) ? "" : m))
-      .replace(/<a href="\/blog\/([^"#/]+)\/?(?:#[^"]*)?"[^>]*>([\s\S]*?)<\/a>/g, (m, slug, texte) => (lien(slug) ? texte : m));
+    return retirerLiensNonSortis(content, sorties());
   });
   if (PREVIEW) console.log("[blog] Mode aperçu : les brouillons sont construits (noindex, hors sitemap).");
 

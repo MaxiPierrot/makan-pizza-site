@@ -4,6 +4,7 @@ description: "Ce qui fait varier le prix d'une pizza party à domicile à Lyon :
 date: 2026-10-23
 validé: true
 sujet: prix
+theme: ateliers
 offre: pizza-party
 photo_pierre: false
 photos:

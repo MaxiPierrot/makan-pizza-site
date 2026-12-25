@@ -6,6 +6,7 @@ date: 2026-12-26
 validé: true
 enBref: "Une fois renseignés le nombre de pizzas, l'heure du repas et la température de la pièce, notre calculateur indique les poids de farine, d'eau, de sel et de levure, ainsi que l'heure de chaque étape."
 sujet: calculateur
+theme: pate
 sansSourceExterne: true
 offre: atelier
 aussi: [initiation]

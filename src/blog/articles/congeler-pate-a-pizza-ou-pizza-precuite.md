@@ -7,6 +7,7 @@ validé: true
 enBref: "Une pâte crue se congèle, mais lève moins bien. Mieux vaut précuire le fond avec un peu de sauce tomate, le refroidir, l'emballer sous vide et le congeler. Il se décongèle ensuite, se garnit et passe sous le grill."
 court: true
 sujet: congelation
+theme: pate
 calculateur: true
 offre: atelier
 aussi: [initiation]

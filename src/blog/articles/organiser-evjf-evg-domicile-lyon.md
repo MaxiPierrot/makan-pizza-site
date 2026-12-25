@@ -4,6 +4,7 @@ description: "Un EVJF ou un EVG autour d'un atelier pizza chez vous, à Lyon : d
 date: 2026-10-23
 validé: true
 sujet: evjf-evg
+theme: ateliers
 offre: atelier
 aussi: [pizza-party]
 photo_pierre: false

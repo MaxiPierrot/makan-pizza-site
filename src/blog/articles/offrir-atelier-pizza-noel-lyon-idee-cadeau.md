@@ -4,6 +4,7 @@ description: "Offrir un atelier pizza à domicile pour Noël à Lyon, en couple,
 date: 2026-12-04
 validé: false
 sujet: noel-cadeau
+theme: ateliers
 offre: atelier
 aussi: [bon-cadeau]
 photo_pierre: true

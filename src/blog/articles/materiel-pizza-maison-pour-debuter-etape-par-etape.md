@@ -6,6 +6,7 @@ date: 2026-12-26
 validé: true
 enBref: "Pour débuter, l'achat d'une pierre à pizza, d'une pelle à pizza et d'un coupe-pâte suffit, pour un budget total d'environ 40 à 50 euros. Une balance précise, des caisses à pâtons et une spatule peuvent s'ajouter ensuite, puis des thermomètres et un appareil de mise sous vide."
 sujet: materiel-pizza-maison
+theme: four
 calculateur: true
 offre: initiation
 aussi: [atelier]

@@ -6,6 +6,7 @@ date: 2026-11-27
 validé: true
 enBref: "La fior di latte est la mozzarella au lait de vache, celle que l'on met le plus souvent sur la pizza napolitaine. La mozzarella di bufala, au lait de bufflonne, convient aussi : elle a un autre goût."
 sujet: ingredients
+theme: ingredients
 offre: initiation
 aussi: [atelier]
 photo_pierre: false

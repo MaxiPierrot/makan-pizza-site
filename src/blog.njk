@@ -10,9 +10,11 @@ lead: "Des conseils pour réussir vos pizzas à la maison et organiser un atelie
 <section class="section">
   <div class="container">
     <p>Vous débutez ? Le <a href="/faire-de-la-pizza-a-la-maison">guide complet pour faire de la pizza à la maison</a> suit le parcours étape par étape, du matériel à la cuisson.</p>
-    <ul class="post-grid">
+    <div class="blog-filtre" id="blog-filtre" role="group" aria-label="Choisir un thème" hidden></div>
+    <p class="blog-filtre__vide" id="blog-filtre-vide" hidden>Aucun article dans ce thème pour le moment.</p>
+    <ul class="post-grid" id="blog-liste">
       {% for a in collections.articles %}
-      <li class="card post-card">
+      <li class="card post-card" data-theme="{{ a.data.theme }}">
         {% set thumb = a.data.photos[0].fichier if a.data.photos and a.data.photos.length else "" %}
         {% if thumb %}<div class="photo-slot card__photo"><img src="/assets/images/blog/{{ thumb }}-600.webp" alt="" width="600" height="400" loading="lazy" decoding="async"></div>{% endif %}
         <div class="card__body">
@@ -25,3 +27,4 @@ lead: "Des conseils pour réussir vos pizzas à la maison et organiser un atelie
     </ul>
   </div>
 </section>
+<script src="/assets/js/blog-filtre.js" defer></script>

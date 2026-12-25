@@ -4,6 +4,7 @@ description: "Pour un anniversaire ou une fête à Lyon, comparez le food truck 
 date: 2027-01-22
 validé: false
 sujet: food-truck
+theme: ateliers
 offre: pizza-party
 aussi: [atelier]
 photo_pierre: false

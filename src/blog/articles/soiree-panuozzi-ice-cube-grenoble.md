@@ -5,6 +5,7 @@ date: 2026-12-22
 validé: true
 court: true
 sujet: soiree-ice-cube
+theme: ateliers
 offre: pizza-party
 photo_pierre: true
 sansSourceExterne: true

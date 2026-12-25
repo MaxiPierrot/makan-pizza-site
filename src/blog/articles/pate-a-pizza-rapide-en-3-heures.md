@@ -6,6 +6,7 @@ date: 2026-12-26
 validé: true
 enBref: "Une pâte prête en 3 heures permet d'obtenir une bonne pizza, un peu moins parfumée qu'une pâte ayant fermenté 24 heures. Elle nécessite beaucoup plus de levure et une eau autour de 30 °C. Notre calculateur indique la dose exacte et le planning heure par heure."
 sujet: pate-rapide
+theme: pate
 calculateur: true
 offre: atelier
 aussi: [initiation]

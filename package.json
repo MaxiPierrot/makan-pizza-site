@@ -4,12 +4,13 @@
   "description": "",
   "scripts": {
     "start": "eleventy --serve",
-    "build": "node test/pate.test.js && node test/tarif.test.js && node scripts/check-blog.js && eleventy",
+    "build": "node test/pate.test.js && node test/tarif.test.js && node test/liens.test.js && node scripts/check-blog.js && eleventy",
     "start:brouillons": "BLOG_PREVIEW=1 eleventy --serve",
     "check:blog": "node scripts/check-blog.js",
     "cgv-pdf": "node scripts/cgv-pdf.js",
     "test:pate": "node test/pate.test.js",
-    "test:tarif": "node test/tarif.test.js"
+    "test:tarif": "node test/tarif.test.js",
+    "test:liens": "node test/liens.test.js"
   },
   "repository": {
     "type": "git",

@@ -4,6 +4,7 @@ description: "Un atelier pizza à domicile pour l'anniversaire de votre enfant, 
 date: 2027-01-08
 validé: false
 sujet: anniversaire-enfant
+theme: ateliers
 offre: atelier
 aussi: [anniversaire]
 photo_pierre: false

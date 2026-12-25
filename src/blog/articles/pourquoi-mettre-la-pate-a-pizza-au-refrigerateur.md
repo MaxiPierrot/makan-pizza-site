@@ -7,6 +7,7 @@ validé: true
 enBref: "Le réfrigérateur ralentit la levure : la pâte fermente plus lentement, demande très peu de levure et développe plus d'arômes. C'est aussi la méthode la plus régulière, et elle permet de préparer la pâte la veille."
 court: true
 sujet: fermentation-froid
+theme: pate
 calculateur: true
 offre: atelier
 aussi: [initiation]

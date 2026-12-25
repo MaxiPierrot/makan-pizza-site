@@ -7,6 +7,7 @@ validé: true
 enBref: "Plus la pièce est chaude, moins la pâte demande de levure : pour une fermentation de 24 heures, environ 5 g de levure fraîche par kilo de farine à 16 °C, 3 g à 20 °C et moins de 1 g à 28 °C. Notre calculateur adapte la dose à la température de la pièce."
 court: true
 sujet: temperature
+theme: pate
 calculateur: true
 offre: atelier
 aussi: [initiation]

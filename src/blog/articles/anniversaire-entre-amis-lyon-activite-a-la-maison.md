@@ -4,6 +4,7 @@ description: "Fêter un anniversaire à la maison à Lyon : atelier pizza, pizza
 date: 2027-01-01
 validé: false
 sujet: anniversaire
+theme: ateliers
 offre: atelier
 aussi: [pizza-party]
 photo_pierre: false

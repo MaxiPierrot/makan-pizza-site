@@ -7,6 +7,7 @@ validé: true
 enBref: "Il faudra compter 3 % de sel par rapport au poids de farine, soit environ 19 g pour quatre pizzas de 30 cm (pâtons de 260 g). Le sel est indispensable : sans sel, la pâte est fade et la pizza a un goût très différent, nettement moins bon. Il rend aussi la pâte plus élastique et règle la vitesse de la levure."
 court: true
 sujet: sel
+theme: ingredients
 calculateur: true
 offre: atelier
 aussi: [initiation]

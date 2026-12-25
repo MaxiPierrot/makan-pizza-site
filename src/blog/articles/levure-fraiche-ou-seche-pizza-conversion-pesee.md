@@ -6,6 +6,7 @@ date: 2026-12-26
 validé: true
 enBref: "La levure de boulanger se vend en cube frais ou en sachet sec. La levure sèche est plus concentrée : il en faut moins. Par exemple, 10 g de levure fraîche équivalent à 4 g de levure sèche en sachet. Les quantités de levure pour une pâte à pizza sont minuscules, parfois moins d'1 gramme : il faudra une balance précise, ou délayer la levure dans de l'eau, pour les mesurer."
 sujet: levure
+theme: ingredients
 calculateur: true
 offre: atelier
 aussi: [initiation]

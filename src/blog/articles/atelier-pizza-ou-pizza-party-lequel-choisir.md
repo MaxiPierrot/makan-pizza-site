@@ -4,6 +4,7 @@ description: "Atelier ou pizza party à domicile à Lyon : comment choisir selon
 date: 2026-10-23
 validé: true
 sujet: choix-formule
+theme: ateliers
 offre: atelier
 aussi: [initiation, pizza-party]
 photo_pierre: false

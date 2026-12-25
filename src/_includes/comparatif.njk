@@ -1,19 +1,19 @@
 {# Comparatif des deux ateliers (accueil et pages d'atelier). Chiffres : src/_data/prix.js. #}
 <section class="section comparatif" aria-labelledby="comparatif-title">
   <div class="container">
-    <h2 class="section-title" id="comparatif-title">Bases ou Initiation : lequel choisir ?</h2>
+    <h2 class="section-title" id="comparatif-title">Pizza maison ou pizza napolitaine : laquelle choisir ?</h2>
     <div class="comparatif__scroll" role="region" aria-labelledby="comparatif-title" tabindex="0">
       <table class="comparatif__table">
         <thead class="comparatif__head">
-          <tr><td></td><th scope="col">Bases de la pizza maison</th><th scope="col">Initiation à la pizza napolitaine <span class="comparatif__badge">Niveau avancé</span></th></tr>
+          <tr><td></td><th scope="col">Pizza maison <small class="comparatif__atelier">Atelier Bases de la pizza maison</small></th><th scope="col">Pizza napolitaine <small class="comparatif__atelier">Atelier Initiation à la pizza napolitaine</small> <span class="comparatif__badge">Niveau avancé</span></th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Le four</th><td data-label="Bases">Le vôtre, à 250 °C au moins</td><td data-label="Initiation">Le vôtre, choisi avec mon aide ; le mien (jusqu'à 500 °C) si vous préférez essayer avant d'acheter</td></tr>
-          <tr><th scope="row">Le résultat</th><td data-label="Bases">De bonnes pizzas maison, que vous referez chez vous</td><td data-label="Initiation">Des pizzas comparables à celles d'une pizzeria, cuites en 90 secondes environ</td></tr>
-          <tr><th scope="row">Le matériel</th><td data-label="Bases">Le kit pour débutants à acheter (environ {{ prix.accessoiresBases }} €), je vous conseille</td><td data-label="Initiation">Votre four à pizza, ou le mien</td></tr>
-          <tr><th scope="row">La durée</th><td data-label="Bases">2 h à 2 h 30</td><td data-label="Initiation">2 h 30 à 3 h</td></tr>
-          <tr><th scope="row">Idéal pour</th><td data-label="Bases">Apprendre à refaire seul ses pizzas</td><td data-label="Initiation">Découvrir la vraie napolitaine, et ceux qui souhaitent investir dans un four à pizza (à partir de {{ prix.fourMin }} €)</td></tr>
-          <tr><th scope="row">Le tarif</th><td data-label="Bases">{{ prix.bases }} € par personne</td><td data-label="Initiation">{{ prix.initiation }} € par personne</td></tr>
+          <tr><th scope="row">Le résultat</th><td data-label="Pizza maison">De bonnes pizzas maison, que vous referez chez vous</td><td data-label="Pizza napolitaine">Des pizzas comparables à celles d'une pizzeria, cuites en 90 secondes environ</td></tr>
+          <tr><th scope="row">Idéal pour</th><td data-label="Pizza maison">Apprendre à refaire seul ses pizzas</td><td data-label="Pizza napolitaine">Découvrir la vraie napolitaine, et ceux qui souhaitent investir dans un four à pizza (à partir de {{ prix.fourMin }} €)</td></tr>
+          <tr><th scope="row">Le matériel</th><td data-label="Pizza maison">Le kit pour débutants, que je vous conseille : à acheter (environ {{ prix.accessoiresBases }} €) ou offert dès {{ prix.hoteTable3 }} personnes<span class="comparatif__cadeau"><span><strong>Offert dès {{ prix.hoteTable2 }} personnes</strong> : une pierre à pizza</span><span><strong>Offert dès {{ prix.hoteTable3 }} personnes</strong> : le kit pour débutants (pierre, pelle et coupe-pâte)</span></span></td><td data-label="Pizza napolitaine">Votre four à pizza, ou le mien<span class="comparatif__cadeau"><span><strong>Offert dès {{ prix.hoteTable2 }} personnes</strong> : une balance de précision ou une caisse à pâtons, au choix</span><span><strong>Offert dès {{ prix.hoteTable3 }} personnes</strong> : le kit « accro de la pizza » (balance, caisses à pâtons et spatule)</span></span></td></tr>
+          <tr><th scope="row">La durée</th><td data-label="Pizza maison">2 h à 2 h 30</td><td data-label="Pizza napolitaine">2 h 30 à 3 h</td></tr>
+          <tr><th scope="row">Le four</th><td data-label="Pizza maison">Le vôtre, à 250 °C au moins</td><td data-label="Pizza napolitaine">Le vôtre, choisi avec mon aide ; le mien (jusqu'à 500 °C) si vous préférez essayer avant d'acheter</td></tr>
+          <tr><th scope="row">Le tarif</th><td data-label="Pizza maison">{{ prix.bases }} € par personne</td><td data-label="Pizza napolitaine">{{ prix.initiation }} € par personne</td></tr>
         </tbody>
       </table>
     </div>

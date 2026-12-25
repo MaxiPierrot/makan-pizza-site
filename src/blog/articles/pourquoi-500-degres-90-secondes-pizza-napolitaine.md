@@ -4,6 +4,7 @@ description: "485 °C sur la pierre, 60 à 90 secondes : ce que prévoit le cahi
 date: 2026-12-18
 validé: true
 sujet: cuisson
+theme: four
 offre: initiation
 photo_pierre: false
 photos:

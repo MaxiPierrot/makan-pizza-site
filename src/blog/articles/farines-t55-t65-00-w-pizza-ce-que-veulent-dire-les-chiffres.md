@@ -6,6 +6,7 @@ date: 2026-12-11
 validé: true
 enBref: "Le « T » français mesure la quantité de minéraux, donc de son, dans la farine. Le 00 italien suit la même logique avec d'autres limites, et le W exprime la force, c'est-à-dire la capacité à former un gluten résistant."
 sujet: farines
+theme: ingredients
 calculateur: true
 offre: atelier
 aussi: [initiation]

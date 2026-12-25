@@ -4,6 +4,7 @@ description: "Un team building culinaire à Lyon, autour de la pizza, pour une �
 date: 2027-02-05
 validé: false
 sujet: entreprise
+theme: ateliers
 offre: atelier
 aussi: [pizza-party]
 photo_pierre: false

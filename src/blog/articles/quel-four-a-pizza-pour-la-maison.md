@@ -4,6 +4,7 @@ description: "Four électrique, à gaz, à bois ou four ménager avec pierre : l
 date: 2026-10-23
 validé: true
 sujet: four
+theme: four
 calculateur: true
 offre: initiation
 photo_pierre: false

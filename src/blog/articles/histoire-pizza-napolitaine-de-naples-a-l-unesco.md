@@ -4,6 +4,7 @@ description: "Ce que disent les textes officiels sur l'histoire de la pizza napo
 date: 2026-12-04
 validé: true
 sujet: histoire
+theme: pate
 offre: initiation
 photo_pierre: false
 photos:

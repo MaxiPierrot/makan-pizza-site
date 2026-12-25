@@ -6,6 +6,7 @@ date: 2027-01-01
 validé: true
 enBref: "Il faut un four qui monte au moins à 250 °C. Préchauffez-le 45 minutes à 1 heure à sa température maximale, pierre au milieu, chaleur du haut et du bas. Cuisez en deux temps : une précuisson avec un peu de sauce tomate, puis la garniture et 3 à 5 minutes sous le grill."
 sujet: cuisson-four-maison
+theme: four
 calculateur: true
 offre: initiation
 aussi: [atelier]

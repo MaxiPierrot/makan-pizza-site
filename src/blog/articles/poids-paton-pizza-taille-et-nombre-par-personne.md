@@ -7,6 +7,7 @@ validé: true
 enBref: "Le pâton est la boule de pâte qui, une fois étalée, formera la pizza. Un pâton de 260 g permet d'obtenir une pizza d'environ 30 cm : c'est le poids conseillé pour une pizza individuelle cuite dans un four ménager. Un pâton de 220 g permet d'obtenir environ 26 cm, et un pâton de 280 g environ 32 cm. En moyenne, il faudra compter une pizza de 30 cm par adulte."
 court: true
 sujet: poids-paton
+theme: pate
 calculateur: true
 offre: atelier
 aussi: [initiation]

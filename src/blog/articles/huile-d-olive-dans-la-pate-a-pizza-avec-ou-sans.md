@@ -6,6 +6,7 @@ date: 2026-12-29
 validé: true
 enBref: "L'huile d'olive est facultative dans la pâte. Elle aide dans un four maison ou pour une fermentation de 3 heures, et n'apporte presque rien à 500 °C ou pour une fermentation de 24 heures. On l'ajoute en fin de pétrissage, jamais avec la farine au début."
 sujet: huile
+theme: ingredients
 calculateur: true
 offre: atelier
 aussi: [initiation]

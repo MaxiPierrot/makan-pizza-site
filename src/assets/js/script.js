@@ -16,6 +16,25 @@ if (navToggle && navMenu) {
     setOpen(!navMenu.classList.contains('is-open'));
   });
 
+  // Téléphone : « Ateliers » et « Calculer ma pâte » déplient leurs sous-pages au toucher (sur le bureau, elles s'ouvrent au survol).
+  const mobile = window.matchMedia('(max-width: 959px)');
+  navMenu.querySelectorAll('.has-sub > a').forEach((link) => {
+    const item = link.parentElement;
+    const ouvert = item.querySelector('[aria-current="page"]') !== null;
+    item.classList.toggle('is-expanded', ouvert);
+    // aria-expanded seulement sur téléphone : sur le bureau, le sous-menu s'ouvre au survol.
+    const marquer = () => (mobile.matches ? link.setAttribute('aria-expanded', String(item.classList.contains('is-expanded'))) : link.removeAttribute('aria-expanded'));
+    marquer();
+    mobile.addEventListener('change', marquer);
+    link.addEventListener('click', (e) => {
+      if (!mobile.matches) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      item.classList.toggle('is-expanded');
+      marquer();
+    });
+  });
+
   navMenu.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => setOpen(false));
   });

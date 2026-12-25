@@ -6,6 +6,7 @@ date: 2027-01-01
 validé: true
 enBref: "Une pâte qui colle, ne lève pas ou se déchire vient presque toujours de la quantité d'eau, de la température ou du temps. C'est un réglage à trouver, pas une question de talent."
 sujet: erreurs-debutant
+theme: pate
 calculateur: true
 offre: atelier
 aussi: [initiation]

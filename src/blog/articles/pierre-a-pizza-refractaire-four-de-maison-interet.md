@@ -6,6 +6,7 @@ date: 2027-01-01
 validé: true
 enBref: "Une pierre à pizza stocke la chaleur du four et la transmet au dessous de la pâte : le fond devient plus croustillant et le bord gonfle mieux. On la place froide dans le four, que l'on préchauffe 45 minutes à 1 heure à la température maximale."
 sujet: pierre-a-pizza
+theme: four
 calculateur: true
 offre: initiation
 aussi: [atelier]

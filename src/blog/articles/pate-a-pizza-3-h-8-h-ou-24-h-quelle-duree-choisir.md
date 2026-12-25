@@ -6,6 +6,7 @@ date: 2026-12-26
 validé: true
 enBref: "Trois durées de fermentation au choix : 3 heures quand on est pressé, 8 heures dans la journée, 24 heures quand on lance la pâte la veille. Plus la durée de fermentation sera longue, moins il faudra de levure et plus la pâte sera parfumée."
 sujet: duree-fermentation
+theme: pate
 calculateur: true
 offre: atelier
 aussi: [initiation]
