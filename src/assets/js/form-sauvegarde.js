@@ -41,7 +41,7 @@ document.querySelectorAll('form[data-sauvegarde]').forEach((form) => {
   });
 
   let envoi = false;
-  async function envoyer() {
+  async function envoyer(apres = '/merci') {
     if (envoi) return;
     envoi = true;
     masquerErreur();
@@ -52,20 +52,22 @@ document.querySelectorAll('form[data-sauvegarde]').forEach((form) => {
         const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
         if (res.ok) {
           try { localStorage.removeItem(KEY); } catch (e) { /* sans importance */ }
-          window.location.href = '/merci';
+          window.location.href = apres;
           return;
         }
       } catch (e) { /* réseau coupé : on réessaie */ }
     }
     envoi = false;
     afficherErreur("Votre demande n'a PAS été envoyée, car le serveur ne répond pas. Vos réponses sont conservées sur cet appareil. Vous pouvez réessayer avec le bouton « Envoyer ma demande », ou m'écrire par WhatsApp ou par e-mail à contact@makanpizza.com.");
-    window.addEventListener('online', envoyer, { once: true }); // nouvel essai automatique au retour du réseau
+    window.addEventListener('online', () => envoyer(apres), { once: true }); // nouvel essai automatique au retour du réseau
   }
 
   form.addEventListener('submit', (e) => {
     if (!form.checkValidity()) return; // le navigateur affiche ses messages
     e.preventDefault();
-    envoyer();
+    const wa = e.submitter?.dataset.wa !== undefined;
+    if (form.elements.canal) form.elements.canal.value = wa ? 'WhatsApp' : 'Formulaire';
+    envoyer(wa ? e.submitter.dataset.href : '/merci');
   });
   window.addEventListener('offline', () => afficherErreur("Vous n'êtes plus connecté à internet : rien ne peut être envoyé pour l'instant. Vos réponses restent conservées sur cet appareil."));
   window.addEventListener('online', () => { if (errBox.textContent.startsWith('Vous')) masquerErreur(); });

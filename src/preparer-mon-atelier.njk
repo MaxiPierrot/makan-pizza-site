@@ -48,18 +48,15 @@ nofab: true
             <input type="time" id="p-heure" name="heure">
           </div>
         </div>
-        <div class="form__row">
-          <label for="p-nb">Nombre de futurs pizzaïolos</label>
+        <div class="form__row prep__row-nb">
+          <label for="p-nb">Nombre de participants</label>
           <div class="prep__stepper">
             <button type="button" class="prep__step" data-step="-1" aria-label="Une personne de moins">−</button>
             <input type="number" id="p-nb" name="nombre_de_personnes" min="1" max="40" value="4" inputmode="numeric">
             <button type="button" class="prep__step" data-step="1" aria-label="Une personne de plus">+</button>
           </div>
-          <p class="prep__hint" id="p-nb-hint">Un atelier réunit de {{ prix.minPersonnes }} à {{ prix.maxPossible }} personnes. Il est facturé au minimum pour {{ prix.minPersonnes }} personnes, y compris pour un groupe de 2 ou 3.</p>
-        </div>
-        <div class="prep__hote-choix" id="p-hote-row">
-          <label class="prep__check"><input type="checkbox" id="p-hote" name="je_recois_chez_moi" value="oui"> Je reçois l'atelier chez moi</label>
-          <p class="prep__hint">Votre place est offerte dès {{ prix.hoteSeuil }} participants payants, hôte non compris. Comptez-vous dans le nombre de personnes ci-dessus.</p>
+          <div class="prep__jauge" id="p-paliers" hidden></div>
+          <p class="prep__hint" id="p-nb-hint" aria-live="polite">Un atelier réunit de {{ prix.minPersonnes }} à {{ prix.maxPossible }} personnes. Il est facturé au minimum pour {{ prix.minPersonnes }} personnes, y compris pour un groupe de 2 ou 3.</p>
         </div>
         <div class="form__cols prep__cols">
           <div class="form__row">
@@ -104,7 +101,8 @@ nofab: true
         <legend class="prep__title" id="p-est-title">Votre estimation</legend>
         <dl class="prep__lines" aria-live="polite">
           <div><dt id="p-l-formule">Initiation à la pizza napolitaine</dt><dd id="p-v-formule">276 €</dd></div>
-          <div class="prep__hote" id="p-hote-ligne" hidden><dt>Place de l'hôte offerte</dt><dd id="p-v-hote"></dd></div>
+          <div class="prep__hote" id="p-plus-ligne" hidden><dt>Une personne de plus offerte <small>(invitée sans supplément)</small></dt><dd>0 €</dd></div>
+          <div class="prep__hote" id="p-hote-ligne" hidden><dt>Place offerte <small>(l'hôte ou un invité)</small></dt><dd id="p-v-hote"></dd></div>
           <div><dt>Déplacement</dt><dd id="p-v-km">inclus jusqu'à {{ prix.rayonKm }} km</dd></div>
           <div class="prep__total"><dt>Total estimé</dt><dd id="p-v-total">276 €</dd></div>
           <div><dt>Acompte de {{ prix.acomptePct }} % pour réserver la date</dt><dd id="p-v-acompte">82,80 €</dd></div>
@@ -115,7 +113,6 @@ nofab: true
         </dl>
         {%- if prix.noel %}<input type="hidden" name="offre_noel" id="p-h-noel">{% endif %}
         <p class="prep__hint">Cette estimation est indicative ; je vous envoie le devis ferme sous 24 h. Les éventuels péages et frais de stationnement sont facturés au coût réel. TVA non applicable, art. 293 B du CGI. <a href="/cgv">Conditions générales</a>.</p>
-        <p class="prep__wa"><a class="btn wa-btn" id="p-wa" href="{{ site.whatsappBase }}?text={{ site.whatsappText | urlencode }}" target="_blank" rel="noopener">{% include "wa-icon.njk" %}Envoyer sur WhatsApp</a></p>
         <input type="hidden" name="offre_hote" id="p-h-hote">
         <input type="hidden" name="distance_km" id="p-h-km">
         <input type="hidden" name="frais_deplacement_estimes" id="p-h-frais">
@@ -257,10 +254,18 @@ nofab: true
 
       <p class="form__legend"><span class="req" aria-hidden="true">*</span> Champ obligatoire</p>
       <div class="prep__send-error" id="p-error" role="alert" data-erreur hidden></div>
-      <button type="submit" class="btn btn--primary">Envoyer ma demande</button>
-      <button type="button" class="btn btn--secondary" id="p-export" data-export>Exporter mes réponses</button>
+      <input type="hidden" name="canal" value="Formulaire">
+      <div class="prep__envois" id="p-envoi">
+        <button type="submit" class="btn btn--primary">Envoyer ma demande</button>
+        <span class="prep__ou" aria-hidden="true">ou</span>
+        <button type="submit" class="btn wa-btn" id="p-wa" data-wa data-href="{{ site.whatsappBase }}?text={{ site.whatsappText | urlencode }}">{% include "wa-icon.njk" %}Envoyer sur WhatsApp</button>
+      </div>
       <p class="prep__hint">Répondez directement sur cette page, sans la copier. Vos réponses sont enregistrées sur cet appareil au fil de la saisie et réapparaissent si la page se recharge.</p>
     </form>
+    <a class="prep__dock" id="p-barre" href="#p-est-title" hidden>
+      <span class="prep__dock-txt"><small>Total estimé</small><strong id="p-barre-total"></strong></span>
+      <span class="prep__dock-lien">Voir le détail</span>
+    </a>
   </div>
 </section>
 <script src="/assets/js/form-sauvegarde.js" defer></script>

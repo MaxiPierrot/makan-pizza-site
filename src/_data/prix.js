@@ -52,6 +52,10 @@ module.exports = {
   hoteSeuil: 4,
   hotePalier2: 6,
   hotePalier3: 7,
+  // Mêmes seuils en personnes à table, place offerte comprise (c'est ce que montrent la jauge et le simulateur).
+  hoteTable1: 5,
+  hoteTable2: 7,
+  hoteTable3: 8,
   // p2 : cadeau dès le palier 2 ; p3 : cadeau complet dès le palier 3 (il remplace p2, il ne s'y ajoute pas).
   // Lignes affichées dans l'estimation « Préparer mon atelier » : t = intitulé, d = détail à droite.
   hoteLignes: {

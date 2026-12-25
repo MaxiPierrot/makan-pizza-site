@@ -2644,3 +2644,85 @@ textarea:focus-visible {
   .comparatif__table td + td { border-top: 1px solid var(--line); background: color-mix(in srgb, var(--mustard) 12%, transparent); }
   .comparatif__table td::before { content: attr(data-label); display: block; margin-bottom: 0.15rem; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--green); }
 }
+
+.prep__hint--offre { margin-top: 0.8rem; padding: 0.7rem 0.9rem; border-left: 3px solid var(--mustard); background: color-mix(in srgb, var(--mustard) 10%, transparent); }
+.prep .prep__send { display: flex; width: 100%; max-width: 26rem; margin: 1.2rem auto 0; }
+.prep__envois { display: grid; gap: 0.5rem; justify-items: center; width: 100%; max-width: 26rem; margin: 1.2rem auto 0; }
+.prep__envois .btn { width: 100%; min-height: 3.2rem; justify-content: center; font-size: 1rem; }
+.prep__envois .wa-btn { display: inline-flex; padding-inline: 1rem; }
+.prep__ou { font-size: var(--fs-sm); color: color-mix(in srgb, var(--green) 70%, transparent); }
+.prep__hote dt small { font-weight: 500; opacity: 0.85; }
+
+/* Jauge des places : 8 cases, une de plus allumée à chaque personne (simulateur) ; version fixe sur les pages d'offre */
+.prep__row-nb { text-align: center; }
+.prep__row-nb .prep__stepper { margin-inline: auto; }
+.prep__jauge { --or-icone: #A9781F; margin: 1.3rem auto 0; width: 100%; max-width: 30rem; }
+.prep__cases { list-style: none; margin: 0; padding: 2.4rem 0 0; display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.3rem; }
+.prep__cases li { position: relative; aspect-ratio: 1; display: grid; place-items: center; border: 1.5px dashed color-mix(in srgb, var(--green) 35%, transparent); border-radius: 6px; font-size: 0.85rem; font-weight: 600; color: color-mix(in srgb, var(--green) 72%, transparent); transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease, ease); }
+.prep__cases li > button { position: absolute; inset: 0; width: 100%; background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; border-radius: 6px; }
+.prep__cases li > button:focus-visible { outline: 2px solid var(--mustard); outline-offset: 2px; }
+.prep__cases li.is-on { background: var(--green); border: 1.5px solid var(--green); color: var(--cream); transform: translateY(-2px); }
+.prep__cases li.is-offerte.is-on { background: var(--mustard); border-color: var(--mustard); color: var(--green); }
+.prep__marque { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; }
+.prep__marque svg { width: 100%; height: 100%; fill: color-mix(in srgb, var(--green) 40%, transparent); stroke: none; }
+.prep__cases .prep__marque { position: absolute; top: -2.2rem; left: 50%; transform: translateX(-50%); pointer-events: none; transition: transform 0.25s var(--ease, ease); }
+.prep__cases li.is-on .prep__marque { transform: translateX(-50%) translateY(2px) scale(1.12); }
+.prep__cases li.is-on .prep__marque svg { fill: var(--or-icone); }
+.prep__legende { list-style: none; margin: 0.9rem 0 0; padding: 0; display: grid; gap: 0.5rem; text-align: left; }
+.prep__legende li { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 0.55rem; font-size: 0.92rem; line-height: 1.3; opacity: 0.6; }
+.prep__legende li.is-on { opacity: 1; }
+.prep__legende li.is-on .prep__marque svg { fill: var(--or-icone); }
+.prep__legende strong { white-space: nowrap; }
+/* Version fixe (pages d'offre) : toutes les cases allumées pour montrer l'échelle complète */
+.prep__jauge--fixe .prep__legende li { opacity: 1; }
+.prep__jauge--fixe .prep__legende .prep__marque svg { fill: var(--or-icone); }
+.prep__jauge--clair .prep__cases li.is-on { background: var(--cream); border-color: var(--cream); color: var(--green); }
+.prep__jauge--clair .prep__cases li.is-offerte.is-on { background: var(--mustard); border-color: var(--mustard); }
+.prep__jauge--clair .prep__legende { color: var(--cream); }
+.prep__jauge--fixe + .tarif__note, .prep__jauge--fixe + .noel-band__limite { margin-top: 1.4rem; }
+
+/* Textes des deux ateliers superposés : la hauteur du bloc ne bouge pas quand on change d'atelier */
+.prep__pile, .prep__hint--pile { display: grid; }
+.prep__pile > span, .prep__hint--pile > span { grid-area: 1 / 1; }
+.prep__pile > span:not(.is-actif), .prep__hint--pile > span:not(.is-actif) { visibility: hidden; }
+
+/* Légende de la jauge : icône à gauche, « N personnes » puis le détail dessous, tout aligné en haut ; les lignes ne se décalent plus quand un texte passe à la ligne */
+.prep__legende { gap: 0.9rem; }
+.prep__legende li { grid-template-columns: auto 1fr; column-gap: 0.7rem; row-gap: 0.1rem; align-items: start; }
+.prep__legende .prep__marque { grid-row: 1 / span 2; margin-top: 0.1rem; }
+.prep__legende strong { grid-column: 2; }
+.prep__legende li > span:last-child { grid-column: 2; align-self: start; }
+.prep__pile > span { align-self: start; }
+
+/* Compteur de participants : un seul cadre complet autour du groupe quand on tape le nombre (le bord droit de l'input était recouvert par le bouton +) */
+.prep .prep__stepper input:focus, .prep .prep__stepper input:focus-visible { outline: none; box-shadow: none; }
+.prep__stepper:has(input:focus-visible) { outline: 3px solid var(--green); outline-offset: 2px; border-radius: 14px; }
+
+/* Compteur de participants : pas de petites flèches natives, les boutons − et + suffisent */
+.prep__stepper input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+.prep__stepper input[type="number"]::-webkit-inner-spin-button,
+.prep__stepper input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* Téléphone : barre basse sobre, crème, avec le total et le bouton d'envoi */
+.prep__dock {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 39;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.7rem 1.5rem calc(0.7rem + env(safe-area-inset-bottom));
+  background-color: var(--paper);
+  border-top: 1px solid var(--line);
+}
+.prep__dock[hidden] { display: none; }
+.prep__dock-txt { display: flex; flex-direction: column; line-height: 1.1; }
+.prep__dock-txt small { font-size: var(--fs-sm); color: color-mix(in srgb, var(--green) 75%, transparent); }
+.prep__dock-txt strong { font-size: 1.6rem; font-weight: 700; font-variant-numeric: lining-nums; }
+.prep__dock { text-decoration: none; color: var(--green); }
+.prep__dock-lien { font-size: var(--fs-sm); font-weight: 600; text-decoration: underline; }
+@media (min-width: 960px) { .prep__dock { display: none !important; } }
+@media (max-width: 959px) { .prep { padding-bottom: 4.5rem; } }
+@media (max-width: 959px) { body:has(.prep__dock:not([hidden])) .whatsapp-fab { bottom: 5.4rem; } }
+@media (max-width: 959px) { body:has(.prep__dock:not([hidden])) { padding-bottom: 4.5rem; } }
+
+/* Cases de la jauge : zone tactile élargie (l'icône au-dessus fait partie de la cible) */
+.prep__cases li > button::before { content: ''; position: absolute; inset: -2rem -0.15rem -0.5rem; }
+
+.prep__jauge--clair { --or-icone: var(--mustard); }

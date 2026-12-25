@@ -37,24 +37,69 @@
     return r ? r.dataset.key : 'initiation';
   };
   const nb = () => Math.max(1, Math.round(Number(nbInput.value) || 0));
+  let depasse = false; // l'utilisateur a voulu dépasser le maximum de l'atelier
+
+  // Barre de total fixe sur téléphone : visible dès qu'un atelier a un prix, retirée quand l'estimation ou le bouton d'envoi sont à l'écran.
+  const barre = $('p-barre');
+  const vus = new Set();
+  const majBarre = () => { barre.hidden = !barre.dataset.ok || vus.size > 0 || saisie; };
+  const guet = new IntersectionObserver((es) => {
+    es.forEach((e) => (e.isIntersecting ? vus.add(e.target) : vus.delete(e.target)));
+    majBarre();
+  });
+  guet.observe(document.querySelector('.prep__estimate'));
+  guet.observe($('p-envoi'));
+  // Clavier ouvert (saisie dans un champ de texte) : la barre se retire, puis revient quand le champ est quitté.
+  let saisie = false;
+  const champTexte = (el) => el.matches('textarea, select, input:not([type=radio]):not([type=checkbox]):not([type=hidden]):not([type=button]):not([type=submit])');
+  form.addEventListener('focusin', (e) => { if (champTexte(e.target)) { saisie = true; majBarre(); } });
+  form.addEventListener('focusout', () => { saisie = false; setTimeout(majBarre, 150); });
+  const pied = document.querySelector('footer');
+  if (pied) guet.observe(pied);
 
   function update() {
     const key = formuleKey();
-    const n = nb();
+    let n = nb();
     const isAtelier = key === 'bases' || key === 'initiation';
+    if (isAtelier && n > P.maxPossible) { n = P.maxPossible; nbInput.value = n; depasse = true; }
+    else if (!isAtelier || n < P.maxPossible) depasse = false;
 
     $('p-structure-row').hidden = form.querySelector('input[name="vous_etes"]:checked')?.value === 'Particulier';
     $('p-adresse-devis-row').hidden = $('p-meme').checked;
     $('p-bases-row').hidden = key !== 'bases';
-    $('p-hote-row').hidden = !isAtelier;
 
     const hint = $('p-nb-hint');
+    const sf = key === 'bases' ? 'bases' : 'initiation';
+    const LL = JSON.parse(cfg.lignes);
+    const L = LL[sf];
+    const nom = (l) => l.map((x) => x.t + (x.d ? ` (${x.d})` : '')).join(', ');
+    const bas = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+    const s2 = P.hote2 + 1; // personnes à table pour le premier cadeau
+    const s3 = P.hote3 + 1; // et pour le second
+    const encore = (k) => (k === 1 ? 'Plus qu\'une personne' : `Plus que ${k} personnes`);
+    const phrase = (Lx) => {
+      if (n < P.hoteSeuil) return `Un atelier est facturé au minimum pour ${P.min} personnes. À ${P.hoteSeuil + 1} personnes, une place est offerte.`;
+      if (n === P.hoteSeuil) return `Invitez une ${P.hoteSeuil + 1}e personne : sa place est offerte, sans supplément.`;
+      if (n < s2) return `Une place est offerte. ${encore(s2 - n)} pour recevoir ${bas(nom(Lx.p2))}.`;
+      if (n < s3) return `Cadeau obtenu : ${bas(nom(Lx.p2))}. ${encore(s3 - n)} pour recevoir ${bas(nom(Lx.p3))}.`;
+      return `Place offerte et cadeau obtenu : ${bas(nom(Lx.p3))}.`;
+    };
+    // n = nombre de personnes à table, place offerte comprise. Dès P.hoteSeuil + 1 personnes, une place est offerte.
     if (isAtelier) {
       hint.hidden = false;
-      hint.classList.toggle('prep__hint--warn', n > P.maxPossible);
-      hint.textContent = n > P.maxPossible
-        ? `Au-delà de ${P.maxPossible} personnes, une pizza party convient mieux qu'un atelier ; nous pourrons en parler ensemble.`
-        : `Un atelier réunit de ${P.min} à ${P.maxPossible} personnes. Il est facturé au minimum pour ${P.min} personnes, y compris pour un groupe de 2 ou 3.`;
+      hint.classList.toggle('prep__hint--warn', depasse);
+      hint.classList.toggle('prep__hint--pile', !depasse);
+      if (depasse) {
+        hint.innerHTML = `Un atelier réunit ${P.maxPossible} personnes au maximum. Pour un groupe plus grand, <a href="/contact?atelier=sur-mesure">demandez un devis sur mesure</a>.`;
+      } else {
+        // Les phrases des deux ateliers sont superposées : la hauteur ne change pas quand on passe de l'un à l'autre.
+        hint.replaceChildren(...['bases', 'initiation'].map((f) => {
+          const sp = document.createElement('span');
+          sp.textContent = phrase(LL[f]);
+          if (f === sf) sp.className = 'is-actif';
+          return sp;
+        }));
+      }
     } else {
       hint.hidden = true;
     }
@@ -66,8 +111,8 @@
     let baseAffichee = null;
     if (isAtelier) {
       const pu = key === 'bases' ? P.bases : P.initiation;
-      // Hôte offert : il compte dans le nombre de personnes ; sa place n'est pas facturée dès P.hoteSeuil participants payants.
-      const hote = $('p-hote').checked && n - 1 >= P.hoteSeuil;
+      // Dès P.hoteSeuil participants qui paient, une place de plus est offerte (celle de l'hôte ou d'un invité) ; n = personnes à table.
+      const hote = n >= P.hoteSeuil + 1 && n <= P.maxPossible;
       const payants = hote ? n - 1 : n;
       const factures = Math.max(payants, P.min);
       base = factures * pu;
@@ -92,6 +137,9 @@
     if (base !== null) total = eur(base + frais);
     else total = 'sur devis';
     $('p-v-total').textContent = total;
+    $('p-barre-total').textContent = total;
+    barre.dataset.ok = base !== null ? '1' : '';
+    majBarre();
 
     // Acompte calculé après la remise de Noël sur l'Initiation (décision de Pierre, 16 nov. 2026)
     const noelEl = $('p-noel');
@@ -101,10 +149,63 @@
       : eur(Math.round(acompteBase * P.acompte * 100) / 100);
 
     // Offre « hôte » : lignes d'information, le total tient déjà compte de la place offerte.
+    $('p-plus-ligne').hidden = !(isAtelier && n === P.hoteSeuil);
+    // Jauge des places (8 cases) : chaque personne allume une case ; la place offerte et les cadeaux sont annoncés au-dessus.
+    const pal = $('p-paliers');
+    pal.hidden = !isAtelier;
+    if (isAtelier) {
+      const ICONE = {
+        etoile: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.8 6.3.7-4.7 4.3 1.3 6.3L12 16.7 6.4 20l1.3-6.3L3 9.3l6.3-.7z"/></svg>',
+        cadeau: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v4H3zM5 13h14v8H5zM12 9v12M12 9C9 9 7 7.8 7 6.4 7 5 8.2 4 9.5 4 11 4 12 6 12 9zm0 0c3 0 5-1.200 5-2.600C17 5 15.800 4 14.500 4 13 4 12 6 12 9z"/></svg>',
+      };
+      const paliers = {
+        [P.hoteSeuil + 1]: ['etoile', 'Une place offerte'],
+        [P.hote2 + 1]: ['cadeau', nom(L.p2)],
+        [P.hote3 + 1]: ['cadeau', nom(L.p3)],
+      };
+      const ol = document.createElement('ol');
+      ol.className = 'prep__cases';
+      ol.setAttribute('aria-label', 'Nombre de personnes');
+      for (let i = 1; i <= P.maxPossible; i += 1) {
+        const li = document.createElement('li');
+        li.className = (i <= n ? 'is-on' : '') + (paliers[i] ? ' has-prix' : '') + (i === P.hoteSeuil + 1 ? ' is-offerte' : '');
+        if (paliers[i]) { const ic = document.createElement('span'); ic.className = 'prep__marque'; ic.innerHTML = ICONE[paliers[i][0]]; li.appendChild(ic); }
+        const bt = document.createElement('button');
+        bt.type = 'button';
+        bt.textContent = String(i);
+        bt.setAttribute('aria-label', `${i} personne${i > 1 ? 's' : ''}`);
+        bt.addEventListener('click', () => { nbInput.value = i; update(); });
+        li.appendChild(bt);
+        ol.appendChild(li);
+      }
+      const ul = document.createElement('ul');
+      ul.className = 'prep__legende';
+      Object.entries(paliers).forEach(([seuil, [ic, txt]]) => {
+        const li = document.createElement('li');
+        li.className = n >= Number(seuil) ? 'is-on' : '';
+        const sp = document.createElement('span');
+        sp.className = 'prep__marque';
+        sp.innerHTML = ICONE[ic];
+        const b = document.createElement('strong');
+        b.textContent = `${seuil} personnes`;
+        const d = document.createElement('span');
+        d.className = 'prep__pile';
+        ['bases', 'initiation'].forEach((f) => {
+          const x = document.createElement('span');
+          x.textContent = seuil === String(P.hoteSeuil + 1) ? txt : nom(LL[f][seuil === String(s2) ? 'p2' : 'p3']);
+          if (f === sf) x.className = 'is-actif';
+          d.appendChild(x);
+        });
+        li.append(sp, b, d);
+        ul.appendChild(li);
+      });
+      pal.replaceChildren(ol, ul);
+    }
     const hl = $('p-hote-ligne');
     hl.hidden = !hoteOffre;
     form.querySelectorAll('.js-cadeau').forEach((r) => r.remove());
     $('p-h-hote').value = '';
+    if (isAtelier && n === P.hoteSeuil) $('p-h-hote').value = `Une ${P.hoteSeuil + 1}e personne peut être invitée sans supplément`;
     if (hoteOffre) {
       const suf = key === 'bases' ? 'Bases' : 'Initiation';
       $('p-v-hote').textContent = `\u2212${eur(hoteOffre.pu)}`;
@@ -124,10 +225,10 @@
           if (d) { const dd = document.createElement('dd'); dd.textContent = d; row.appendChild(dd); }
           total.before(row);
         };
-        ligne('prep__hote', lignes.length > 1 ? 'Cadeaux pour l\'hôte' : 'Cadeau pour l\'hôte');
+        ligne('prep__hote', lignes.length > 1 ? 'Cadeaux offerts' : 'Cadeau offert');
         lignes.forEach((l) => ligne('prep__cadeau', l.t, l.d));
       }
-      $('p-h-hote').value = `Place de l'hôte offerte (${hoteOffre.payants} payants)` + (cadeau ? `, cadeau : ${cadeau.replace('\n', ' : ')}` : '');
+      $('p-h-hote').value = `Place offerte, hôte ou invité (${hoteOffre.payants} payants)` + (cadeau ? `, cadeau : ${cadeau.replace('\n', ' : ')}` : '');
     }
 
     $('p-h-km').value = trajet ? `${trajet.km.toFixed(1)}${trajet.approx ? ' (à vol d\'oiseau x1,3)' : ''}` : '';
@@ -300,7 +401,7 @@
     if (r.nombre_de_personnes) lignes.push(`Personnes : ${r.nombre_de_personnes}`);
     if (r.adresse_atelier) lignes.push(`Lieu : ${r.adresse_atelier}`);
     if (r.estimation_totale) lignes.push(`Estimation : ${r.estimation_totale}`);
-    wa.href = `${wa.href.split('?')[0]}?text=${encodeURIComponent(lignes.join('\n'))}`;
+    wa.dataset.href = `${wa.dataset.href.split('?')[0]}?text=${encodeURIComponent(lignes.join('\n'))}`;
   };
   // À l'envoi : l'estimation affichée est gardée dans l'onglet pour la page de remerciement.
   form.addEventListener('submit', () => {

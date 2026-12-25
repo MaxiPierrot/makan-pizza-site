@@ -1,0 +1,18 @@
+{# Jauge fixe de l'offre « place offerte ». Variables : p2, p3 (textes des cadeaux), clair (fond foncé). Seuils : src/_data/prix.js. #}
+{% set seuil = prix.hoteSeuil + 1 %}{% set s2 = prix.hotePalier2 + 1 %}{% set s3 = prix.hotePalier3 + 1 %}
+{% set etoile %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.8 6.3.7-4.7 4.3 1.3 6.3L12 16.7 6.4 20l1.3-6.3L3 9.3l6.3-.7z"/></svg>{% endset %}
+{% set cadeau %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v4H3zM5 13h14v8H5zM12 9v12M12 9C9 9 7 7.8 7 6.4 7 5 8.2 4 9.5 4 11 4 12 6 12 9zm0 0c3 0 5-1.200 5-2.600C17 5 15.800 4 14.500 4 13 4 12 6 12 9z"/></svg>{% endset %}
+<div class="prep__jauge prep__jauge--fixe{% if clair %} prep__jauge--clair{% endif %}">
+  <ol class="prep__cases" aria-hidden="true">
+    {%- for i in range(1, prix.maxPossible + 1) %}
+    <li class="is-on{% if i == seuil %} is-offerte has-prix{% elif i == s2 or i == s3 %} has-prix{% endif %}">
+      {%- if i == seuil %}<span class="prep__marque">{{ etoile | safe }}</span>{% elif i == s2 or i == s3 %}<span class="prep__marque">{{ cadeau | safe }}</span>{% endif %}{{ i }}
+    </li>
+    {%- endfor %}
+  </ol>
+  <ul class="prep__legende">
+    <li class="is-on"><span class="prep__marque">{{ etoile | safe }}</span><strong>{{ seuil }} personnes</strong><span>{{ prix.hoteSeuil }} paient, la place de l'hôte est offerte</span></li>
+    <li class="is-on"><span class="prep__marque">{{ cadeau | safe }}</span><strong>{{ s2 }} personnes</strong><span>{{ p2 }}</span></li>
+    <li class="is-on"><span class="prep__marque">{{ cadeau | safe }}</span><strong>{{ s3 }} personnes</strong><span>{{ p3 }}</span></li>
+  </ul>
+</div>
